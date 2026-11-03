@@ -26,7 +26,7 @@ module.exports = {
 
       env: {
         NODE_ENV: 'production',
-        PORT: 6000
+        PORT: 4000
       },
 
       // Restart if it ever crashes, but give up if it is crash-looping

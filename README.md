@@ -16,14 +16,14 @@ The phone list lives in `data.json`, the settings in `config.json`.
 node server.js
 ```
 
-4. Open **http://localhost:6000**
+4. Open **http://localhost:4000**
 
 Stop it with `Ctrl + C`.
 
 ### For the whole office
 
 Run `node server.js` on one PC, find that PC's IP address (`ipconfig` on
-Windows), and everyone else opens `http://THAT-IP:6000`. They all see the
+Windows), and everyone else opens `http://THAT-IP:4000`. They all see the
 same list.
 
 ---
@@ -70,10 +70,12 @@ A hash cannot be turned back into the password. Anyone who opens `config.json`
 Other protections:
 
 - `config.json` and `otp.log` cannot be downloaded through the browser (403).
-- Logging in gives a temporary token that expires after 8 hours; the password
-  is not stored in the browser at all, so closing the tab logs you out.
+- Logging in gives a temporary token that expires after 8 hours. The password
+  is never stored in the browser. The token is kept for that tab only, so a
+  page refresh keeps you logged in, but closing the tab logs you out.
 - Passwords are compared in constant time, so they cannot be guessed by timing.
-- Five wrong tries from one computer = a 60-second wait.
+- 100 wrong tries from one computer = a 60-second wait. Change both numbers
+  in `config.json` under `lockout` (`maxWrongTries`, `waitSeconds`); no restart needed.
 - Changing or resetting the password logs out every open admin session.
 
 ### Changing the password
@@ -182,6 +184,7 @@ goes back to `1234`.
 | DELETE | `/api/contacts/:id` | delete | yes |
 | POST | `/api/login` | password in, token out | — |
 | POST | `/api/logout` | end the session | — |
+| GET | `/api/session` | is the token still valid? | — |
 | POST | `/api/change-password` | current + new password | yes |
 | POST | `/api/forgot` | email a one-time code | — |
 | POST | `/api/reset` | code + new password | — |
@@ -192,10 +195,10 @@ Requests that change data must carry the header `X-Admin-Token: <token>`.
 
 ## 7. Notes
 
-- Change the port with `PORT=8080 node server.js`
+- Change the port with `PORT=9090 node server.js` (avoid ports browsers block, such as 6000)
 - Duplicate extension numbers are allowed (a few people appear in two
   departments in the original list) but you get a warning when saving one.
 - `data.json` and `config.json` are written to a temp file and then renamed,
   so a crash or power cut cannot corrupt them.
 - This is meant for your **office network**. It is not hardened for the open
-  internet — don't expose port 6000 to the outside world.
+  internet — don't expose port 4000 to the outside world.

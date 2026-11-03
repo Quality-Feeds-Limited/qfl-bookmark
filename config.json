@@ -6,6 +6,11 @@
   "_4_console": "console = no email at all. The code is printed in the black server window and saved in otp.log. Good for testing.",
   "_5_gmail": "gmail = Gmail or Google Workspace. Put your address in mail.gmail.user and a 16-character App Password in mail.gmail.appPassword (Google Account > Security > 2-Step Verification > App passwords). Your normal Gmail password will NOT work.",
   "_6_smtp": "smtp = your own company mail server. Fill in host, port, secure, user, password. Port 587 = secure false (STARTTLS). Port 465 = secure true.",
+  "_7_lockout": "lockout = brute-force slowdown. After maxWrongTries wrong passwords/codes from one computer, it must wait waitSeconds. Changes apply at once, no restart needed.",
+  "lockout": {
+    "maxWrongTries": 100,
+    "waitSeconds": 60
+  },
   "mail": {
     "mode": "console",
     "from": "QFL Extension Finder <no-reply@qualityfeeds.local>",
@@ -28,8 +33,8 @@
     "r": 8,
     "p": 1,
     "keylen": 64,
-    "salt": "79d09a40705b4eb80269e2d146a901cd",
-    "hash": "1d522c1b82f84a8372acb7b865d6e2402f79e16e5c9d309fdfcc645985699040837d01dcdbacd8927f5cfeb88e4273ffea808c0fb41f124d447698869ea6caf4",
-    "changedAt": "2026-08-25T05:34:31.320Z"
+    "salt": "1bf6535c1576956afcc6e73feb1198a2",
+    "hash": "f5c11f19bd705bc52584731f134f8671c6e18372ba79c8d7afe03aa8261659e29dd0b043579d9ef250199eb063bce080cded45a1f1c9854be755a8309a0610d7",
+    "changedAt": "2026-11-03T09:37:22.150Z"
   }
 }

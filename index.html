@@ -288,7 +288,8 @@
    ======================================================= */
 var all = [];
 var API = '/api/contacts';
-var TOKEN = null;          // login token, kept in memory only - never saved in the browser
+var TOKEN = null;          // login token, kept for this tab only (sessionStorage) - gone when the tab closes
+var TOKEN_KEY = 'qflAdminToken';
 
 var $ = function(id){ return document.getElementById(id); };
 var q = $('q'), deptSel = $('dept'), rows = $('rows'), empty = $('empty'), count = $('count');
@@ -314,6 +315,13 @@ function toast(msg){
   clearTimeout(t._h); t._h = setTimeout(function(){ t.className=''; }, 2600);
 }
 function isAdmin(){ return TOKEN !== null; }
+/* remember the token across a page refresh (same tab only) */
+function saveToken(t){
+  try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch(e){}
+}
+function readToken(){
+  try { return sessionStorage.getItem(TOKEN_KEY); } catch(e){ return null; }
+}
 function show(el){ el.className = 'overlay on'; }
 function hide(el){ el.className = 'overlay'; }
 
@@ -426,18 +434,24 @@ $('loginForm').onsubmit = function(e){
   e.preventDefault();
   api('/api/login', 'POST', { password: $('l_pw').value }).then(function(res){
     if (!res.ok) { $('loginErr').textContent = res.j.error || 'Wrong password.'; return; }
-    TOKEN = res.j.token;
-    document.body.className = 'admin';
-    $('adminLink').textContent = 'Log out';
+    enterAdmin(res.j.token);
     hide(loginOverlay);
     $('l_pw').value = '';
     toast('Admin mode on.');
   }).catch(function(){ $('loginErr').textContent = 'Could not reach the server.'; });
 };
 
+function enterAdmin(token){
+  TOKEN = token;
+  saveToken(token);
+  document.body.className = 'admin';
+  $('adminLink').textContent = 'Log out';
+}
+
 function logout(quiet){
   if (TOKEN) api('/api/logout', 'POST', null).catch(function(){});
   TOKEN = null;
+  saveToken(null);
   document.body.className = '';
   $('adminLink').textContent = 'Admin';
   hide(overlay); hide(pwOverlay);
@@ -609,20 +623,26 @@ $('addBtn').onclick = openAdd;
 $('clearBtn').onclick = function(){ q.value = ''; deptSel.value = ''; render(); q.focus(); };
 $('cancelBtn').onclick = closeModal;
 
-[overlay, loginOverlay, pwOverlay, resetOverlay].forEach(function(el){
-  el.onclick = function(e){ if (e.target === el) hide(el); };
-});
-
+/* popups close only through their own Cancel/close buttons - no backdrop click or Escape */
 function anyModalOpen(){
   return [overlay, loginOverlay, pwOverlay, resetOverlay]
     .some(function(el){ return el.className.indexOf('on') !== -1; });
 }
 document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') { [overlay, loginOverlay, pwOverlay, resetOverlay].forEach(hide); }
   if (e.key === '/' && document.activeElement !== q && !anyModalOpen()) {
     e.preventDefault(); q.focus(); q.select();
   }
 });
+
+/* after a refresh: put admin mode back if the saved login is still valid */
+(function(){
+  var saved = readToken();
+  if (!saved) return;
+  TOKEN = saved;
+  api('/api/session', 'GET', null).then(function(res){
+    if (res.ok) enterAdmin(saved); else { TOKEN = null; saveToken(null); }
+  }).catch(function(){ TOKEN = null; });
+})();
 
 load();
 </script>

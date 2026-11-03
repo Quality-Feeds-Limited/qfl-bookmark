@@ -4,7 +4,7 @@
  * Storage : data.json    (the phone list)
  * Settings: config.json  (admin password - stored encrypted - and email settings)
  *
- * Run:  node server.js      then open http://localhost:6000
+ * Run:  node server.js      then open http://localhost:4000
  */
 
 const http = require('http');
@@ -13,7 +13,7 @@ const path = require('path');
 const crypto = require('crypto');
 const mailer = require('./mailer');
 
-const PORT = process.env.PORT || 6000;
+const PORT = process.env.PORT || 4000;
 const DIR = __dirname;
 const DATA_FILE = path.join(DIR, 'data.json');
 const CONFIG_FILE = path.join(DIR, 'config.json');
@@ -246,13 +246,24 @@ function serveStatic(res, urlPath) {
   fs.createReadStream(file).pipe(res);
 }
 
-/* brute-force slowdown: 5 wrong tries from one computer = 60 second wait */
+/* brute-force slowdown: lockout.maxWrongTries wrong tries from one computer =
+   lockout.waitSeconds wait. Both come from config.json, read on every check,
+   so an edit there takes effect without a restart. */
+function lockoutSettings() {
+  const l = readConfig().lockout || {};
+  const max = Number(l.maxWrongTries), wait = Number(l.waitSeconds);
+  return { max: max > 0 ? max : 100, wait: wait > 0 ? wait : 60 };
+}
+function waitMessage(prefix) {
+  return prefix + ' Please wait ' + lockoutSettings().wait + ' seconds.';
+}
 const attempts = {};
 function lockedOut(ip) {
   const a = attempts[ip];
   if (!a) return false;
-  if (Date.now() - a.at > 60000) { delete attempts[ip]; return false; }
-  return a.n >= 5;
+  const l = lockoutSettings();
+  if (Date.now() - a.at > l.wait * 1000) { delete attempts[ip]; return false; }
+  return a.n >= l.max;
 }
 function noteFail(ip) {
   const a = attempts[ip] || { n: 0, at: Date.now() };
@@ -293,7 +304,7 @@ const server = http.createServer(async (req, res) => {
 
     /* ---- log in ---- */
     if (p === '/api/login' && req.method === 'POST') {
-      if (lockedOut(ip)) return sendJson(res, 429, { error: 'Too many wrong tries. Please wait a minute.' });
+      if (lockedOut(ip)) return sendJson(res, 429, { error: waitMessage('Too many wrong tries.') });
       const body = await readBody(req);
       if (!verifyPassword(body.password, readConfig().adminPassword)) {
         noteFail(ip);
@@ -309,10 +320,16 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true });
     }
 
+    /* ---- is my login still valid? (used after a page refresh) ---- */
+    if (p === '/api/session' && req.method === 'GET') {
+      const ok = sessionOk(token);
+      return sendJson(res, ok ? 200 : 401, { ok: ok });
+    }
+
     /* ---- change password (must be logged in) ---- */
     if (p === '/api/change-password' && req.method === 'POST') {
       if (!sessionOk(token)) return sendJson(res, 401, { error: 'Please log in again.' });
-      if (lockedOut(ip)) return sendJson(res, 429, { error: 'Too many wrong tries. Please wait a minute.' });
+      if (lockedOut(ip)) return sendJson(res, 429, { error: waitMessage('Too many wrong tries.') });
       const body = await readBody(req);
       if (!verifyPassword(body.currentPassword, readConfig().adminPassword)) {
         noteFail(ip);
@@ -331,7 +348,7 @@ const server = http.createServer(async (req, res) => {
 
     /* ---- forgot password: send a one-time code ---- */
     if (p === '/api/forgot' && req.method === 'POST') {
-      if (lockedOut(ip)) return sendJson(res, 429, { error: 'Too many tries. Please wait a minute.' });
+      if (lockedOut(ip)) return sendJson(res, 429, { error: waitMessage('Too many tries.') });
       const cfg = readConfig();
       const to = clean(cfg.recoveryEmail);
       if (!to) {
@@ -367,7 +384,7 @@ const server = http.createServer(async (req, res) => {
 
     /* ---- forgot password: check the code and set a new password ---- */
     if (p === '/api/reset' && req.method === 'POST') {
-      if (lockedOut(ip)) return sendJson(res, 429, { error: 'Too many wrong tries. Please wait a minute.' });
+      if (lockedOut(ip)) return sendJson(res, 429, { error: waitMessage('Too many wrong tries.') });
       const body = await readBody(req);
       const check = otpOk(body.otp);
       if (!check.ok) { noteFail(ip); return sendJson(res, 401, { error: check.error }); }
