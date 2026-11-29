@@ -119,23 +119,98 @@
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* ---- Extensions / Emails tabs ---- */
-  .tabs{display:flex;gap:4px;margin:-2px 0 12px;border-bottom:2px solid var(--line)}
-  .tab{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;
-       margin-bottom:-2px;padding:8px 16px;color:var(--muted);font-size:14.5px}
-  .tab:hover{color:var(--brand)}
+  .tabs{display:flex;gap:4px;margin:-2px 0 12px;border-bottom:2px solid var(--line);position:relative}
+  .tab{background:none;border:none;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;
+       margin-bottom:-2px;padding:8px 16px;color:var(--muted);font-size:14.5px;
+       transition:color .2s, background-color .2s}
+  .tab:hover{color:var(--brand);background:var(--surface-hover)}
   .tab.on{color:var(--brand);border-bottom-color:var(--brand)}
   .tab .n{display:inline-block;background:var(--line);color:var(--muted);border-radius:20px;
-          font-size:11px;padding:0 7px;margin-left:6px;font-weight:600}
+          font-size:11px;padding:0 7px;margin-left:6px;font-weight:600;
+          transition:background-color .3s, color .3s}
   .tab.on .n{background:var(--brand-soft);color:var(--brand)}
 
-  #emailWrap{display:none}
-  body.tab-emails #emailWrap{display:block}
-  body.tab-emails #extWrap{display:none}
-  body.tab-emails #dept{display:none}
+  /* green underline that glides to the active tab (drawn by JS; until then the tab's own border shows) */
+  .tabline{position:absolute;bottom:-2px;left:0;width:0;height:3px;border-radius:3px;
+           background:var(--brand);opacity:0;pointer-events:none;
+           transition:left .3s cubic-bezier(.4,0,.2,1), width .3s cubic-bezier(.4,0,.2,1)}
+  .tabs.ready .tabline{opacity:1}
+  .tabs.ready .tab.on{border-bottom-color:transparent}
+
+  /* count badge bumps when its number changes */
+  @keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+  .tab .n.pop{animation:badgePop .35s ease}
+
+  /* tab switch: slide + fade, 300 ms, direction follows the tab */
+  @keyframes inR {from{opacity:0;transform:translateX(48px)}  to{opacity:1;transform:none}}
+  @keyframes inL {from{opacity:0;transform:translateX(-48px)} to{opacity:1;transform:none}}
+  @keyframes outL{from{opacity:1;transform:none} to{opacity:0;transform:translateX(-48px)}}
+  @keyframes outR{from{opacity:1;transform:none} to{opacity:0;transform:translateX(48px)}}
+  .cols.animating{position:relative;overflow:hidden}
+  .col.leaving{display:block!important;position:absolute;top:0;left:0;right:0;pointer-events:none}
+  .col.inR {animation:inR  .3s cubic-bezier(.4,0,.2,1) both}
+  .col.inL {animation:inL  .3s cubic-bezier(.4,0,.2,1) both}
+  .col.outL{animation:outL .3s cubic-bezier(.4,0,.2,1) both}
+  .col.outR{animation:outR .3s cubic-bezier(.4,0,.2,1) both}
+
+  /* rows ripple in after a tab switch */
+  @keyframes rowIn{from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none}}
+  tr.rowin{animation:rowIn .25s ease both}
+
+  /* switching Tabs <-> Side by side */
+  @keyframes fadeIn{from{opacity:0} to{opacity:1}}
+  .cols.viewfade{animation:fadeIn .2s ease both}
+
+  /* ---- live search: rows stay in the table and fade + collapse in/out while you type ----
+     each cell is td > .cell > .in > .pad; .cell animates grid rows 1fr <-> 0fr, which
+     collapses the row to exactly zero height (padding lives inside, so it collapses too) */
+  tbody td{padding:0;transition:border-bottom-color .26s ease}
+  .cell{display:grid;grid-template-rows:1fr;opacity:1;
+        transition:grid-template-rows .28s cubic-bezier(.4,0,.2,1) var(--d,0ms),
+                   opacity .24s ease calc(var(--d,0ms) + 70ms)}
+  .cell>.in{min-height:0;overflow:hidden}
+  .pad{padding:10px 12px}
+  tr.gone .cell{grid-template-rows:0fr;opacity:0;
+                transition:opacity .18s ease, grid-template-rows .26s cubic-bezier(.4,0,.2,1) .07s}
+  tr.gone td, tr.lastvis td{border-bottom-color:transparent}
+  tr.gone{pointer-events:none}
+  tr.off{display:none}                 /* fully hidden rows leave the layout */
+  /* a matching row that jumps up the list (better match) flashes in at its new place */
+  @keyframes rowMove{from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:none}}
+  tr.moved .cell{animation:rowMove .3s ease}
+  .empty{animation:fadeIn .25s ease .12s both}
+
+  @media (prefers-reduced-motion: reduce){
+    .tabline,.tab,.tab .n{transition:none}
+    .tab .n.pop,.col.inR,.col.inL,.col.outL,.col.outR,tr.rowin,.cols.viewfade{animation:none}
+    .cell,tr.gone .cell,tbody td{transition:none}
+    tr.moved .cell,.empty{animation:none}
+  }
+
+  #emailCol{display:none}
+  body.tab-emails #emailCol{display:block}
+  body.tab-emails #extCol{display:none}
   #statusSel{display:none}
   body.admin.tab-emails #statusSel{display:inline-block}
   .xl{display:none}
   body.admin.tab-emails .xl{display:inline-block}
+
+  /* ---- side-by-side view: both lists at once, one search box filters both ---- */
+  .colhead{display:none;align-items:center;gap:10px;margin:0 2px 8px}
+  .colhead h2{margin:0;font-size:15px;color:var(--brand);font-weight:700}
+  .colhead .ccount{font-size:12.5px;color:var(--muted);flex:1}
+  .colhead button{padding:5px 12px;font-size:12.5px}
+  .addcol{display:none}
+  body.admin .addcol{display:inline-block}
+  body.split .wrap{max-width:1500px}
+  body.split .tabs, body.split #count, body.split #addBtn{display:none}
+  body.split .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+  body.split #extCol, body.split #emailCol{display:block}
+  body.split .colhead{display:flex}
+  body.admin.split #statusSel, body.admin.split .xl{display:inline-block}
+  body.split .tablewrap{max-height:max(360px, calc(100vh - 250px));overflow:auto}
+  body.split thead th{position:sticky;top:0;z-index:1}
+  @media(max-width:1099px){ #viewBtn{display:none} }
   .adm{display:none}
   body.admin .adm{display:table-cell}
 
@@ -183,6 +258,7 @@
     <div class="tabs" role="tablist">
       <button type="button" class="tab on" id="tabExt" data-tab="ext" role="tab">Extensions<span class="n" id="nExt"></span></button>
       <button type="button" class="tab" id="tabEmails" data-tab="emails" role="tab">Emails<span class="n" id="nEmails"></span></button>
+      <span class="tabline" id="tabLine"></span>
     </div>
     <div class="searchrow">
       <input id="q" type="search" placeholder="Type a name, extension, designation or department..." autocomplete="off" autofocus>
@@ -194,10 +270,17 @@
       </select>
       <button class="primary" id="addBtn">+ Add</button>
       <button class="ghost" id="clearBtn">Clear</button>
+      <button class="ghost" id="viewBtn"></button>
     </div>
     <div class="count" id="count"></div>
   </div>
 
+  <div class="cols">
+  <section class="col" id="extCol">
+  <div class="colhead">
+    <h2>Extensions</h2><span class="ccount" id="countExt"></span>
+    <button class="primary addcol" id="addExtBtn">+ Add</button>
+  </div>
   <div class="tablewrap" id="extWrap">
     <table>
       <thead>
@@ -213,7 +296,13 @@
     </table>
     <div class="empty" id="empty" style="display:none">No matching extension found.</div>
   </div>
+  </section>
 
+  <section class="col" id="emailCol">
+  <div class="colhead">
+    <h2>Emails</h2><span class="ccount" id="countEmails"></span>
+    <button class="primary addcol" id="addEmailBtn">+ Add</button>
+  </div>
   <div class="tablewrap" id="emailWrap">
     <table>
       <thead>
@@ -227,6 +316,8 @@
       <tbody id="emailRows"></tbody>
     </table>
     <div class="empty" id="emailEmpty" style="display:none">No matching email found.</div>
+  </div>
+  </section>
   </div>
 
 </div>
@@ -384,7 +475,13 @@ var overlay = $('overlay'), loginOverlay = $('loginOverlay'),
 var emails = [];           // Active only for visitors - the server leaves the Inactive ones out
 var EMAIL_API = '/api/emails';
 var emailReq = 0;          // only the newest email-list request may update the screen
-var TAB = 'ext';           // 'ext' | 'emails'
+var TAB = 'ext';           // 'ext' | 'emails'  (used in the tabs view)
+var VIEW_KEY = 'qflPhonebookView';
+var VIEW = 'split';        // 'split' (side by side, the default) | 'tabs'
+try { if (localStorage.getItem(VIEW_KEY) === 'tabs') VIEW = 'tabs'; } catch(e){}
+var wide = window.matchMedia ? window.matchMedia('(min-width:1100px)') : { matches: true };
+/* side by side only when chosen AND the screen is wide enough - small screens always get tabs */
+function isSplit(){ return VIEW === 'split' && wide.matches; }
 
 /* =======================================================
    helpers
@@ -432,11 +529,11 @@ function api(url, method, body){
 function load(){
   fetch(API).then(function(r){ return r.json(); }).then(function(data){
     all = data;
-    $('nExt').textContent = all.length;
+    setCount($('nExt'), all.length);
     fillDepartments();
-    if (TAB === 'ext') render();
+    if (TAB === 'ext' || isSplit()) render();
   }).catch(function(){
-    rows.innerHTML = '';
+    clearList(rows);
     empty.style.display = 'block';
     empty.textContent = 'Could not reach the server. Is "node server.js" running?';
   });
@@ -460,15 +557,16 @@ function fillDepartments(){
   $('desigList').innerHTML = desigs.map(function(d){ return '<option value="'+esc(d)+'">'; }).join('');
 }
 
+function extMatches(r, term, dep){
+  if (dep && r.department !== dep) return false;
+  if (!term) return true;
+  return (r.name + ' ' + r.ext + ' ' + r.designation + ' ' + r.department)
+           .toLowerCase().indexOf(term) !== -1;
+}
+/* every extension in screen order (best matches first); render() hides the ones that don't match */
 function filtered(){
   var term = q.value.trim().toLowerCase();
-  var dep = deptSel.value;
-  return all.filter(function(r){
-    if (dep && r.department !== dep) return false;
-    if (!term) return true;
-    return (r.name + ' ' + r.ext + ' ' + r.designation + ' ' + r.department)
-             .toLowerCase().indexOf(term) !== -1;
-  }).sort(function(a,b){
+  return all.slice().sort(function(a,b){
     if (!term) return String(a.ext).localeCompare(String(b.ext));
     var ax = String(a.ext).toLowerCase(), bx = String(b.ext).toLowerCase();
     var s = function(x, r){
@@ -482,27 +580,157 @@ function filtered(){
 }
 
 function render(){
-  var term = q.value.trim();
-  var list = filtered();
-  rows.innerHTML = list.map(function(r){
-    return '<tr>' +
-      '<td class="ext" title="Click to copy" onclick="copyExt(\'' + esc(r.ext) + '\')">' + hl(r.ext, term) + '</td>' +
-      '<td>' + hl(r.name, term) +
-        '<div class="sm-only" style="font-size:12px;color:#6b7a89">' +
-          hl(r.designation, term) + (r.department ? ' &middot; ' + hl(r.department, term) : '') +
-        '</div>' +
-      '</td>' +
-      '<td class="hide-sm">' + hl(r.designation, term) + '</td>' +
-      '<td class="hide-sm">' + (r.department ? '<span class="dept">' + hl(r.department, term) + '</span>' : '') + '</td>' +
-      '<td class="acts">' +
-        '<button class="ghost" onclick="openEdit(' + r.id + ')">Edit</button> ' +
-        '<button class="del" onclick="remove(' + r.id + ')">Delete</button>' +
-      '</td>' +
-    '</tr>';
-  }).join('');
-  empty.style.display = list.length ? 'none' : 'block';
+  var term = q.value.trim(), lc = term.toLowerCase(), dep = deptSel.value;
+  var shown = syncList(rows, filtered(),
+    function(r){ return extMatches(r, lc, dep); },
+    function(r){
+      return [
+        { c: 'ext', a: ' title="Click to copy" onclick="copyExt(\'' + esc(r.ext) + '\')"', h: hl(r.ext, term) },
+        { h: hl(r.name, term) +
+            '<div class="sm-only" style="font-size:12px;color:#6b7a89">' +
+              hl(r.designation, term) + (r.department ? ' &middot; ' + hl(r.department, term) : '') +
+            '</div>' },
+        { c: 'hide-sm', h: hl(r.designation, term) },
+        { c: 'hide-sm', h: r.department ? '<span class="dept">' + hl(r.department, term) + '</span>' : '' },
+        { c: 'acts', h: '<button class="ghost" onclick="openEdit(' + r.id + ')">Edit</button> ' +
+                        '<button class="del" onclick="remove(' + r.id + ')">Delete</button>' }
+      ];
+    });
+  empty.style.display = shown ? 'none' : 'block';
   empty.textContent = 'No matching extension found.';
-  count.textContent = list.length + ' of ' + all.length + ' extensions';
+  $('countExt').textContent = shown + ' of ' + all.length;
+  if (TAB === 'ext') count.textContent = shown + ' of ' + all.length + ' extensions';
+}
+
+/* =======================================================
+   animated filtering
+   Each record keeps its own <tr>. While you type, rows that stop matching fade out
+   and collapse (the rows below slide up to close the gap); rows that match again
+   expand and fade back in one after another. Only rows whose order really changed
+   are moved in the DOM.
+   ======================================================= */
+var ROW_GONE_MS = 360;                    // fade + collapse, then the row leaves the layout
+var ROW_STAGGER_MS = 28, ROW_STAGGER_MAX = 14;
+
+function buildRow(tr, cells){
+  tr.innerHTML = cells.map(function(c){
+    return '<td' + (c.c ? ' class="' + c.c + '"' : '') + (c.a || '') +
+           '><div class="cell"><div class="in"><div class="pad"></div></div></div></td>';
+  }).join('');
+  tr._pads = tr.querySelectorAll('.pad');
+}
+function fillRow(tr, cells){
+  var sig = cells.map(function(c){ return (c.c || '') + '|' + (c.a || ''); }).join('#');
+  if (tr._sig !== sig) { tr._sig = sig; buildRow(tr, cells); }
+  for (var i = 0; i < cells.length; i++) {
+    var p = tr._pads[i];
+    if (p._h !== cells[i].h) { p._h = cells[i].h; p.innerHTML = cells[i].h; }
+  }
+}
+
+/* positions (indexes into seq) of the longest increasing run of seq; -1 entries never count */
+function longestRun(seq){
+  var tails = [], prev = new Array(seq.length), keep = {};
+  for (var i = 0; i < seq.length; i++) {
+    if (seq[i] < 0) continue;
+    var lo = 0, hi = tails.length;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (seq[tails[mid]] < seq[i]) lo = mid + 1; else hi = mid; }
+    prev[i] = lo ? tails[lo - 1] : -1;
+    tails[lo] = i;
+  }
+  for (var k = tails.length ? tails[tails.length - 1] : -1; k >= 0; k = prev[k]) keep[k] = true;
+  return keep;
+}
+
+function hideRow(tr, animate, drop){
+  tr.classList.remove('moved');
+  if (!tr.classList.contains('gone')) tr.classList.add('gone');
+  clearTimeout(tr._t);
+  var finish = function(){
+    if (drop) { if (tr.parentNode) tr.parentNode.removeChild(tr); }
+    else tr.classList.add('off');
+  };
+  if (animate) tr._t = setTimeout(finish, ROW_GONE_MS); else finish();
+}
+
+/* tbody: the table body; list: every record in screen order; match(r): show it?;
+   cells(r): [{c: td class, a: td attributes, h: cell html}]; decorate(tr, r): extra row classes.
+   Returns how many rows are shown. */
+function syncList(tbody, list, match, cells, decorate){
+  var map = tbody._rows || (tbody._rows = {});
+  var animate = !!tbody._ready && !reduceMotion.matches && tbody.offsetParent !== null;
+  var oldPos = new Map(), kids = tbody.children, i, tr, r;
+  for (i = 0; i < kids.length; i++) oldPos.set(kids[i], i);
+
+  var trs = [], on = [], seen = {}, seq = [];
+  for (i = 0; i < list.length; i++) {
+    r = list[i];
+    tr = map[r.id];
+    var fresh = !tr;
+    if (fresh) { tr = map[r.id] = document.createElement('tr'); tr.className = 'gone off'; }
+    var m = !!match(r);
+    // rows that are fading out keep their old content until they are gone
+    if (m || fresh || tr.classList.contains('off')) fillRow(tr, cells(r));
+    if (decorate) decorate(tr, r);
+    seen[r.id] = true;
+    trs.push(tr); on.push(m);
+    seq.push(oldPos.has(tr) ? oldPos.get(tr) : -1);
+  }
+
+  // records that were deleted: fade them out, then remove
+  Object.keys(map).forEach(function(id){
+    if (seen[id]) return;
+    hideRow(map[id], animate, true);
+    delete map[id];
+  });
+
+  // put rows in order, moving only the ones outside the longest already-ordered run
+  var keep = longestRun(seq), moved = [], next = null;
+  for (i = trs.length - 1; i >= 0; i--) {
+    tr = trs[i];
+    if (!keep[i]) {
+      if (seq[i] >= 0 && on[i] && !tr.classList.contains('gone')) moved.push(tr);
+      tbody.insertBefore(tr, next);
+    }
+    next = tr;
+  }
+
+  // rows coming back must be in the layout (still collapsed) before they can animate open
+  for (i = 0; i < trs.length; i++) if (on[i]) trs[i].classList.remove('off');
+  moved.forEach(function(t){ t.classList.remove('moved'); });
+  if (animate) void tbody.offsetHeight;
+
+  var shown = 0, k = 0, last = null;
+  for (i = 0; i < trs.length; i++) {
+    tr = trs[i];
+    if (on[i]) {
+      shown++; last = tr;
+      clearTimeout(tr._t);
+      if (tr.classList.contains('gone')) {
+        tr.style.setProperty('--d', animate ? Math.min(k++, ROW_STAGGER_MAX) * ROW_STAGGER_MS + 'ms' : '0ms');
+        tr.classList.remove('gone');
+      }
+    } else if (!tr.classList.contains('gone')) {
+      hideRow(tr, animate, false);
+    }
+  }
+  if (animate) moved.forEach(function(t){ t.classList.add('moved'); });
+
+  // the last visible row has no bottom line (the table frame already draws one)
+  if (tbody._last !== last) {
+    if (tbody._last) tbody._last.classList.remove('lastvis');
+    if (last) last.classList.add('lastvis');
+    tbody._last = last;
+  }
+  tbody._ready = true;
+  return shown;
+}
+/* throw away all rows (e.g. the server could not be reached) */
+function clearList(tbody){
+  var map = tbody._rows || {};
+  Object.keys(map).forEach(function(id){ clearTimeout(map[id]._t); });
+  tbody._rows = {}; tbody._last = null; tbody._ready = false;
+  tbody.innerHTML = '';
 }
 
 function copyExt(ext){
@@ -717,11 +945,11 @@ function loadEmails(){
     if (my !== emailReq) return;
     if (!res.ok || !Array.isArray(res.j)) throw new Error('bad');
     emails = res.j;
-    $('nEmails').textContent = emails.length;
-    if (TAB === 'emails') renderEmails();
+    setCount($('nEmails'), emails.length);
+    if (TAB === 'emails' || isSplit()) renderEmails();
   }).catch(function(){
     if (my !== emailReq) return;
-    $('emailRows').innerHTML = '';
+    clearList($('emailRows'));
     $('emailEmpty').style.display = 'block';
     $('emailEmpty').textContent = 'Could not load the email list.';
   });
@@ -729,14 +957,33 @@ function loadEmails(){
 
 function fullName(r){ return (r.firstName + ' ' + (r.lastName || '')).trim(); }
 
+/* Emails have no department, so a chosen department is matched by its words:
+   "GAZIPUR PLANT" finds admin.gazipur@..., "ACCOUNTS" finds accounts2@...,
+   "QAL-(Quality Aquabreeds Ltd.)" finds ...@qal.com.bd. Whole words only, so
+   "IT" finds it.software@ but not "smith". Generic words are ignored. */
+var DEPT_SKIP = ['ltd','and','the','of','ho','unit','quality','department','plant'];
+function words(s){ return String(s == null ? '' : s).toLowerCase().split(/[^a-z]+/).filter(function(w){ return w.length > 1; }); }
+function deptWords(dep){
+  var w = words(dep).filter(function(x){ return DEPT_SKIP.indexOf(x) === -1; });
+  var joined = String(dep).toLowerCase().replace(/[^a-z]/g, '');   // "Front Desk" -> "frontdesk"
+  if (joined.length > 2 && w.indexOf(joined) === -1) w.push(joined);
+  return w;
+}
+function emailInDept(r, dw){
+  var t = words(fullName(r) + ' ' + r.email);
+  return dw.some(function(x){ return t.indexOf(x) !== -1; });
+}
+
+function emailMatches(r, term, st, dw){
+  if (st && r.status !== st) return false;
+  if (dw && !emailInDept(r, dw)) return false;
+  if (!term) return true;
+  return (fullName(r) + ' ' + r.email).toLowerCase().indexOf(term) !== -1;
+}
+/* every email in screen order (best matches first); renderEmails() hides the ones that don't match */
 function emailFiltered(){
   var term = q.value.trim().toLowerCase();
-  var st = isAdmin() ? $('statusSel').value : '';
-  return emails.filter(function(r){
-    if (st && r.status !== st) return false;
-    if (!term) return true;
-    return (fullName(r) + ' ' + r.email).toLowerCase().indexOf(term) !== -1;
-  }).sort(function(a,b){
+  return emails.slice().sort(function(a,b){
     var an = fullName(a).toLowerCase(), bn = fullName(b).toLowerCase();
     if (!term) return an.localeCompare(bn);
     var s = function(r, n){
@@ -749,28 +996,34 @@ function emailFiltered(){
 }
 
 function renderEmails(){
-  var term = q.value.trim();
-  var list = emailFiltered();
-  $('emailRows').innerHTML = list.map(function(r){
-    var inactive = r.status !== 'Active';
-    return '<tr' + (inactive ? ' class="inactive"' : '') + '>' +
-      '<td>' + hl(fullName(r), term) + '</td>' +
-      '<td><span class="mail" title="Click to copy" data-v="' + esc(r.email) + '" onclick="copyMail(this)">' +
-          hl(r.email, term) + '</span>' +
-        '<a class="mailto" href="mailto:' + esc(r.email) + '" title="Write an email">&#9993;</a></td>' +
-      '<td class="adm"><span class="badge ' + (inactive ? 'inactive' : 'active') + '">' +
-          (inactive ? 'Inactive' : 'Active') + '</span></td>' +
-      '<td class="acts">' +
-        '<button class="ghost" onclick="openEmailEdit(' + r.id + ')">Edit</button> ' +
-        '<button class="del" onclick="removeEmail(' + r.id + ')">Delete</button>' +
-      '</td>' +
-    '</tr>';
-  }).join('');
-  $('emailEmpty').style.display = list.length ? 'none' : 'block';
-  $('emailEmpty').textContent = 'No matching email found.';
+  var term = q.value.trim(), lc = term.toLowerCase();
+  var st = isAdmin() ? $('statusSel').value : '';
+  var dw = deptSel.value ? deptWords(deptSel.value) : null;
+  var shown = syncList($('emailRows'), emailFiltered(),
+    function(r){ return emailMatches(r, lc, st, dw); },
+    function(r){
+      var inactive = r.status !== 'Active';
+      return [
+        { h: hl(fullName(r), term) },
+        { h: '<span class="mail" title="Click to copy" data-v="' + esc(r.email) + '" onclick="copyMail(this)">' +
+               hl(r.email, term) + '</span>' +
+             '<a class="mailto" href="mailto:' + esc(r.email) + '" title="Write an email">&#9993;</a>' },
+        { c: 'adm', h: '<span class="badge ' + (inactive ? 'inactive' : 'active') + '">' +
+                       (inactive ? 'Inactive' : 'Active') + '</span>' },
+        { c: 'acts', h: '<button class="ghost" onclick="openEmailEdit(' + r.id + ')">Edit</button> ' +
+                        '<button class="del" onclick="removeEmail(' + r.id + ')">Delete</button>' }
+      ];
+    },
+    function(tr, r){ tr.classList.toggle('inactive', r.status !== 'Active'); });
+  $('emailEmpty').style.display = shown ? 'none' : 'block';
+  $('emailEmpty').textContent = deptSel.value
+    ? 'No email found for "' + deptSel.value + '".'
+    : 'No matching email found.';
   var off = emails.filter(function(r){ return r.status !== 'Active'; }).length;
-  count.textContent = list.length + ' of ' + emails.length + ' emails' +
-    (isAdmin() && off ? ' (' + off + ' inactive, hidden from visitors)' : '');
+  var extra = (deptSel.value ? ' for ' + deptSel.value : '') +
+              (isAdmin() && off ? ' (' + off + ' inactive, hidden from visitors)' : '');
+  $('countEmails').textContent = shown + ' of ' + emails.length + extra;
+  if (TAB === 'emails') count.textContent = shown + ' of ' + emails.length + ' emails' + extra;
 }
 
 function copyMail(el){
@@ -894,32 +1147,140 @@ $('ulFile').onchange = function(){
   });
 };
 
-/* ---- switching tabs ---- */
-function renderCurrent(){ if (TAB === 'emails') renderEmails(); else render(); }
+/* ---- switching tabs / side-by-side view ---- */
+function renderCurrent(){
+  if (isSplit()) { render(); renderEmails(); }
+  else if (TAB === 'emails') renderEmails();
+  else render();
+}
 
-function setTab(t){
+function setPlaceholder(){
+  q.placeholder = isSplit()
+    ? 'Type a name, extension, department or email address...'
+    : TAB === 'emails'
+      ? 'Type a name or email address...'
+      : 'Type a name, extension, designation or department...';
+}
+
+/* ---- animation helpers ---- */
+var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+var TAB_ORDER = { ext: 0, emails: 1 };
+var COL = { ext: 'extCol', emails: 'emailCol' };
+var ROWS = { ext: 'rows', emails: 'emailRows' };
+var SLIDE_CLASSES = ['leaving', 'inR', 'inL', 'outL', 'outR'];
+var slideTimer = null, fadeTimer = null;
+
+/* move the green underline under the active tab */
+function moveTabLine(animate){
+  var tabs = document.querySelector('.tabs'), line = $('tabLine');
+  var on = $(TAB === 'emails' ? 'tabEmails' : 'tabExt');
+  if (!on.offsetWidth) return;              // tab row hidden (side-by-side view)
+  if (!animate) line.style.transition = 'none';
+  line.style.left = on.offsetLeft + 'px';
+  line.style.width = on.offsetWidth + 'px';
+  if (!animate) { void line.offsetWidth; line.style.transition = ''; }
+  tabs.classList.add('ready');
+}
+window.addEventListener('resize', function(){ moveTabLine(false); });
+
+/* tab count: bump the badge when the number changes (not on the first load) */
+function setCount(el, value){
+  var text = String(value);
+  if (el.textContent === text) return;
+  var first = !el._loaded;
+  el._loaded = true;
+  el.textContent = text;
+  moveTabLine(!first);                     // the badge width changes the tab width
+  if (first) return;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+}
+
+/* stop a running slide right away, so fast clicking never leaves a panel stuck */
+function finishSlide(){
+  clearTimeout(slideTimer); slideTimer = null;
+  document.querySelector('.cols').classList.remove('animating');
+  ['extCol', 'emailCol'].forEach(function(id){
+    var el = $(id);
+    SLIDE_CLASSES.forEach(function(c){ el.classList.remove(c); });
+  });
+}
+
+/* the first rows fade in one after another (35 ms apart); later rows come in with no delay */
+function staggerRows(tbody){
+  var trs = tbody.children, i, k = 0;
+  // rows are reused now, so take the class off first or the animation would not replay
+  for (i = 0; i < trs.length; i++) trs[i].classList.remove('rowin');
+  void tbody.offsetWidth;
+  for (i = 0; i < trs.length; i++) {
+    if (trs[i].classList.contains('gone')) continue;    // hidden by the search
+    trs[i].style.animationDelay = Math.min(k++, 15) * 35 + 'ms';
+    trs[i].classList.add('rowin');
+  }
+}
+
+function slideTabs(from, to){
+  finishSlide();
+  var forward = TAB_ORDER[to] > TAB_ORDER[from];
+  var outEl = $(COL[from]), inEl = $(COL[to]);
+  document.querySelector('.cols').classList.add('animating');
+  outEl.classList.add('leaving', forward ? 'outL' : 'outR');
+  inEl.classList.add(forward ? 'inR' : 'inL');
+  staggerRows($(ROWS[to]));
+  slideTimer = setTimeout(finishSlide, 320);
+}
+
+function applyView(fade){
+  var split = isSplit();
+  finishSlide();
+  document.body.classList.toggle('split', split);
+  $('viewBtn').innerHTML = VIEW === 'split' ? '&#9776; Tabs' : '&#9707; Side by side';
+  $('viewBtn').title = VIEW === 'split' ? 'Show one list at a time' : 'Show extensions and emails next to each other';
+  setPlaceholder();
+  renderCurrent();
+  moveTabLine(false);
+  if (fade === true && !reduceMotion.matches) {
+    var cols = document.querySelector('.cols');
+    clearTimeout(fadeTimer);
+    cols.classList.remove('viewfade'); void cols.offsetWidth; cols.classList.add('viewfade');
+    fadeTimer = setTimeout(function(){ cols.classList.remove('viewfade'); }, 220);
+  }
+}
+
+function setTab(t, animate){
+  var prev = TAB;
   TAB = t === 'emails' ? 'emails' : 'ext';
   document.body.classList.toggle('tab-emails', TAB === 'emails');
   $('tabExt').className = 'tab' + (TAB === 'ext' ? ' on' : '');
   $('tabEmails').className = 'tab' + (TAB === 'emails' ? ' on' : '');
-  q.placeholder = TAB === 'emails'
-    ? 'Type a name or email address...'
-    : 'Type a name, extension, designation or department...';
+  setPlaceholder();
   var want = TAB === 'emails' ? '#emails' : '';
   if (location.hash !== want && history.replaceState) {
     history.replaceState(null, '', location.pathname + location.search + want);
   }
   renderCurrent();
+  moveTabLine(!!animate);
+  if (animate && prev !== TAB && !isSplit() && !reduceMotion.matches) slideTabs(prev, TAB);
 }
-$('tabExt').onclick = function(){ setTab('ext'); q.focus(); };
-$('tabEmails').onclick = function(){ setTab('emails'); q.focus(); };
-window.addEventListener('hashchange', function(){ setTab(location.hash === '#emails' ? 'emails' : 'ext'); });
+$('tabExt').onclick = function(){ setTab('ext', true); q.focus(); };
+$('tabEmails').onclick = function(){ setTab('emails', true); q.focus(); };
+window.addEventListener('hashchange', function(){ setTab(location.hash === '#emails' ? 'emails' : 'ext', true); });
+
+$('viewBtn').onclick = function(){
+  VIEW = VIEW === 'split' ? 'tabs' : 'split';
+  try { localStorage.setItem(VIEW_KEY, VIEW); } catch(e){}
+  applyView(true); q.focus();
+};
+/* resizing the window across 1100px switches between side by side and tabs */
+if (wide.addEventListener) wide.addEventListener('change', applyView);
+else if (wide.addListener) wide.addListener(applyView);
+$('addExtBtn').onclick = function(){ openAdd(); };
+$('addEmailBtn').onclick = function(){ openEmailAdd(); };
 
 /* =======================================================
    wiring
    ======================================================= */
 q.addEventListener('input', renderCurrent);
-deptSel.addEventListener('change', render);
+deptSel.addEventListener('change', renderCurrent);   // filters extensions and emails
 $('statusSel').addEventListener('change', renderEmails);
 $('addBtn').onclick = function(){ if (TAB === 'emails') openEmailAdd(); else openAdd(); };
 $('clearBtn').onclick = function(){
@@ -949,7 +1310,10 @@ document.addEventListener('keydown', function(e){
   }).catch(function(){ TOKEN = null; });
 })();
 
-setTab(location.hash === '#emails' ? 'emails' : 'ext');
+setTab(location.hash === '#emails' ? 'emails' : 'ext', false);
+applyView();
+/* the web font changes the tab widths once it arrives - re-place the underline */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ moveTabLine(false); });
 load();
 loadEmails();
 </script>

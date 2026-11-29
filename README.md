@@ -186,6 +186,24 @@ goes back to `1234`.
 The PhoneBook page has two tabs: **Extensions** and **Emails** (link straight
 to the second one with `/phonebook#emails`).
 
+On a wide screen (1100px or more) both lists are shown **side by side** by
+default, and one search box filters both at once. The **Tabs / Side by side**
+button switches between the two views; each browser remembers its choice.
+Smaller screens always use tabs.
+
+In the tabs view, switching tabs slides the lists left/right with a fade
+(300 ms), the rows ripple in, and the green underline glides to the active
+tab. Computers set to "reduce motion" (Windows: Settings → Accessibility →
+Visual effects → Animation effects off) switch instantly instead.
+
+Picking a **department** also filters the emails. Emails have no department
+field, so the department's name is matched word by word against each name and
+address: *GAZIPUR PLANT* finds `admin.gazipur@…`, *ACCOUNTS* finds
+`accounts2@…`, *QAL-(Quality Aquabreeds Ltd.)* finds `…@qal.com.bd`. Only
+whole words count (so *IT* finds `it.software@` but not "Smith"), and generic
+words like Ltd, Quality, Plant, Unit, H/O are ignored. Departments whose words
+appear in no address (e.g. DIRECTORS) show an empty email list.
+
 - **Everyone** sees only the emails whose status is **Active**. Inactive ones
   are removed on the server, so they never reach a visitor's browser.
 - **Admin** sees Active and Inactive (Inactive rows are greyed out), can
