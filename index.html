@@ -118,6 +118,37 @@
          opacity:0;transition:.25s;z-index:30;max-width:90vw;text-align:center}
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ---- Extensions / Emails tabs ---- */
+  .tabs{display:flex;gap:4px;margin:-2px 0 12px;border-bottom:2px solid var(--line)}
+  .tab{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;
+       margin-bottom:-2px;padding:8px 16px;color:var(--muted);font-size:14.5px}
+  .tab:hover{color:var(--brand)}
+  .tab.on{color:var(--brand);border-bottom-color:var(--brand)}
+  .tab .n{display:inline-block;background:var(--line);color:var(--muted);border-radius:20px;
+          font-size:11px;padding:0 7px;margin-left:6px;font-weight:600}
+  .tab.on .n{background:var(--brand-soft);color:var(--brand)}
+
+  #emailWrap{display:none}
+  body.tab-emails #emailWrap{display:block}
+  body.tab-emails #extWrap{display:none}
+  body.tab-emails #dept{display:none}
+  #statusSel{display:none}
+  body.admin.tab-emails #statusSel{display:inline-block}
+  .xl{display:none}
+  body.admin.tab-emails .xl{display:inline-block}
+  .adm{display:none}
+  body.admin .adm{display:table-cell}
+
+  .mail{color:var(--brand);font-weight:500;cursor:pointer;word-break:break-all}
+  .mail:hover{text-decoration:underline}
+  .mailto{margin-left:6px;text-decoration:none;font-size:14px;opacity:.7}
+  .mailto:hover{opacity:1}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600}
+  .badge.active{background:var(--brand-soft);color:var(--brand)}
+  .badge.inactive{background:#eceeec;color:#80867f}
+  tr.inactive td:not(.acts){opacity:.55}
+  .modal select{width:100%;padding:10px;min-width:0}
+
   @media(min-width:641px){ .sm-only{display:none} }
   @media(max-width:640px){ .hide-sm{display:none} td.acts{text-align:left} }
 </style>
@@ -139,23 +170,35 @@
 <div class="wrap">
 
   <div class="adminbar">
-    <span>&#128275; Admin mode is on &mdash; you can add, edit and delete extensions.</span>
+    <span>&#128275; Admin mode is on &mdash; you can add, edit and delete extensions and emails.</span>
     <span class="spacer"></span>
+    <button class="ghost xl" id="dlBtn" title="Download all emails (Active and Inactive) as an Excel file">&#11015; Download Excel</button>
+    <button class="ghost xl" id="ulBtn" title="Upload an Excel file: new emails are added, existing ones updated, nothing is deleted">&#11014; Upload Excel</button>
+    <input type="file" id="ulFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none">
     <button class="ghost" id="pwBtn">Change password</button>
     <button class="ghost" id="lockBtn">Log out</button>
   </div>
 
   <div class="panel">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" id="tabExt" data-tab="ext" role="tab">Extensions<span class="n" id="nExt"></span></button>
+      <button type="button" class="tab" id="tabEmails" data-tab="emails" role="tab">Emails<span class="n" id="nEmails"></span></button>
+    </div>
     <div class="searchrow">
       <input id="q" type="search" placeholder="Type a name, extension, designation or department..." autocomplete="off" autofocus>
       <select id="dept"><option value="">All departments</option></select>
+      <select id="statusSel">
+        <option value="">All statuses</option>
+        <option value="Active">Active only</option>
+        <option value="Inactive">Inactive only</option>
+      </select>
       <button class="primary" id="addBtn">+ Add</button>
       <button class="ghost" id="clearBtn">Clear</button>
     </div>
     <div class="count" id="count"></div>
   </div>
 
-  <div class="tablewrap">
+  <div class="tablewrap" id="extWrap">
     <table>
       <thead>
         <tr>
@@ -169,6 +212,21 @@
       <tbody id="rows"></tbody>
     </table>
     <div class="empty" id="empty" style="display:none">No matching extension found.</div>
+  </div>
+
+  <div class="tablewrap" id="emailWrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th class="adm" style="width:100px">Status</th>
+          <th class="acts" style="width:130px"></th>
+        </tr>
+      </thead>
+      <tbody id="emailRows"></tbody>
+    </table>
+    <div class="empty" id="emailEmpty" style="display:none">No matching email found.</div>
   </div>
 
 </div>
@@ -280,6 +338,33 @@
   </div>
 </div>
 
+<!-- ============ ADD / EDIT EMAIL ============ -->
+<div class="overlay" id="emailOverlay">
+  <div class="modal">
+    <h2 id="emailTitle">Add email</h2>
+    <p class="hint">Inactive emails are hidden from everyone except the admin.</p>
+    <form id="emailForm">
+      <input type="hidden" id="e_id">
+      <label for="e_first">First name *</label>
+      <input id="e_first" required maxlength="80">
+      <label for="e_last">Last name</label>
+      <input id="e_last" maxlength="80">
+      <label for="e_email">Email address *</label>
+      <input id="e_email" type="email" required maxlength="120" placeholder="name@qfl.com.bd">
+      <label for="e_status">Status</label>
+      <select id="e_status">
+        <option value="Active">Active &mdash; shown to everyone</option>
+        <option value="Inactive">Inactive &mdash; admin only</option>
+      </select>
+      <div class="err" id="emailErr"></div>
+      <div class="modalacts">
+        <button type="button" class="ghost" id="emailCancel">Cancel</button>
+        <button type="submit" class="primary" id="emailSave">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -294,7 +379,12 @@ var TOKEN_KEY = 'qflAdminToken';
 var $ = function(id){ return document.getElementById(id); };
 var q = $('q'), deptSel = $('dept'), rows = $('rows'), empty = $('empty'), count = $('count');
 var overlay = $('overlay'), loginOverlay = $('loginOverlay'),
-    pwOverlay = $('pwOverlay'), resetOverlay = $('resetOverlay');
+    pwOverlay = $('pwOverlay'), resetOverlay = $('resetOverlay'), emailOverlay = $('emailOverlay');
+
+var emails = [];           // Active only for visitors - the server leaves the Inactive ones out
+var EMAIL_API = '/api/emails';
+var emailReq = 0;          // only the newest email-list request may update the screen
+var TAB = 'ext';           // 'ext' | 'emails'
 
 /* =======================================================
    helpers
@@ -342,8 +432,9 @@ function api(url, method, body){
 function load(){
   fetch(API).then(function(r){ return r.json(); }).then(function(data){
     all = data;
+    $('nExt').textContent = all.length;
     fillDepartments();
-    render();
+    if (TAB === 'ext') render();
   }).catch(function(){
     rows.innerHTML = '';
     empty.style.display = 'block';
@@ -444,17 +535,20 @@ $('loginForm').onsubmit = function(e){
 function enterAdmin(token){
   TOKEN = token;
   saveToken(token);
-  document.body.className = 'admin';
+  document.body.classList.add('admin');
   $('adminLink').textContent = 'Log out';
+  loadEmails();            // now including the Inactive ones
 }
 
 function logout(quiet){
   if (TOKEN) api('/api/logout', 'POST', null).catch(function(){});
   TOKEN = null;
   saveToken(null);
-  document.body.className = '';
+  document.body.classList.remove('admin');
   $('adminLink').textContent = 'Admin';
-  hide(overlay); hide(pwOverlay);
+  hide(overlay); hide(pwOverlay); hide(emailOverlay);
+  $('statusSel').value = '';
+  loadEmails();            // Inactive emails disappear again
   if (!quiet) toast('Logged out.');
 }
 $('lockBtn').onclick = function(){ logout(); };
@@ -615,17 +709,228 @@ function remove(id){
 }
 
 /* =======================================================
+   emails tab
+   ======================================================= */
+function loadEmails(){
+  var my = ++emailReq;
+  api(EMAIL_API, 'GET', null).then(function(res){
+    if (my !== emailReq) return;
+    if (!res.ok || !Array.isArray(res.j)) throw new Error('bad');
+    emails = res.j;
+    $('nEmails').textContent = emails.length;
+    if (TAB === 'emails') renderEmails();
+  }).catch(function(){
+    if (my !== emailReq) return;
+    $('emailRows').innerHTML = '';
+    $('emailEmpty').style.display = 'block';
+    $('emailEmpty').textContent = 'Could not load the email list.';
+  });
+}
+
+function fullName(r){ return (r.firstName + ' ' + (r.lastName || '')).trim(); }
+
+function emailFiltered(){
+  var term = q.value.trim().toLowerCase();
+  var st = isAdmin() ? $('statusSel').value : '';
+  return emails.filter(function(r){
+    if (st && r.status !== st) return false;
+    if (!term) return true;
+    return (fullName(r) + ' ' + r.email).toLowerCase().indexOf(term) !== -1;
+  }).sort(function(a,b){
+    var an = fullName(a).toLowerCase(), bn = fullName(b).toLowerCase();
+    if (!term) return an.localeCompare(bn);
+    var s = function(r, n){
+      if (r.email.toLowerCase().indexOf(term) === 0) return 0;
+      if (n.indexOf(term) === 0) return 1;
+      return 2;
+    };
+    return s(a, an) - s(b, bn) || an.localeCompare(bn);
+  });
+}
+
+function renderEmails(){
+  var term = q.value.trim();
+  var list = emailFiltered();
+  $('emailRows').innerHTML = list.map(function(r){
+    var inactive = r.status !== 'Active';
+    return '<tr' + (inactive ? ' class="inactive"' : '') + '>' +
+      '<td>' + hl(fullName(r), term) + '</td>' +
+      '<td><span class="mail" title="Click to copy" data-v="' + esc(r.email) + '" onclick="copyMail(this)">' +
+          hl(r.email, term) + '</span>' +
+        '<a class="mailto" href="mailto:' + esc(r.email) + '" title="Write an email">&#9993;</a></td>' +
+      '<td class="adm"><span class="badge ' + (inactive ? 'inactive' : 'active') + '">' +
+          (inactive ? 'Inactive' : 'Active') + '</span></td>' +
+      '<td class="acts">' +
+        '<button class="ghost" onclick="openEmailEdit(' + r.id + ')">Edit</button> ' +
+        '<button class="del" onclick="removeEmail(' + r.id + ')">Delete</button>' +
+      '</td>' +
+    '</tr>';
+  }).join('');
+  $('emailEmpty').style.display = list.length ? 'none' : 'block';
+  $('emailEmpty').textContent = 'No matching email found.';
+  var off = emails.filter(function(r){ return r.status !== 'Active'; }).length;
+  count.textContent = list.length + ' of ' + emails.length + ' emails' +
+    (isAdmin() && off ? ' (' + off + ' inactive, hidden from visitors)' : '');
+}
+
+function copyMail(el){
+  var v = el.getAttribute('data-v');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(v).then(function(){ toast('Copied ' + v); },
+                                          function(){ toast(v); });
+  } else { toast(v); }
+}
+
+function openEmailAdd(){
+  if (!isAdmin()) return;
+  $('emailTitle').textContent = 'Add email';
+  $('e_id').value = ''; $('e_first').value = ''; $('e_last').value = '';
+  $('e_email').value = ''; $('e_status').value = 'Active';
+  $('emailErr').textContent = '';
+  show(emailOverlay); $('e_first').focus();
+}
+
+function openEmailEdit(id){
+  if (!isAdmin()) return;
+  var r = emails.filter(function(x){ return x.id === id; })[0];
+  if (!r) return;
+  $('emailTitle').textContent = 'Edit email';
+  $('e_id').value = r.id; $('e_first').value = r.firstName; $('e_last').value = r.lastName || '';
+  $('e_email').value = r.email; $('e_status').value = r.status === 'Active' ? 'Active' : 'Inactive';
+  $('emailErr').textContent = '';
+  show(emailOverlay); $('e_first').focus();
+}
+
+$('emailCancel').onclick = function(){ hide(emailOverlay); };
+
+$('emailForm').onsubmit = function(e){
+  e.preventDefault();
+  var id = $('e_id').value;
+  var body = {
+    firstName: $('e_first').value, lastName: $('e_last').value,
+    email: $('e_email').value, status: $('e_status').value
+  };
+  $('emailSave').disabled = true;
+  api(id ? EMAIL_API + '/' + id : EMAIL_API, id ? 'PUT' : 'POST', body).then(function(res){
+    $('emailSave').disabled = false;
+    if (res.status === 401) {
+      $('emailErr').textContent = 'Your session ended. Please log in again.';
+      logout(true); return;
+    }
+    if (!res.ok) { $('emailErr').textContent = res.j.error || 'Save failed.'; return; }
+    hide(emailOverlay);
+    toast(id ? 'Updated.' : 'Added.');
+    loadEmails();
+  }).catch(function(){
+    $('emailSave').disabled = false;
+    $('emailErr').textContent = 'Could not reach the server.';
+  });
+};
+
+function removeEmail(id){
+  if (!isAdmin()) return;
+  var r = emails.filter(function(x){ return x.id === id; })[0];
+  if (!r) return;
+  if (!confirm('Delete ' + fullName(r) + ' (' + r.email + ')?\n\nTip: set it to Inactive instead to only hide it.')) return;
+  api(EMAIL_API + '/' + id, 'DELETE', null).then(function(res){
+    if (res.status === 401) { toast('Your session ended. Please log in again.'); logout(true); return; }
+    if (!res.ok) { toast(res.j.error || 'Delete failed.'); return; }
+    toast('Deleted.'); loadEmails();
+  }).catch(function(){ toast('Could not reach the server.'); });
+}
+
+/* ---- Excel download / upload (admin only - the server checks the token too) ---- */
+$('dlBtn').onclick = function(){
+  if (!isAdmin()) return;
+  var btn = $('dlBtn'); btn.disabled = true;
+  var name = 'QFL_Emails.xlsx';
+  fetch(EMAIL_API + '/export', { headers: { 'X-Admin-Token': TOKEN } }).then(function(r){
+    if (r.status === 401) { logout(true); throw new Error('Your session ended. Please log in again.'); }
+    if (!r.ok) throw new Error('Download failed.');
+    var m = /filename="([^"]+)"/.exec(r.headers.get('Content-Disposition') || '');
+    if (m) name = m[1];
+    return r.blob();
+  }).then(function(blob){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+    btn.disabled = false;
+    toast('Downloaded ' + name);
+  }).catch(function(err){
+    btn.disabled = false;
+    toast(err && err.message && err.message !== 'Failed to fetch' ? err.message : 'Could not reach the server.');
+  });
+};
+
+$('ulBtn').onclick = function(){ if (isAdmin()) $('ulFile').click(); };
+
+$('ulFile').onchange = function(){
+  var f = this.files && this.files[0];
+  this.value = '';                 // so the same file can be picked again later
+  if (!f) return;
+  if (!/\.xlsx$/i.test(f.name)) { toast('Please choose an Excel .xlsx file.'); return; }
+  var btn = $('ulBtn'); btn.disabled = true;
+  var old = btn.innerHTML; btn.textContent = 'Uploading...';
+  fetch(EMAIL_API + '/import', {
+    method: 'POST',
+    headers: { 'X-Admin-Token': TOKEN, 'Content-Type': 'application/octet-stream' },
+    body: f
+  }).then(function(r){
+    return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; },
+                         function(){ return { ok: r.ok, status: r.status, j: {} }; });
+  }).then(function(res){
+    btn.disabled = false; btn.innerHTML = old;
+    if (res.status === 401) { toast('Your session ended. Please log in again.'); logout(true); return; }
+    if (!res.ok) { toast(res.j.error || 'Upload failed.'); return; }
+    var j = res.j;
+    toast('Imported: ' + j.added + ' added, ' + j.updated + ' updated, ' +
+          j.unchanged + ' unchanged' + (j.skipped ? ', ' + j.skipped + ' skipped (no valid email)' : '') + '.');
+    loadEmails();
+  }).catch(function(){
+    btn.disabled = false; btn.innerHTML = old;
+    toast('Could not reach the server.');
+  });
+};
+
+/* ---- switching tabs ---- */
+function renderCurrent(){ if (TAB === 'emails') renderEmails(); else render(); }
+
+function setTab(t){
+  TAB = t === 'emails' ? 'emails' : 'ext';
+  document.body.classList.toggle('tab-emails', TAB === 'emails');
+  $('tabExt').className = 'tab' + (TAB === 'ext' ? ' on' : '');
+  $('tabEmails').className = 'tab' + (TAB === 'emails' ? ' on' : '');
+  q.placeholder = TAB === 'emails'
+    ? 'Type a name or email address...'
+    : 'Type a name, extension, designation or department...';
+  var want = TAB === 'emails' ? '#emails' : '';
+  if (location.hash !== want && history.replaceState) {
+    history.replaceState(null, '', location.pathname + location.search + want);
+  }
+  renderCurrent();
+}
+$('tabExt').onclick = function(){ setTab('ext'); q.focus(); };
+$('tabEmails').onclick = function(){ setTab('emails'); q.focus(); };
+window.addEventListener('hashchange', function(){ setTab(location.hash === '#emails' ? 'emails' : 'ext'); });
+
+/* =======================================================
    wiring
    ======================================================= */
-q.addEventListener('input', render);
+q.addEventListener('input', renderCurrent);
 deptSel.addEventListener('change', render);
-$('addBtn').onclick = openAdd;
-$('clearBtn').onclick = function(){ q.value = ''; deptSel.value = ''; render(); q.focus(); };
+$('statusSel').addEventListener('change', renderEmails);
+$('addBtn').onclick = function(){ if (TAB === 'emails') openEmailAdd(); else openAdd(); };
+$('clearBtn').onclick = function(){
+  q.value = ''; deptSel.value = ''; $('statusSel').value = '';
+  renderCurrent(); q.focus();
+};
 $('cancelBtn').onclick = closeModal;
 
 /* popups close only through their own Cancel/close buttons - no backdrop click or Escape */
 function anyModalOpen(){
-  return [overlay, loginOverlay, pwOverlay, resetOverlay]
+  return [overlay, loginOverlay, pwOverlay, resetOverlay, emailOverlay]
     .some(function(el){ return el.className.indexOf('on') !== -1; });
 }
 document.addEventListener('keydown', function(e){
@@ -644,7 +949,9 @@ document.addEventListener('keydown', function(e){
   }).catch(function(){ TOKEN = null; });
 })();
 
+setTab(location.hash === '#emails' ? 'emails' : 'ext');
 load();
+loadEmails();
 </script>
 </body>
 </html>

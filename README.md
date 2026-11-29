@@ -162,6 +162,9 @@ goes back to `1234`.
 | `config.json` | Encrypted password, recovery email, mail settings. **Keep private.** |
 | `data.json` | Your data — 288 extensions imported from the QFL IP Phone List PDF. |
 | `data.backup.json` | Untouched copy of the first import, in case you need to restore. |
+| `emails.json` | The email list (Emails tab). Contains Inactive addresses too, so it **cannot be downloaded through the browser** (403). |
+| `emails.backup.json` | Copy of `emails.json` taken just before each Excel upload. |
+| `xlsx.js` | Small Excel (.xlsx) reader/writer for the email download/upload. Zero packages. |
 | `otp.log` | Only created in `console` mail mode. Safe to delete. |
 
 ### Data format
@@ -170,6 +173,33 @@ goes back to `1234`.
 { "id": 1, "name": "Chairman Sir", "ext": "1001",
   "designation": "Head Office", "department": "DIRECTORS" }
 ```
+
+`emails.json`:
+
+```json
+{ "id": 1, "firstName": "A. K. M. Muktadir", "lastName": "Ahmed",
+  "email": "it.software@qfl.com.bd", "status": "Active" }
+```
+
+### The Emails tab
+
+The PhoneBook page has two tabs: **Extensions** and **Emails** (link straight
+to the second one with `/phonebook#emails`).
+
+- **Everyone** sees only the emails whose status is **Active**. Inactive ones
+  are removed on the server, so they never reach a visitor's browser.
+- **Admin** sees Active and Inactive (Inactive rows are greyed out), can
+  filter by status, and can Add / Edit / Delete. To hide someone without
+  losing the record, edit it and set the status to *Inactive*.
+- **Download Excel** (admin only) saves every email, Active and Inactive, as
+  an .xlsx file: First Name, Last Name, Email Address, Status.
+- **Upload Excel** (admin only) reads an .xlsx file — our own download or the
+  Google Workspace user export (`User_Download_….xlsx`) — and **merges by
+  email address**: new addresses are added, existing ones get their name and
+  status updated, and addresses missing from the file are **kept**, never
+  deleted. Status "Active" stays Active; anything else (Suspended, Inactive…)
+  becomes Inactive. A copy of the old list is saved to `emails.backup.json`
+  first.
 
 ---
 
@@ -182,6 +212,10 @@ goes back to `1234`.
 | POST | `/api/contacts` | create | yes |
 | PUT | `/api/contacts/:id` | update | yes |
 | DELETE | `/api/contacts/:id` | delete | yes |
+| GET | `/api/emails` | Active emails (all emails when logged in) | no |
+| POST / PUT / DELETE | `/api/emails`, `/api/emails/:id` | change the email list | yes |
+| GET | `/api/emails/export` | download all emails as .xlsx | yes |
+| POST | `/api/emails/import` | upload an .xlsx (raw file as the body) | yes |
 | POST | `/api/login` | password in, token out | — |
 | POST | `/api/logout` | end the session | — |
 | GET | `/api/session` | is the token still valid? | — |
