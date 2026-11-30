@@ -121,14 +121,22 @@
   .adminbar button{height:36px;padding:0 16px;font-size:13.5px;
                    color:var(--on-tertiary-container);border-color:rgba(61,46,0,.32)}
   .adminbar button > .ic{margin-left:-4px}
+  /* Excel: pick Phonebook / Emails, then Download or Upload */
+  .xlgroup{display:inline-flex;align-items:center;gap:8px}
+  #xlTarget{height:36px;padding:0 36px 0 16px;border-radius:18px;font:inherit;font-size:13.5px;
+            color:var(--on-tertiary-container);border:1px solid rgba(61,46,0,.32);
+            background:var(--chevron) no-repeat right 8px center / 20px, transparent;
+            -webkit-appearance:none;appearance:none;cursor:pointer;outline:none}
+  #xlTarget:hover{border-color:rgba(61,46,0,.6)}
+  #xlTarget:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
   /* ---- search bar + filters ---- */
-  .searchrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .searchrow{display:flex;gap:12px;flex-wrap:nowrap;align-items:center;justify-content:space-between}
   /* fixed size, so it doesn't grow/shrink when the buttons beside it change
      (Tabs <-> Side by side, admin Add / status filter); the buttons sit at the right */
   /* every control in the row: same 48px height + pill shape, each with its own border colour */
   .searchrow{--h:48px}
-  .searchbar{flex:0 1 560px;min-width:280px;display:flex;align-items:center;gap:12px;cursor:text;
+  .searchbar{flex:0 1 560px;min-width:160px;display:flex;align-items:center;gap:12px;cursor:text;
              height:var(--h);padding:0 20px 0 16px;border-radius:24px;background:var(--surface-low);
              border:1.5px solid #8FC9A4;
              transition:background-color .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease)}
@@ -141,14 +149,16 @@
      font-size:16px;letter-spacing:.5px;color:var(--on-surface)}
   #q::placeholder{color:var(--on-surface-variant);opacity:.85}
 
-  .searchrow select{height:var(--h);min-width:180px;padding:0 44px 0 20px;border-radius:24px;
+  .searchrow select{height:var(--h);flex:0 1 220px;min-width:130px;padding:0 44px 0 20px;border-radius:24px;
+                    text-overflow:ellipsis;
                     border:1.5px solid #9DB4D6;color:var(--on-surface);
                     background:var(--chevron) no-repeat right 14px center / 24px, transparent;
                     -webkit-appearance:none;appearance:none;cursor:pointer;outline:none;
                     transition:border-color .15s, box-shadow .15s}
   /* left group: search + filters + Clear;  right group: (admin Add) + view switch */
-  .sgroup{display:flex;gap:12px;flex-wrap:wrap;align-items:center;flex:1 1 auto;min-width:0}
-  .vgroup{display:flex;gap:12px;align-items:center;margin-left:auto}
+  .sgroup{display:flex;gap:12px;flex-wrap:nowrap;align-items:center;flex:1 1 auto;min-width:0}
+  .vgroup{display:flex;gap:12px;align-items:center;margin-left:auto;flex-shrink:0}
+  #clearBtn{flex-shrink:0}
 
   /* M3 segmented button: Tabs | Side by side */
   .seg{display:inline-flex;height:var(--h);border:1.5px solid var(--qfl-accent);border-radius:24px;overflow:hidden}
@@ -322,8 +332,6 @@
   body.tab-emails #extCol{display:none}
   #statusSel{display:none}
   body.admin.tab-emails #statusSel{display:inline-block}
-  .xl{display:none}
-  body.admin.tab-emails .xl{display:inline-flex}
 
   /* ---- side-by-side view: both lists at once, one search box filters both ---- */
   .colhead{display:none;align-items:center;gap:12px;margin:0 4px 12px;min-height:40px}
@@ -337,7 +345,6 @@
   body.split #extCol, body.split #emailCol{display:block}
   body.split .colhead{display:flex}
   body.admin.split #statusSel{display:inline-block}
-  body.admin.split .xl{display:inline-flex}
   body.split .tablewrap{max-height:max(360px, calc(100vh - 290px));overflow:auto}
   body.split thead th{position:sticky;top:0;z-index:1}
   @media(max-width:1099px){ #viewSeg{display:none} }
@@ -366,6 +373,7 @@
     .panel{padding:16px}
     .tab{min-width:0;padding:0 14px}
     .tabs .count{display:none}
+    .searchrow, .sgroup{flex-wrap:wrap}
     .searchrow select{flex:1 1 150px;min-width:0}
     .searchbar{flex:1 1 100%;min-width:0}
     .sgroup{flex-basis:100%}
@@ -412,11 +420,17 @@
   <div class="adminbar">
     <span class="msg"><svg class="ic"><use href="#i-lockopen"/></svg>Admin mode is on &mdash; you can add, edit and delete extensions and emails.</span>
     <span class="spacer"></span>
-    <button class="ghost xl" id="dlBtn" title="Download all emails (Active and Inactive) as an Excel file"><svg class="ic"><use href="#i-download"/></svg>Download Excel</button>
-    <button class="ghost xl" id="ulBtn" title="Upload an Excel file: new emails are added, existing ones updated, nothing is deleted"><svg class="ic"><use href="#i-upload"/></svg>Upload Excel</button>
+    <span class="xlgroup" role="group" aria-label="Excel download / upload">
+      <select id="xlTarget" title="Choose which list to download or upload">
+        <option value="ext">Phonebook</option>
+        <option value="emails">Emails</option>
+      </select>
+      <button class="ghost" id="dlBtn"><svg class="ic"><use href="#i-download"/></svg>Download</button>
+      <button class="ghost" id="ulBtn"><svg class="ic"><use href="#i-upload"/></svg>Upload</button>
+    </span>
     <input type="file" id="ulFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none">
     <button class="ghost" id="pwBtn"><svg class="ic"><use href="#i-key"/></svg>Change password</button>
-    <button class="ghost" id="lockBtn"><svg class="ic"><use href="#i-logout"/></svg>Log out</button>
+    <!-- <button class="ghost" id="lockBtn"><svg class="ic"><use href="#i-logout"/></svg>Log out</button> -->
   </div>
 
   <div class="stick">
@@ -1061,7 +1075,7 @@ function logout(quiet){
   loadEmails();            // Inactive emails disappear again
   if (!quiet) toast('Logged out.');
 }
-$('lockBtn').onclick = function(){ logout(); };
+//$('lockBtn').onclick = function(){ logout(); };
 $('loginCancel').onclick = function(){ hide(loginOverlay); };
 
 /* =======================================================
@@ -1375,11 +1389,11 @@ function removeEmail(id){
 }
 
 /* ---- Excel download / upload (admin only - the server checks the token too) ---- */
-$('dlBtn').onclick = function(){
+function excelDownload(btnId, apiBase, fallbackName){
   if (!isAdmin()) return;
-  var btn = $('dlBtn'); btn.disabled = true;
-  var name = 'QFL_Emails.xlsx';
-  fetch(EMAIL_API + '/export', { headers: { 'X-Admin-Token': TOKEN } }).then(function(r){
+  var btn = $(btnId); btn.disabled = true;
+  var name = fallbackName;
+  fetch(apiBase + '/export', { headers: { 'X-Admin-Token': TOKEN } }).then(function(r){
     if (r.status === 401) { logout(true); throw new Error('Your session ended. Please log in again.'); }
     if (!r.ok) throw new Error('Download failed.');
     var m = /filename="([^"]+)"/.exec(r.headers.get('Content-Disposition') || '');
@@ -1397,38 +1411,65 @@ $('dlBtn').onclick = function(){
     btn.disabled = false;
     toast(err && err.message && err.message !== 'Failed to fetch' ? err.message : 'Could not reach the server.');
   });
-};
+}
 
-var UL_HTML = $('ulBtn').innerHTML;     // restored after an upload
-$('ulBtn').onclick = function(){ if (isAdmin()) $('ulFile').click(); };
-
-$('ulFile').onchange = function(){
-  var f = this.files && this.files[0];
-  this.value = '';                 // so the same file can be picked again later
-  if (!f) return;
-  if (!/\.xlsx$/i.test(f.name)) { toast('Please choose an Excel .xlsx file.'); return; }
-  var btn = $('ulBtn'); btn.disabled = true;
-  var old = UL_HTML; btn.textContent = 'Uploading...';
-  fetch(EMAIL_API + '/import', {
-    method: 'POST',
-    headers: { 'X-Admin-Token': TOKEN, 'Content-Type': 'application/octet-stream' },
-    body: f
-  }).then(function(r){
-    return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; },
-                         function(){ return { ok: r.ok, status: r.status, j: {} }; });
-  }).then(function(res){
-    btn.disabled = false; btn.innerHTML = old;
-    if (res.status === 401) { toast('Your session ended. Please log in again.'); logout(true); return; }
-    if (!res.ok) { toast(res.j.error || 'Upload failed.'); return; }
-    var j = res.j;
-    toast('Imported: ' + j.added + ' added, ' + j.updated + ' updated, ' +
-          j.unchanged + ' unchanged' + (j.skipped ? ', ' + j.skipped + ' skipped (no valid email)' : '') + '.');
-    loadEmails();
-  }).catch(function(){
-    btn.disabled = false; btn.innerHTML = old;
-    toast('Could not reach the server.');
-  });
+/* one Download + one Upload button; the dropdown says which list they act on */
+var XL = {
+  ext:    { api: API,       file: 'QFL_Extensions.xlsx', skip: 'missing name or valid extension',
+            reload: function(){ load(); },
+            dl: 'Download the whole phonebook (extensions) as an Excel file',
+            ul: 'Upload a phonebook Excel file: new extensions are added, existing ones updated, nothing is deleted' },
+  emails: { api: EMAIL_API, file: 'QFL_Emails.xlsx',     skip: 'no valid email',
+            reload: function(){ loadEmails(); },
+            dl: 'Download all emails (Active and Inactive) as an Excel file',
+            ul: 'Upload an emails Excel file: new emails are added, existing ones updated, nothing is deleted' }
 };
+function xlTarget(){ return XL[$('xlTarget').value] || XL.ext; }
+function xlTitles(){
+  var t = xlTarget();
+  $('dlBtn').title = t.dl;
+  $('ulBtn').title = t.ul;
+}
+$('xlTarget').addEventListener('change', xlTitles);
+xlTitles();
+
+function excelUpload(btnId, fileId){
+  var btn = $(btnId), input = $(fileId);
+  var old = btn.innerHTML;          // restored after an upload
+  var target = null;                // fixed when the file picker opens
+  btn.onclick = function(){ if (isAdmin()) { target = xlTarget(); input.click(); } };
+  input.onchange = function(){
+    var f = this.files && this.files[0];
+    this.value = '';                 // so the same file can be picked again later
+    if (!f || !target) return;
+    if (!/\.xlsx$/i.test(f.name)) { toast('Please choose an Excel .xlsx file.'); return; }
+    var apiBase = target.api, skipNote = target.skip, reload = target.reload;
+    btn.disabled = true;
+    btn.textContent = 'Uploading...';
+    fetch(apiBase + '/import', {
+      method: 'POST',
+      headers: { 'X-Admin-Token': TOKEN, 'Content-Type': 'application/octet-stream' },
+      body: f
+    }).then(function(r){
+      return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; },
+                           function(){ return { ok: r.ok, status: r.status, j: {} }; });
+    }).then(function(res){
+      btn.disabled = false; btn.innerHTML = old;
+      if (res.status === 401) { toast('Your session ended. Please log in again.'); logout(true); return; }
+      if (!res.ok) { toast(res.j.error || 'Upload failed.'); return; }
+      var j = res.j;
+      toast('Imported: ' + j.added + ' added, ' + j.updated + ' updated, ' +
+            j.unchanged + ' unchanged' + (j.skipped ? ', ' + j.skipped + ' skipped (' + skipNote + ')' : '') + '.');
+      reload();
+    }).catch(function(){
+      btn.disabled = false; btn.innerHTML = old;
+      toast('Could not reach the server.');
+    });
+  };
+}
+
+$('dlBtn').onclick = function(){ var t = xlTarget(); excelDownload('dlBtn', t.api, t.file); };
+excelUpload('ulBtn', 'ulFile');
 
 /* ---- switching tabs / side-by-side view ---- */
 function renderCurrent(){
@@ -1537,6 +1578,8 @@ function setTab(t, animate){
   var prev = TAB;
   TAB = t === 'emails' ? 'emails' : 'ext';
   document.body.classList.toggle('tab-emails', TAB === 'emails');
+  $('xlTarget').value = TAB;        // Excel dropdown follows the open tab
+  if (typeof XL !== 'undefined') xlTitles();
   $('tabExt').className = 'tab' + (TAB === 'ext' ? ' on' : '');
   $('tabEmails').className = 'tab' + (TAB === 'emails' ? ' on' : '');
   setPlaceholder();

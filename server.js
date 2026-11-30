@@ -20,6 +20,7 @@ const DATA_FILE = path.join(DIR, 'data.json');
 const CONFIG_FILE = path.join(DIR, 'config.json');
 const EMAILS_FILE = path.join(DIR, 'emails.json');
 const EMAILS_BACKUP = path.join(DIR, 'emails.backup.json');
+const DATA_UPLOAD_BACKUP = path.join(DIR, 'data.upload-backup.json');
 
 /* =========================================================
    1. FILE STORAGE
@@ -316,6 +317,96 @@ function validate(body, list, ignoreId) {
   return { rec: rec };
 }
 
+/* Excel upload for the phone list. Columns are found by their header text.
+   A row is matched to an existing record by its ID (our own download has an
+   ID column), otherwise by name + extension. Matched records are updated,
+   the rest are added. Records that are not in the file are kept. */
+function contactKey(name, ext) {
+  return (clean(name).replace(/\s+/g, ' ') + '|' + clean(ext).replace(/\s+/g, ' ')).toLowerCase();
+}
+
+function importContacts(buf) {
+  const rows = xlsx.read(buf);
+  let h = -1, col = null;
+  for (let i = 0; i < Math.min(rows.length, 10) && h === -1; i++) {
+    const head = rows[i].map(c => clean(c).toLowerCase());
+    const find = test => head.findIndex(test);
+    const c = {
+      id: find(t => t === 'id'),
+      name: find(t => t.indexOf('name') !== -1),
+      ext: find(t => t.indexOf('ext') !== -1),
+      designation: find(t => t.indexOf('designation') !== -1 || t === 'title'),
+      department: find(t => t.indexOf('department') !== -1 || t === 'dept')
+    };
+    if (c.name !== -1 && c.ext !== -1) { h = i; col = c; }
+  }
+  if (h === -1) throw new Error('No "Name" and "Extension" columns were found at the top of the sheet.');
+
+  const list = readData();
+  const byId = {};
+  list.forEach(r => { byId[r.id] = r; });
+  const used = {};               // each existing record is matched at most once
+  const out = { added: 0, updated: 0, unchanged: 0, skipped: 0 };
+
+  rows.slice(h + 1).forEach(row => {
+    const get = i => (i === -1 ? '' : clean(row[i]));
+    const rec = {
+      name: get(col.name).replace(/\s+/g, ' '),
+      ext: get(col.ext),
+      designation: get(col.designation),
+      department: get(col.department)
+    };
+    if (!rec.name && !rec.ext && !rec.designation && !rec.department) return;   // empty line
+    if (!rec.name || !rec.ext || !/^[0-9/\- ]+$/.test(rec.ext)) { out.skipped++; return; }
+
+    let old = null;
+    const id = Number(get(col.id));
+    if (id && byId[id] && !used[id]) old = byId[id];
+    if (!old) {
+      const key = contactKey(rec.name, rec.ext);
+      const same = list.filter(r => !used[r.id] && contactKey(r.name, r.ext) === key);
+      old = same.find(r => clean(r.department).toLowerCase() === rec.department.toLowerCase()) || same[0] || null;
+    }
+    if (col.designation === -1 && old) rec.designation = old.designation;
+    if (col.department === -1 && old) rec.department = old.department;
+
+    if (!old) {
+      const added = Object.assign({ id: nextId(list) }, rec);
+      list.push(added);
+      byId[added.id] = added;
+      used[added.id] = true;
+      out.added++;
+      return;
+    }
+    used[old.id] = true;
+    if (old.name === rec.name && old.ext === rec.ext &&
+        old.designation === rec.designation && old.department === rec.department) {
+      out.unchanged++;
+      return;
+    }
+    Object.assign(old, rec);
+    out.updated++;
+  });
+
+  if (out.added || out.updated) {
+    if (fs.existsSync(DATA_FILE)) fs.copyFileSync(DATA_FILE, DATA_UPLOAD_BACKUP);
+    writeData(list);
+  }
+  return out;
+}
+
+function sendXlsx(res, file, baseName) {
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  res.writeHead(200, {
+    'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'Content-Disposition': 'attachment; filename="' + baseName + '_' + stamp + '.xlsx"',
+    'Content-Length': file.length,
+    'Cache-Control': 'no-store'
+  });
+  res.end(file);
+}
+
 /* ---- email list ---- */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -514,6 +605,24 @@ const server = http.createServer(async (req, res) => {
     }
 
     /* ---- the phone list ---- */
+    if (p === '/api/contacts/export' && req.method === 'GET') {
+      if (!sessionOk(token)) return sendJson(res, 401, { error: 'Please log in as admin first.' });
+      const rows = [['ID', 'Name', 'Extension', 'Designation', 'Department']].concat(
+        readData().map(r => [r.id, r.name, r.ext, r.designation, r.department]));
+      return sendXlsx(res, xlsx.write(rows, 'Extensions'), 'QFL_Extensions');
+    }
+
+    if (p === '/api/contacts/import' && req.method === 'POST') {
+      if (!sessionOk(token)) return sendJson(res, 401, { error: 'Please log in as admin first.' });
+      const buf = await readRaw(req, 5 * 1024 * 1024);
+      if (!buf.length) return sendJson(res, 400, { error: 'No file was received.' });
+      try {
+        return sendJson(res, 200, Object.assign({ ok: true }, importContacts(buf)));
+      } catch (e) {
+        return sendJson(res, 400, { error: e.message || 'Could not read the Excel file.' });
+      }
+    }
+
     if (p === '/api/contacts' || p.startsWith('/api/contacts/')) {
       const idPart = p.startsWith('/api/contacts/') ? p.slice('/api/contacts/'.length) : '';
       const id = idPart ? Number(idPart) : null;
@@ -571,16 +680,7 @@ const server = http.createServer(async (req, res) => {
       if (!sessionOk(token)) return sendJson(res, 401, { error: 'Please log in as admin first.' });
       const rows = [['First Name', 'Last Name', 'Email Address', 'Status']].concat(
         readEmails().slice().sort(byName).map(r => [r.firstName, r.lastName, r.email, r.status]));
-      const file = xlsx.write(rows, 'Emails');
-      const d = new Date();
-      const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-      res.writeHead(200, {
-        'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'Content-Disposition': 'attachment; filename="QFL_Emails_' + stamp + '.xlsx"',
-        'Content-Length': file.length,
-        'Cache-Control': 'no-store'
-      });
-      return res.end(file);
+      return sendXlsx(res, xlsx.write(rows, 'Emails'), 'QFL_Emails');
     }
 
     if (p === '/api/emails/import' && req.method === 'POST') {

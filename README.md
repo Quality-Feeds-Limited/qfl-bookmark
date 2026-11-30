@@ -164,7 +164,8 @@ goes back to `1234`.
 | `data.backup.json` | Untouched copy of the first import, in case you need to restore. |
 | `emails.json` | The email list (Emails tab). Contains Inactive addresses too, so it **cannot be downloaded through the browser** (403). |
 | `emails.backup.json` | Copy of `emails.json` taken just before each Excel upload. |
-| `xlsx.js` | Small Excel (.xlsx) reader/writer for the email download/upload. Zero packages. |
+| `data.upload-backup.json` | Copy of `data.json` taken just before each Extensions Excel upload. |
+| `xlsx.js` | Small Excel (.xlsx) reader/writer for the extension and email download/upload. Zero packages. |
 | `otp.log` | Only created in `console` mail mode. Safe to delete. |
 
 ### Data format
@@ -209,15 +210,38 @@ appear in no address (e.g. DIRECTORS) show an empty email list.
 - **Admin** sees Active and Inactive (Inactive rows are greyed out), can
   filter by status, and can Add / Edit / Delete. To hide someone without
   losing the record, edit it and set the status to *Inactive*.
-- **Download Excel** (admin only) saves every email, Active and Inactive, as
+- **Download Emails** (admin only) saves every email, Active and Inactive, as
   an .xlsx file: First Name, Last Name, Email Address, Status.
-- **Upload Excel** (admin only) reads an .xlsx file — our own download or the
+- **Upload Emails** (admin only) reads an .xlsx file — our own download or the
   Google Workspace user export (`User_Download_….xlsx`) — and **merges by
   email address**: new addresses are added, existing ones get their name and
   status updated, and addresses missing from the file are **kept**, never
   deleted. Status "Active" stays Active; anything else (Suspended, Inactive…)
   becomes Inactive. A copy of the old list is saved to `emails.backup.json`
   first.
+
+### Extensions in Excel
+
+On the Extensions tab (or in the side-by-side view) the admin bar shows
+**Download Extensions** and **Upload Extensions**.
+
+- **Download Extensions** saves the whole phone list as an .xlsx file:
+  ID, Name, Extension, Designation, Department.
+- **Upload Extensions** reads an .xlsx file and **merges** it into the list.
+  The easiest way: download, edit in Excel, upload.
+  - Columns are found by their header text: a column containing *Name* and
+    one containing *Ext* are required; *Designation*, *Department* and *ID*
+    are optional.
+  - A row with an **ID** updates that record, so you can change someone's
+    name or extension. Leave ID empty for new people.
+  - A row without an ID is matched by name + extension (if the same person
+    appears in two departments, the one with the same department wins).
+    Matched rows are updated, the rest are added.
+  - Rows without a name or with an invalid extension are skipped and counted.
+  - People missing from the file are **kept**, never deleted. Use the
+    Delete button to remove someone.
+  - A copy of the old list is saved to `data.upload-backup.json` first.
+    (`data.backup.json`, the original PDF import, is never touched.)
 
 ---
 
@@ -230,6 +254,8 @@ appear in no address (e.g. DIRECTORS) show an empty email list.
 | POST | `/api/contacts` | create | yes |
 | PUT | `/api/contacts/:id` | update | yes |
 | DELETE | `/api/contacts/:id` | delete | yes |
+| GET | `/api/contacts/export` | download all extensions as .xlsx | yes |
+| POST | `/api/contacts/import` | upload an .xlsx (raw file as the body) | yes |
 | GET | `/api/emails` | Active emails (all emails when logged in) | no |
 | POST / PUT / DELETE | `/api/emails`, `/api/emails/:id` | change the email list | yes |
 | GET | `/api/emails/export` | download all emails as .xlsx | yes |
