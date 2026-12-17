@@ -1,7 +1,7 @@
 /*
  * QFL Extension Finder - simple Node.js server (no frameworks, no npm install)
  *
- * Storage : data.json    (the phone list)
+ * Storage : data.json    (the phone + email list - private, served only through /api)
  * Settings: config.json  (admin password - stored encrypted - and email settings)
  *
  * Run:  node server.js      then open http://localhost:4000
@@ -13,13 +13,12 @@ const path = require('path');
 const crypto = require('crypto');
 const mailer = require('./mailer');
 const xlsx = require('./xlsx');
+const { guessDepartment } = require('./departments');
 
 const PORT = process.env.PORT || 4000;
 const DIR = __dirname;
 const DATA_FILE = path.join(DIR, 'data.json');
 const CONFIG_FILE = path.join(DIR, 'config.json');
-const EMAILS_FILE = path.join(DIR, 'emails.json');
-const EMAILS_BACKUP = path.join(DIR, 'emails.backup.json');
 const DATA_UPLOAD_BACKUP = path.join(DIR, 'data.upload-backup.json');
 
 /* =========================================================
@@ -43,12 +42,6 @@ function readData() {
   return Array.isArray(arr) ? arr : [];
 }
 function writeData(list) { writeJsonSafely(DATA_FILE, list); }
-
-function readEmails() {
-  const arr = readJson(EMAILS_FILE, []);
-  return Array.isArray(arr) ? arr : [];
-}
-function writeEmails(list) { writeJsonSafely(EMAILS_FILE, list); }
 
 function readConfig() { return readJson(CONFIG_FILE, {}); }
 function writeConfig(cfg) { writeJsonSafely(CONFIG_FILE, cfg); }
@@ -241,9 +234,10 @@ const MIME = {
 };
 
 // never let a browser download these
-// emails.json holds the Inactive addresses too - those must only reach a logged-in admin
+// data.json holds the Inactive records too - those must only reach a logged-in admin
 const PRIVATE_FILES = ['config.json', 'config.json.tmp', 'otp.log', 'mailer.js', 'server.js',
-  'xlsx.js', 'emails.json', 'emails.json.tmp', 'emails.backup.json'];
+  'xlsx.js', 'departments.js', 'data.json', 'data.json.tmp', 'data.backup.json',
+  'data.upload-backup.json'];
 
 /* friendly page addresses -> the real file on disk.
    "/" is the Bookmarks page, the phone list lives at "/phonebook".
@@ -302,25 +296,46 @@ function noteFail(ip) {
    6. RECORD VALIDATION
    ========================================================= */
 
+const EXT_RE = /^[0-9/\- ]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function normStatus(v) {
+  const s = clean(v).toLowerCase();
+  return (s === '' || s === 'active') ? 'Active' : 'Inactive';
+}
+
+// visitors only ever see the Active records
+function isActive(r) { return normStatus(r.status) === 'Active'; }
+
+/* A record needs a name plus an extension, an email address, or both.
+   An email with no department gets one guessed from the address. */
 function validate(body, list, ignoreId) {
   const rec = {
-    name: clean(body.name),
+    name: clean(body.name).replace(/\s+/g, ' '),
     ext: clean(body.ext),
+    email: clean(body.email).toLowerCase(),
     designation: clean(body.designation),
-    department: clean(body.department)
+    department: clean(body.department),
+    status: normStatus(body.status)
   };
   if (!rec.name) return { error: 'Name is required.' };
-  if (!rec.ext) return { error: 'Extension number is required.' };
-  if (!/^[0-9/\- ]+$/.test(rec.ext)) return { error: 'Extension may contain only digits, spaces, - and /.' };
-  const clash = list.find(r => r.ext === rec.ext && r.id !== ignoreId);
-  if (clash) return { warn: 'Extension ' + rec.ext + ' is also used by ' + clash.name + '.', rec: rec };
-  return { rec: rec };
+  if (!rec.ext && !rec.email) return { error: 'An extension number or an email address is required.' };
+  if (rec.ext && !EXT_RE.test(rec.ext)) return { error: 'Extension may contain only digits, spaces, - and /.' };
+  if (rec.email && !EMAIL_RE.test(rec.email)) return { error: 'That does not look like an email address.' };
+  if (!rec.department && rec.email) rec.department = guessDepartment(rec.email);
+  const warns = [];
+  const extClash = rec.ext && list.find(r => r.ext === rec.ext && r.id !== ignoreId);
+  if (extClash) warns.push('Extension ' + rec.ext + ' is also used by ' + extClash.name + '.');
+  const mailClash = rec.email && list.find(r => clean(r.email).toLowerCase() === rec.email && r.id !== ignoreId);
+  if (mailClash) warns.push(rec.email + ' is also used by ' + mailClash.name + '.');
+  return warns.length ? { warn: warns.join(' '), rec: rec } : { rec: rec };
 }
 
 /* Excel upload for the phone list. Columns are found by their header text.
    A row is matched to an existing record by its ID (our own download has an
-   ID column), otherwise by name + extension. Matched records are updated,
-   the rest are added. Records that are not in the file are kept. */
+   ID column), otherwise by name + extension, or - for a row without an
+   extension - by email address. Matched records are updated, the rest are
+   added. Records that are not in the file are kept. */
 function contactKey(name, ext) {
   return (clean(name).replace(/\s+/g, ' ') + '|' + clean(ext).replace(/\s+/g, ' ')).toLowerCase();
 }
@@ -335,12 +350,14 @@ function importContacts(buf) {
       id: find(t => t === 'id'),
       name: find(t => t.indexOf('name') !== -1),
       ext: find(t => t.indexOf('ext') !== -1),
+      email: find(t => t.indexOf('email') !== -1 || t.indexOf('e-mail') !== -1),
       designation: find(t => t.indexOf('designation') !== -1 || t === 'title'),
-      department: find(t => t.indexOf('department') !== -1 || t === 'dept')
+      department: find(t => t.indexOf('department') !== -1 || t === 'dept'),
+      status: find(t => t.indexOf('status') !== -1)
     };
-    if (c.name !== -1 && c.ext !== -1) { h = i; col = c; }
+    if (c.name !== -1 && (c.ext !== -1 || c.email !== -1)) { h = i; col = c; }
   }
-  if (h === -1) throw new Error('No "Name" and "Extension" columns were found at the top of the sheet.');
+  if (h === -1) throw new Error('No "Name" plus "Extension" or "Email" columns were found at the top of the sheet.');
 
   const list = readData();
   const byId = {};
@@ -353,22 +370,38 @@ function importContacts(buf) {
     const rec = {
       name: get(col.name).replace(/\s+/g, ' '),
       ext: get(col.ext),
+      email: get(col.email).toLowerCase(),
       designation: get(col.designation),
-      department: get(col.department)
+      department: get(col.department),
+      status: col.status === -1 ? '' : normStatus(get(col.status))
     };
-    if (!rec.name && !rec.ext && !rec.designation && !rec.department) return;   // empty line
-    if (!rec.name || !rec.ext || !/^[0-9/\- ]+$/.test(rec.ext)) { out.skipped++; return; }
+    if (!rec.name && !rec.ext && !rec.email && !rec.designation && !rec.department) return;   // empty line
+    if (!rec.name || (rec.ext && !EXT_RE.test(rec.ext)) || (rec.email && !EMAIL_RE.test(rec.email))) {
+      out.skipped++; return;
+    }
 
     let old = null;
     const id = Number(get(col.id));
     if (id && byId[id] && !used[id]) old = byId[id];
-    if (!old) {
+    if (!old && rec.ext) {
       const key = contactKey(rec.name, rec.ext);
       const same = list.filter(r => !used[r.id] && contactKey(r.name, r.ext) === key);
       old = same.find(r => clean(r.department).toLowerCase() === rec.department.toLowerCase()) || same[0] || null;
     }
-    if (col.designation === -1 && old) rec.designation = old.designation;
-    if (col.department === -1 && old) rec.department = old.department;
+    if (!old && !rec.ext && rec.email) {
+      old = list.find(r => !used[r.id] && !clean(r.ext) && clean(r.email).toLowerCase() === rec.email) || null;
+    }
+    // a column that is not in the file keeps the old value
+    if (old) {
+      if (col.ext === -1) rec.ext = clean(old.ext);
+      if (col.email === -1) rec.email = clean(old.email);
+      if (col.designation === -1) rec.designation = clean(old.designation);
+      if (col.department === -1) rec.department = clean(old.department);
+      if (col.status === -1) rec.status = normStatus(old.status);
+    }
+    if (!rec.status) rec.status = 'Active';
+    if (!rec.ext && !rec.email) { out.skipped++; return; }
+    if (!rec.department && rec.email) rec.department = guessDepartment(rec.email);
 
     if (!old) {
       const added = Object.assign({ id: nextId(list) }, rec);
@@ -379,8 +412,9 @@ function importContacts(buf) {
       return;
     }
     used[old.id] = true;
-    if (old.name === rec.name && old.ext === rec.ext &&
-        old.designation === rec.designation && old.department === rec.department) {
+    if (old.name === rec.name && old.ext === rec.ext && clean(old.email) === rec.email &&
+        old.designation === rec.designation && old.department === rec.department &&
+        normStatus(old.status) === rec.status) {
       out.unchanged++;
       return;
     }
@@ -405,96 +439,6 @@ function sendXlsx(res, file, baseName) {
     'Cache-Control': 'no-store'
   });
   res.end(file);
-}
-
-/* ---- email list ---- */
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function normStatus(v) {
-  const s = clean(v).toLowerCase();
-  return (s === '' || s === 'active') ? 'Active' : 'Inactive';
-}
-
-function validateEmail(body, list, ignoreId) {
-  const rec = {
-    firstName: clean(body.firstName),
-    lastName: clean(body.lastName),
-    email: clean(body.email).toLowerCase(),
-    status: normStatus(body.status)
-  };
-  if (!rec.firstName) return { error: 'First name is required.' };
-  if (!rec.email) return { error: 'Email address is required.' };
-  if (!EMAIL_RE.test(rec.email)) return { error: 'That does not look like an email address.' };
-  const clash = list.find(r => String(r.email).toLowerCase() === rec.email && r.id !== ignoreId);
-  if (clash) return { error: rec.email + ' is already in the list (' + clash.firstName + ' ' + clash.lastName + ').' };
-  return { rec: rec };
-}
-
-function byName(a, b) {
-  return (a.firstName + ' ' + a.lastName).toLowerCase()
-    .localeCompare((b.firstName + ' ' + b.lastName).toLowerCase());
-}
-
-/* Excel upload: find the columns by their header text, then merge by email
-   address. Addresses that are not in the file are kept - nothing is deleted. */
-function importEmails(buf) {
-  const rows = xlsx.read(buf);
-  let h = -1, col = null;
-  for (let i = 0; i < Math.min(rows.length, 10) && h === -1; i++) {
-    const head = rows[i].map(c => clean(c).toLowerCase());
-    const find = test => head.findIndex(test);
-    const c = {
-      first: find(t => t.indexOf('first') !== -1),
-      last: find(t => t.indexOf('last') !== -1),
-      email: find(t => t.indexOf('email') !== -1 || t.indexOf('e-mail') !== -1),
-      status: find(t => t.indexOf('status') !== -1)
-    };
-    if (c.email !== -1) { h = i; col = c; }
-  }
-  if (h === -1) throw new Error('No "Email Address" column was found at the top of the sheet.');
-
-  const list = readEmails();
-  const byEmail = {};
-  list.forEach(r => { byEmail[String(r.email).toLowerCase()] = r; });
-  const seen = {};
-  const out = { added: 0, updated: 0, unchanged: 0, skipped: 0 };
-
-  rows.slice(h + 1).forEach(row => {
-    const get = i => (i === -1 ? '' : clean(row[i]));
-    const email = get(col.email).toLowerCase();
-    if (!email && !get(col.first) && !get(col.last)) return;          // empty line
-    if (!EMAIL_RE.test(email) || seen[email]) { out.skipped++; return; }
-    seen[email] = true;
-    const rec = {
-      firstName: get(col.first) || email.split('@')[0],
-      lastName: get(col.last),
-      email: email,
-      status: col.status === -1 ? null : normStatus(get(col.status))
-    };
-    const old = byEmail[email];
-    if (!old) {
-      if (!rec.status) rec.status = 'Active';
-      const added = Object.assign({ id: nextId(list) }, rec);
-      list.push(added);
-      byEmail[email] = added;
-      out.added++;
-      return;
-    }
-    if (!rec.status) rec.status = old.status;
-    if (old.firstName === rec.firstName && old.lastName === rec.lastName && old.status === rec.status) {
-      out.unchanged++;
-      return;
-    }
-    Object.assign(old, rec);
-    out.updated++;
-  });
-
-  if (out.added || out.updated) {
-    if (fs.existsSync(EMAILS_FILE)) fs.copyFileSync(EMAILS_FILE, EMAILS_BACKUP);
-    writeEmails(list);
-  }
-  return out;
 }
 
 /* =========================================================
@@ -607,8 +551,8 @@ const server = http.createServer(async (req, res) => {
     /* ---- the phone list ---- */
     if (p === '/api/contacts/export' && req.method === 'GET') {
       if (!sessionOk(token)) return sendJson(res, 401, { error: 'Please log in as admin first.' });
-      const rows = [['ID', 'Name', 'Extension', 'Designation', 'Department']].concat(
-        readData().map(r => [r.id, r.name, r.ext, r.designation, r.department]));
+      const rows = [['ID', 'Name', 'Extension', 'Email', 'Designation', 'Department', 'Status']].concat(
+        readData().map(r => [r.id, r.name, r.ext, r.email || '', r.designation, r.department, normStatus(r.status)]));
       return sendXlsx(res, xlsx.write(rows, 'Extensions'), 'QFL_Extensions');
     }
 
@@ -627,17 +571,19 @@ const server = http.createServer(async (req, res) => {
       const idPart = p.startsWith('/api/contacts/') ? p.slice('/api/contacts/'.length) : '';
       const id = idPart ? Number(idPart) : null;
 
-      // anyone may read; only a logged-in admin may change anything
-      if (req.method !== 'GET' && !sessionOk(token)) {
+      // anyone may read the Active records; only a logged-in admin sees the
+      // Inactive ones or may change anything
+      const admin = sessionOk(token);
+      if (req.method !== 'GET' && !admin) {
         return sendJson(res, 401, { error: 'Please log in as admin first.' });
       }
 
       const list = readData();
 
-      if (req.method === 'GET' && !id) return sendJson(res, 200, list);
+      if (req.method === 'GET' && !id) return sendJson(res, 200, admin ? list : list.filter(isActive));
 
       if (req.method === 'GET' && id) {
-        const found = list.find(r => r.id === id);
+        const found = list.find(r => r.id === id && (admin || isActive(r)));
         if (!found) return sendJson(res, 404, { error: 'Not found' });
         return sendJson(res, 200, found);
       }
@@ -674,80 +620,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 405, { error: 'Method not allowed' });
     }
 
-    /* ---- the email list ----
-       everyone sees the Active addresses; a logged-in admin sees all of them */
-    if (p === '/api/emails/export' && req.method === 'GET') {
-      if (!sessionOk(token)) return sendJson(res, 401, { error: 'Please log in as admin first.' });
-      const rows = [['First Name', 'Last Name', 'Email Address', 'Status']].concat(
-        readEmails().slice().sort(byName).map(r => [r.firstName, r.lastName, r.email, r.status]));
-      return sendXlsx(res, xlsx.write(rows, 'Emails'), 'QFL_Emails');
-    }
-
-    if (p === '/api/emails/import' && req.method === 'POST') {
-      if (!sessionOk(token)) return sendJson(res, 401, { error: 'Please log in as admin first.' });
-      const buf = await readRaw(req, 5 * 1024 * 1024);
-      if (!buf.length) return sendJson(res, 400, { error: 'No file was received.' });
-      try {
-        return sendJson(res, 200, Object.assign({ ok: true }, importEmails(buf)));
-      } catch (e) {
-        return sendJson(res, 400, { error: e.message || 'Could not read the Excel file.' });
-      }
-    }
-
-    if (p === '/api/emails' || p.startsWith('/api/emails/')) {
-      const idPart = p.startsWith('/api/emails/') ? p.slice('/api/emails/'.length) : '';
-      const id = idPart ? Number(idPart) : null;
-      const admin = sessionOk(token);
-
-      if (req.method !== 'GET' && !admin) {
-        return sendJson(res, 401, { error: 'Please log in as admin first.' });
-      }
-
-      const list = readEmails();
-
-      if (req.method === 'GET' && !id) {
-        const shown = admin ? list : list.filter(r => r.status === 'Active');
-        return sendJson(res, 200, shown.slice().sort(byName));
-      }
-
-      if (req.method === 'GET' && id) {
-        const found = list.find(r => r.id === id && (admin || r.status === 'Active'));
-        if (!found) return sendJson(res, 404, { error: 'Not found' });
-        return sendJson(res, 200, found);
-      }
-
-      if (req.method === 'POST' && !id) {
-        const body = await readBody(req);
-        const v = validateEmail(body, list, null);
-        if (v.error) return sendJson(res, 400, { error: v.error });
-        const rec = Object.assign({ id: nextId(list) }, v.rec);
-        list.push(rec);
-        writeEmails(list);
-        return sendJson(res, 201, { record: rec });
-      }
-
-      if ((req.method === 'PUT' || req.method === 'PATCH') && id) {
-        const body = await readBody(req);
-        const i = list.findIndex(r => r.id === id);
-        if (i === -1) return sendJson(res, 404, { error: 'Not found' });
-        const v = validateEmail(body, list, id);
-        if (v.error) return sendJson(res, 400, { error: v.error });
-        list[i] = Object.assign({ id: id }, v.rec);
-        writeEmails(list);
-        return sendJson(res, 200, { record: list[i] });
-      }
-
-      if (req.method === 'DELETE' && id) {
-        const i = list.findIndex(r => r.id === id);
-        if (i === -1) return sendJson(res, 404, { error: 'Not found' });
-        const removed = list.splice(i, 1)[0];
-        writeEmails(list);
-        return sendJson(res, 200, { record: removed });
-      }
-
-      return sendJson(res, 405, { error: 'Method not allowed' });
-    }
-
     /* ---- the web page ---- */
     if (req.method === 'GET') return serveStatic(res, p);
 
@@ -765,7 +637,6 @@ const server = http.createServer(async (req, res) => {
 
 if (!fs.existsSync(DATA_FILE)) writeData([]);
 if (!fs.existsSync(CONFIG_FILE)) writeConfig({});
-if (!fs.existsSync(EMAILS_FILE)) writeEmails([]);
 
 const bak = path.join(DIR, 'data.backup.json');
 if (!fs.existsSync(bak)) fs.copyFileSync(DATA_FILE, bak);
@@ -780,7 +651,6 @@ server.listen(PORT, () => {
   console.log('  ------------------------------------');
   console.log('  Open:      http://localhost:' + PORT);
   console.log('  Data:      ' + DATA_FILE + '  (' + readData().length + ' records)');
-  console.log('  Emails:    ' + EMAILS_FILE + '  (' + readEmails().length + ' addresses)');
   console.log('  Admin:     click "Admin" on the page');
   console.log('  Password:  encrypted in config.json (scrypt)');
   console.log('  Reset mail: mode "' + mode + '"' +

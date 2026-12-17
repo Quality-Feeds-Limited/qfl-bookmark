@@ -2,7 +2,7 @@
 
 Extension-number search for Quality Feeds Limited.
 Plain JavaScript only — no login for staff, no database, **no npm packages at all**.
-The phone list lives in `data.json`, the settings in `config.json`.
+The phone + email list lives in `data.json`, the settings in `config.json`.
 
 ---
 
@@ -160,84 +160,77 @@ goes back to `1234`.
 | `mailer.js` | Sends the OTP email. A small SMTP client, also zero packages. |
 | `index.html` | The whole user interface (HTML + CSS + JavaScript in one file). |
 | `config.json` | Encrypted password, recovery email, mail settings. **Keep private.** |
-| `data.json` | Your data — 288 extensions imported from the QFL IP Phone List PDF. |
+| `data.json` | Your data — every contact, with an extension, an email address, or both. Contains Inactive contacts too, so it **cannot be downloaded through the browser** (403). |
 | `data.backup.json` | Untouched copy of the first import, in case you need to restore. |
-| `emails.json` | The email list (Emails tab). Contains Inactive addresses too, so it **cannot be downloaded through the browser** (403). |
-| `emails.backup.json` | Copy of `emails.json` taken just before each Excel upload. |
-| `data.upload-backup.json` | Copy of `data.json` taken just before each Extensions Excel upload. |
-| `xlsx.js` | Small Excel (.xlsx) reader/writer for the extension and email download/upload. Zero packages. |
+| `data.upload-backup.json` | Copy of `data.json` taken just before each Excel upload. |
+| `departments.js` | Guesses a department from an email address (see below). |
+| `xlsx.js` | Small Excel (.xlsx) reader/writer for the download/upload. Zero packages. |
 | `otp.log` | Only created in `console` mail mode. Safe to delete. |
 
 ### Data format
 
 ```json
-{ "id": 1, "name": "Chairman Sir", "ext": "1001",
-  "designation": "Head Office", "department": "DIRECTORS" }
+{ "id": 1, "ext": "1001", "name": "Chairman Sir", "email": "kaiser@qfl.com.bd",
+  "designation": "Head Office", "department": "DIRECTORS", "status": "Active" }
 ```
 
-`emails.json`:
+A contact needs a **name** plus an **extension**, an **email**, or both.
+People who only have an email address have `"ext": ""`. `status` is
+`Active` or `Inactive`.
 
-```json
-{ "id": 1, "firstName": "A. K. M. Muktadir", "lastName": "Ahmed",
-  "email": "it.software@qfl.com.bd", "status": "Active" }
-```
+### The list
 
-### The Emails tab
+The PhoneBook page shows one list: **Ext., Name, Email, Designation,
+Department**. One search box searches all of them; the department filter
+works on every contact. Contacts with an extension come first (by
+extension), email-only contacts after them (by name). Click an extension or
+an email address to copy it; the envelope icon opens a new email.
 
-The PhoneBook page has two tabs: **Extensions** and **Emails** (link straight
-to the second one with `/phonebook#emails`).
+- **Everyone** sees only the **Active** contacts. Inactive ones are removed
+  on the server, so they never reach a visitor's browser.
+- **Admin** sees Active and Inactive (Inactive rows are greyed out), gets a
+  Status column and filter, and can Add / Edit / Delete. To hide someone
+  without losing the record, edit it and set the status to *Inactive*.
 
-On a wide screen (1100px or more) both lists are shown **side by side** by
-default, and one search box filters both at once. The **Tabs / Side by side**
-button switches between the two views; each browser remembers its choice.
-Smaller screens always use tabs.
+### Department from the email address
 
-In the tabs view, switching tabs slides the lists left/right with a fade
-(300 ms), the rows ripple in, and the green underline glides to the active
-tab. Computers set to "reduce motion" (Windows: Settings → Accessibility →
-Visual effects → Animation effects off) switch instantly instead.
+When a contact has an email but the department is left empty, the server
+fills it in from the address (`departments.js`). The first rule that
+matches wins:
 
-Picking a **department** also filters the emails. Emails have no department
-field, so the department's name is matched word by word against each name and
-address: *GAZIPUR PLANT* finds `admin.gazipur@…`, *ACCOUNTS* finds
-`accounts2@…`, *QAL-(Quality Aquabreeds Ltd.)* finds `…@qal.com.bd`. Only
-whole words count (so *IT* finds `it.software@` but not "Smith"), and generic
-words like Ltd, Quality, Plant, Unit, H/O are ignored. Departments whose words
-appear in no address (e.g. DIRECTORS) show an empty email list.
+1. A plant / site in the address: `…gazipur…` → GAZIPUR PLANT,
+   `…shahjahanpur…` → SHAHJAHANPUR PLANT, `…nandigram…` → NANDIGRAM PLANT,
+   `…qcenter…` → Q-Center.
+2. A sister company's domain: `@qbl`, `@qil`, `@qppl`, `@qll`, `@qal` → that
+   company's department.
+3. A word in a `@qfl.com.bd` address (trailing numbers ignored):
+   `accounts11@` → ACCOUNTS, `adib.it@` → IT, `purchase@` → PROCUREMENT,
+   `audit@`, `hr@`, `admin@`, `commercial@`, `sales@`, `creditcontrol@`,
+   `mkt.affairs@`, `legalaffairs@`, `transport@`, `depot.…@` → DEPOT,
+   `ric.… / zic.… / sic.…@` → FIELD (RIC / ZIC / SIC).
+4. Anything else → OTHERS.
 
-- **Everyone** sees only the emails whose status is **Active**. Inactive ones
-  are removed on the server, so they never reach a visitor's browser.
-- **Admin** sees Active and Inactive (Inactive rows are greyed out), can
-  filter by status, and can Add / Edit / Delete. To hide someone without
-  losing the record, edit it and set the status to *Inactive*.
-- **Download Emails** (admin only) saves every email, Active and Inactive, as
-  an .xlsx file: First Name, Last Name, Email Address, Status.
-- **Upload Emails** (admin only) reads an .xlsx file — our own download or the
-  Google Workspace user export (`User_Download_….xlsx`) — and **merges by
-  email address**: new addresses are added, existing ones get their name and
-  status updated, and addresses missing from the file are **kept**, never
-  deleted. Status "Active" stays Active; anything else (Suspended, Inactive…)
-  becomes Inactive. A copy of the old list is saved to `emails.backup.json`
-  first.
+### Excel download / upload
 
-### Extensions in Excel
+The admin bar has **Download** and **Upload**.
 
-On the Extensions tab (or in the side-by-side view) the admin bar shows
-**Download Extensions** and **Upload Extensions**.
-
-- **Download Extensions** saves the whole phone list as an .xlsx file:
-  ID, Name, Extension, Designation, Department.
-- **Upload Extensions** reads an .xlsx file and **merges** it into the list.
+- **Download** saves the whole list as an .xlsx file:
+  ID, Name, Extension, Email, Designation, Department, Status.
+- **Upload** reads an .xlsx file and **merges** it into the list.
   The easiest way: download, edit in Excel, upload.
-  - Columns are found by their header text: a column containing *Name* and
-    one containing *Ext* are required; *Designation*, *Department* and *ID*
-    are optional.
+  - Columns are found by their header text: a column containing *Name* plus
+    one containing *Ext* or *Email* are required; *Designation*,
+    *Department*, *Status* and *ID* are optional. A column that is not in the
+    file keeps its old value.
   - A row with an **ID** updates that record, so you can change someone's
-    name or extension. Leave ID empty for new people.
+    name, extension or email. Leave ID empty for new people.
   - A row without an ID is matched by name + extension (if the same person
-    appears in two departments, the one with the same department wins).
-    Matched rows are updated, the rest are added.
-  - Rows without a name or with an invalid extension are skipped and counted.
+    appears in two departments, the one with the same department wins); a
+    row without an extension is matched by email address. Matched rows are
+    updated, the rest are added.
+  - Rows without a name, with neither an extension nor an email, or with an
+    invalid extension / email are skipped and counted.
+  - An empty department is filled in from the email address (see above).
   - People missing from the file are **kept**, never deleted. Use the
     Delete button to remove someone.
   - A copy of the old list is saved to `data.upload-backup.json` first.
@@ -249,17 +242,13 @@ On the Extensions tab (or in the side-by-side view) the admin bar shows
 
 | Method | URL | Purpose | Login needed |
 |---|---|---|---|
-| GET | `/api/contacts` | list all | no |
-| GET | `/api/contacts/:id` | one record | no |
+| GET | `/api/contacts` | Active contacts (all contacts when logged in) | no |
+| GET | `/api/contacts/:id` | one record (Active only unless logged in) | no |
 | POST | `/api/contacts` | create | yes |
 | PUT | `/api/contacts/:id` | update | yes |
 | DELETE | `/api/contacts/:id` | delete | yes |
-| GET | `/api/contacts/export` | download all extensions as .xlsx | yes |
+| GET | `/api/contacts/export` | download all contacts as .xlsx | yes |
 | POST | `/api/contacts/import` | upload an .xlsx (raw file as the body) | yes |
-| GET | `/api/emails` | Active emails (all emails when logged in) | no |
-| POST / PUT / DELETE | `/api/emails`, `/api/emails/:id` | change the email list | yes |
-| GET | `/api/emails/export` | download all emails as .xlsx | yes |
-| POST | `/api/emails/import` | upload an .xlsx (raw file as the body) | yes |
 | POST | `/api/login` | password in, token out | — |
 | POST | `/api/logout` | end the session | — |
 | GET | `/api/session` | is the token still valid? | — |

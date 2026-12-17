@@ -70,10 +70,8 @@
   #adminLink{color:#fff;background:transparent;border-color:rgba(255,255,255,.6)}
 
   /* ---- layout + cards ---- */
-  /* page is always 1500px wide so the search panel never changes size; in Tabs view
-     the single list (tab bar + table) stays a comfortable 1050px, centred */
+  /* page is always 1500px wide; the list card (header strip + table) uses the full width */
   .wrap{max-width:1500px;margin:0 auto;padding:24px 16px 64px}
-  body:not(.split) .tabs, body:not(.split) .cols{max-width:1018px;margin-left:auto;margin-right:auto}
   .panel{background:var(--surface-lowest);border-radius:16px;box-shadow:var(--el1);
          padding:20px;margin-bottom:20px}
   /* search panel + tab bar stay pinned while the list rows scroll underneath;
@@ -121,19 +119,13 @@
   .adminbar button{height:36px;padding:0 16px;font-size:13.5px;
                    color:var(--on-tertiary-container);border-color:rgba(61,46,0,.32)}
   .adminbar button > .ic{margin-left:-4px}
-  /* Excel: pick Phonebook / Emails, then Download or Upload */
+  /* Excel: Download / Upload */
   .xlgroup{display:inline-flex;align-items:center;gap:8px}
-  #xlTarget{height:36px;padding:0 36px 0 16px;border-radius:18px;font:inherit;font-size:13.5px;
-            color:var(--on-tertiary-container);border:1px solid rgba(61,46,0,.32);
-            background:var(--chevron) no-repeat right 8px center / 20px, transparent;
-            -webkit-appearance:none;appearance:none;cursor:pointer;outline:none}
-  #xlTarget:hover{border-color:rgba(61,46,0,.6)}
-  #xlTarget:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
   /* ---- search bar + filters ---- */
   .searchrow{display:flex;gap:12px;flex-wrap:nowrap;align-items:center;justify-content:space-between}
   /* fixed size, so it doesn't grow/shrink when the buttons beside it change
-     (Tabs <-> Side by side, admin Add / status filter); the buttons sit at the right */
+     (admin Add / status filter); the buttons sit at the right */
   /* every control in the row: same 48px height + pill shape, each with its own border colour */
   .searchrow{--h:48px}
   .searchbar{flex:0 1 560px;min-width:160px;display:flex;align-items:center;gap:12px;cursor:text;
@@ -155,17 +147,11 @@
                     background:var(--chevron) no-repeat right 14px center / 24px, transparent;
                     -webkit-appearance:none;appearance:none;cursor:pointer;outline:none;
                     transition:border-color .15s, box-shadow .15s}
-  /* left group: search + filters + Clear;  right group: (admin Add) + view switch */
+  /* left group: search + filters + Clear;  right group: admin Add */
   .sgroup{display:flex;gap:12px;flex-wrap:nowrap;align-items:center;flex:1 1 auto;min-width:0}
   .vgroup{display:flex;gap:12px;align-items:center;margin-left:auto;flex-shrink:0}
   #clearBtn{flex-shrink:0}
 
-  /* M3 segmented button: Tabs | Side by side */
-  .seg{display:inline-flex;height:var(--h);border:1.5px solid var(--qfl-accent);border-radius:24px;overflow:hidden}
-  .seg button{height:100%;padding:0 18px;border:none;border-radius:0;color:var(--on-surface)}
-  .seg button + button{border-left:1.5px solid var(--qfl-accent)}
-  .seg button > .ic{margin-left:-4px}
-  .seg button.on{background:var(--primary-container);color:var(--on-primary-container)}
   .searchrow select:hover{border-color:#5B7FB5}
   .searchrow select:focus{border-color:#3D66A8;box-shadow:0 0 0 3px rgba(61,102,168,.15)}
 
@@ -251,58 +237,27 @@
          transition:opacity .2s var(--ease), transform .35s var(--ease-emph)}
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* ---- Extensions / Emails tabs (M3 primary tabs) ---- */
-  /* M3 primary tabs: the top edge of the list card, directly above the column headers */
+  /* ---- list header strip: the top edge of the list card, directly above the column headers ---- */
   .tabs{display:flex;align-items:stretch;padding:0 8px;position:relative;z-index:1;
         background:var(--surface-lowest);border-radius:16px 16px 0 0;
         border-bottom:1px solid var(--outline-variant);
         box-shadow:0 -1px 3px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.03)}
-  .tab{height:56px;min-width:120px;padding:0 20px;border:none;border-bottom:3px solid transparent;border-radius:0;
-       color:var(--on-surface-variant);font-size:14px;font-weight:500;letter-spacing:.1px;
-       transition:color .2s var(--ease)}
-  .tab > .ic{width:20px;height:20px;margin-left:0}
-  .tab:hover{color:var(--on-surface)}
+  .tab{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 20px;
+       border-bottom:3px solid var(--primary);color:var(--primary);
+       font-size:14px;font-weight:500;letter-spacing:.1px}
+  .tab > .ic{width:20px;height:20px}
   .tabs .count{margin:0 12px 0 auto;align-self:center;white-space:nowrap}
-  body:not(.split) .tablewrap{border-radius:0 0 16px 16px}
-  .tab.on{color:var(--primary);border-bottom-color:var(--primary)}
+  .cols .tablewrap{border-radius:0 0 16px 16px}
   .tab .n{display:inline-flex;align-items:center;justify-content:center;
           min-width:20px;height:18px;padding:0 6px;border-radius:9px;margin-left:2px;
-          background:var(--surface-high);color:var(--on-surface-variant);
-          font-size:11px;font-weight:500;letter-spacing:.3px;
-          transition:background-color .3s, color .3s}
+          background:var(--primary);color:var(--on-primary);
+          font-size:11px;font-weight:500;letter-spacing:.3px}
   .tab .n:empty{display:none}
-  .tab.on .n{background:var(--primary);color:var(--on-primary)}
-
-  /* underline that glides to the active tab (drawn by JS; until then the tab's own border shows) */
-  .tabline{position:absolute;bottom:0;left:0;width:0;height:3px;border-radius:3px 3px 0 0;
-           background:var(--primary);opacity:0;pointer-events:none;
-           transition:left .3s cubic-bezier(.4,0,.2,1), width .3s cubic-bezier(.4,0,.2,1)}
-  .tabs.ready .tabline{opacity:1}
-  .tabs.ready .tab.on{border-bottom-color:transparent}
 
   /* count badge bumps when its number changes */
   @keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
   .tab .n.pop{animation:badgePop .35s ease}
-
-  /* tab switch: slide + fade, 300 ms, direction follows the tab */
-  @keyframes inR {from{opacity:0;transform:translateX(48px)}  to{opacity:1;transform:none}}
-  @keyframes inL {from{opacity:0;transform:translateX(-48px)} to{opacity:1;transform:none}}
-  @keyframes outL{from{opacity:1;transform:none} to{opacity:0;transform:translateX(-48px)}}
-  @keyframes outR{from{opacity:1;transform:none} to{opacity:0;transform:translateX(48px)}}
-  .cols.animating{position:relative;overflow:hidden}
-  .col.leaving{display:block!important;position:absolute;top:0;left:0;right:0;pointer-events:none}
-  .col.inR {animation:inR  .3s cubic-bezier(.4,0,.2,1) both}
-  .col.inL {animation:inL  .3s cubic-bezier(.4,0,.2,1) both}
-  .col.outL{animation:outL .3s cubic-bezier(.4,0,.2,1) both}
-  .col.outR{animation:outR .3s cubic-bezier(.4,0,.2,1) both}
-
-  /* rows ripple in after a tab switch */
-  @keyframes rowIn{from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none}}
-  tr.rowin{animation:rowIn .25s ease both}
-
-  /* switching Tabs <-> Side by side */
   @keyframes fadeIn{from{opacity:0} to{opacity:1}}
-  .cols.viewfade{animation:fadeIn .2s ease both}
 
   /* ---- live search (FLIP): rows that stop matching leave the layout at once and a
      faded copy ("ghost") of them dissolves in place; the rows that stay glide to their
@@ -320,34 +275,15 @@
   .empty{animation:fadeIn .25s ease .12s both}
 
   @media (prefers-reduced-motion: reduce){
-    .tabline,.tab,.tab .n{transition:none}
-    .tab .n.pop,.col.inR,.col.inL,.col.outL,.col.outR,tr.rowin,.cols.viewfade{animation:none}
+    .tab .n.pop{animation:none}
     .empty{animation:none}
     .overlay.on,.overlay.on .modal,body.admin .adminbar{animation:none}
     #toast{transition:opacity .2s}
   }
 
-  #emailCol{display:none}
-  body.tab-emails #emailCol{display:block}
-  body.tab-emails #extCol{display:none}
+  /* status filter + Status column: admin only (visitors never get Inactive records) */
   #statusSel{display:none}
-  body.admin.tab-emails #statusSel{display:inline-block}
-
-  /* ---- side-by-side view: both lists at once, one search box filters both ---- */
-  .colhead{display:none;align-items:center;gap:12px;margin:0 4px 12px;min-height:40px}
-  .colhead h2{margin:0;font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;color:var(--on-surface)}
-  .colhead .ccount{font-size:12px;letter-spacing:.4px;color:var(--on-surface-variant);flex:1}
-  .colhead button{height:36px;padding:0 16px}
-  .addcol{display:none}
-  body.admin .addcol{display:inline-flex}
-  body.split .tabs, body.split #count, body.split #addBtn{display:none}
-  body.split .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
-  body.split #extCol, body.split #emailCol{display:block}
-  body.split .colhead{display:flex}
-  body.admin.split #statusSel{display:inline-block}
-  body.split .tablewrap{max-height:max(360px, calc(100vh - 290px));overflow:auto}
-  body.split thead th{position:sticky;top:0;z-index:1}
-  @media(max-width:1099px){ #viewSeg{display:none} }
+  body.admin #statusSel{display:inline-block}
   .adm{display:none}
   body.admin .adm{display:table-cell}
 
@@ -371,7 +307,7 @@
     header h1{font-size:18px;line-height:24px}
     .wrap{padding-top:16px}
     .panel{padding:16px}
-    .tab{min-width:0;padding:0 14px}
+    .tab{padding:0 14px}
     .tabs .count{display:none}
     .searchrow, .sgroup{flex-wrap:wrap}
     .searchrow select{flex:1 1 150px;min-width:0}
@@ -398,8 +334,6 @@
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="m17 7-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></symbol>
   <symbol id="i-lockopen" viewBox="0 0 24 24"><path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.95 9.95 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/></symbol>
-  <symbol id="i-columns" viewBox="0 0 24 24"><path d="M10 18h5V5h-5v13zm-6 0h5V5H4v13zM16 5v13h5V5h-5z"/></symbol>
-  <symbol id="i-tab" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h10v4h8v10z"/></symbol>
 </svg>
 
 <header>
@@ -418,15 +352,11 @@
 <div class="wrap">
 
   <div class="adminbar">
-    <span class="msg"><svg class="ic"><use href="#i-lockopen"/></svg>Admin mode is on &mdash; you can add, edit and delete extensions and emails.</span>
+    <span class="msg"><svg class="ic"><use href="#i-lockopen"/></svg>Admin mode is on &mdash; you can add, edit and delete contacts (extensions and emails).</span>
     <span class="spacer"></span>
     <span class="xlgroup" role="group" aria-label="Excel download / upload">
-      <select id="xlTarget" title="Choose which list to download or upload">
-        <option value="ext">Phonebook</option>
-        <option value="emails">Emails</option>
-      </select>
-      <button class="ghost" id="dlBtn"><svg class="ic"><use href="#i-download"/></svg>Download</button>
-      <button class="ghost" id="ulBtn"><svg class="ic"><use href="#i-upload"/></svg>Upload</button>
+      <button class="ghost" id="dlBtn" title="Download the whole list (Active and Inactive) as an Excel file"><svg class="ic"><use href="#i-download"/></svg>Download</button>
+      <button class="ghost" id="ulBtn" title="Upload an Excel file: new contacts are added, existing ones updated, nothing is deleted"><svg class="ic"><use href="#i-upload"/></svg>Upload</button>
     </span>
     <input type="file" id="ulFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none">
     <button class="ghost" id="pwBtn"><svg class="ic"><use href="#i-key"/></svg>Change password</button>
@@ -439,7 +369,7 @@
       <div class="sgroup">
       <label class="searchbar" for="q">
         <svg class="ic"><use href="#i-search"/></svg>
-        <input id="q" type="search" placeholder="Type a name, extension, designation or department..." autocomplete="off" autofocus>
+        <input id="q" type="search" placeholder="Type a name, extension, email, designation or department..." autocomplete="off" autofocus>
       </label>
       <select id="dept"><option value="">All departments</option></select>
       <select id="statusSel">
@@ -451,64 +381,36 @@
       </div>
       <div class="vgroup">
         <button class="primary" id="addBtn"><svg class="ic"><use href="#i-add"/></svg>Add</button>
-        <div class="seg" id="viewSeg" role="group" aria-label="View">
-          <button type="button" data-view="tabs" title="Show one list at a time"><svg class="ic"><use href="#i-tab"/></svg>Tabs</button>
-          <button type="button" data-view="split" title="Show extensions and emails next to each other"><svg class="ic"><use href="#i-columns"/></svg>Side by side</button>
-        </div>
       </div>
     </div>
   </div>
-  <div class="tabs" role="tablist">
-    <button type="button" class="tab on" id="tabExt" data-tab="ext" role="tab"><svg class="ic"><use href="#i-phone"/></svg>Extensions<span class="n" id="nExt"></span></button>
-    <button type="button" class="tab" id="tabEmails" data-tab="emails" role="tab"><svg class="ic"><use href="#i-mail"/></svg>Emails<span class="n" id="nEmails"></span></button>
-    <span class="tabline" id="tabLine"></span>
+  <div class="tabs">
+    <span class="tab"><svg class="ic"><use href="#i-phone"/></svg>Contacts<span class="n" id="nExt"></span></span>
     <div class="count" id="count"></div>
   </div>
   </div>
 
   <div class="cols">
   <section class="col" id="extCol">
-  <div class="colhead">
-    <h2>Extensions</h2><span class="ccount" id="countExt"></span>
-    <button class="primary addcol" id="addExtBtn"><svg class="ic"><use href="#i-add"/></svg>Add</button>
-  </div>
   <div class="tablewrap" id="extWrap">
     <table>
       <thead>
         <tr>
           <th style="width:90px">Ext.</th>
           <th>Name</th>
+          <th class="hide-sm">Email</th>
           <th class="hide-sm">Designation</th>
           <th class="hide-sm">Department</th>
+          <th class="adm hide-sm" style="width:100px">Status</th>
           <th class="acts" style="width:104px"></th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
-    <div class="empty" id="empty" style="display:none">No matching extension found.</div>
+    <div class="empty" id="empty" style="display:none">No matching contact found.</div>
   </div>
   </section>
 
-  <section class="col" id="emailCol">
-  <div class="colhead">
-    <h2>Emails</h2><span class="ccount" id="countEmails"></span>
-    <button class="primary addcol" id="addEmailBtn"><svg class="ic"><use href="#i-add"/></svg>Add</button>
-  </div>
-  <div class="tablewrap" id="emailWrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th class="adm" style="width:100px">Status</th>
-          <th class="acts" style="width:104px"></th>
-        </tr>
-      </thead>
-      <tbody id="emailRows"></tbody>
-    </table>
-    <div class="empty" id="emailEmpty" style="display:none">No matching email found.</div>
-  </div>
-  </section>
   </div>
 
 </div>
@@ -612,7 +514,8 @@
 <!-- ============ ADD / EDIT EXTENSION ============ -->
 <div class="overlay" id="overlay">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h2 id="modalTitle">Add extension</h2>
+    <h2 id="modalTitle">Add contact</h2>
+    <p class="hint">An extension number or an email address is required. Inactive contacts are hidden from everyone except the admin.</p>
     <form id="form">
       <input type="hidden" id="f_id">
       <div class="field">
@@ -620,8 +523,12 @@
         <input id="f_name" required maxlength="80">
       </div>
       <div class="field">
-        <label for="f_ext">Extension number *</label>
-        <input id="f_ext" required maxlength="20" placeholder="e.g. 2014">
+        <label for="f_ext">Extension number</label>
+        <input id="f_ext" maxlength="20" placeholder="e.g. 2014">
+      </div>
+      <div class="field">
+        <label for="f_email">Email address</label>
+        <input id="f_email" type="email" maxlength="120" placeholder="name@qfl.com.bd">
       </div>
       <div class="field">
         <label for="f_desig">Designation</label>
@@ -630,48 +537,20 @@
       </div>
       <div class="field">
         <label for="f_dept">Department</label>
-        <input id="f_dept" maxlength="80" list="deptList">
+        <input id="f_dept" maxlength="80" list="deptList" placeholder="Left empty: guessed from the email">
         <datalist id="deptList"></datalist>
+      </div>
+      <div class="field">
+        <label for="f_status">Status</label>
+        <select id="f_status">
+          <option value="Active">Active &mdash; shown to everyone</option>
+          <option value="Inactive">Inactive &mdash; admin only</option>
+        </select>
       </div>
       <div class="err" id="err"></div>
       <div class="modalacts">
         <button type="button" class="ghost" id="cancelBtn">Cancel</button>
         <button type="submit" class="primary" id="saveBtn">Save</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- ============ ADD / EDIT EMAIL ============ -->
-<div class="overlay" id="emailOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="emailTitle">
-    <h2 id="emailTitle">Add email</h2>
-    <p class="hint">Inactive emails are hidden from everyone except the admin.</p>
-    <form id="emailForm">
-      <input type="hidden" id="e_id">
-      <div class="field">
-        <label for="e_first">First name *</label>
-        <input id="e_first" required maxlength="80">
-      </div>
-      <div class="field">
-        <label for="e_last">Last name</label>
-        <input id="e_last" maxlength="80">
-      </div>
-      <div class="field">
-        <label for="e_email">Email address *</label>
-        <input id="e_email" type="email" required maxlength="120" placeholder="name@qfl.com.bd">
-      </div>
-      <div class="field">
-        <label for="e_status">Status</label>
-        <select id="e_status">
-          <option value="Active">Active &mdash; shown to everyone</option>
-          <option value="Inactive">Inactive &mdash; admin only</option>
-        </select>
-      </div>
-      <div class="err" id="emailErr"></div>
-      <div class="modalacts">
-        <button type="button" class="ghost" id="emailCancel">Cancel</button>
-        <button type="submit" class="primary" id="emailSave">Save</button>
       </div>
     </form>
   </div>
@@ -691,18 +570,9 @@ var TOKEN_KEY = 'qflAdminToken';
 var $ = function(id){ return document.getElementById(id); };
 var q = $('q'), deptSel = $('dept'), rows = $('rows'), empty = $('empty'), count = $('count');
 var overlay = $('overlay'), loginOverlay = $('loginOverlay'),
-    pwOverlay = $('pwOverlay'), resetOverlay = $('resetOverlay'), emailOverlay = $('emailOverlay');
-
-var emails = [];           // Active only for visitors - the server leaves the Inactive ones out
-var EMAIL_API = '/api/emails';
-var emailReq = 0;          // only the newest email-list request may update the screen
-var TAB = 'ext';           // 'ext' | 'emails'  (used in the tabs view)
-var VIEW_KEY = 'qflPhonebookView';
-var VIEW = 'split';        // 'split' (side by side, the default) | 'tabs'
-try { if (localStorage.getItem(VIEW_KEY) === 'tabs') VIEW = 'tabs'; } catch(e){}
-var wide = window.matchMedia ? window.matchMedia('(min-width:1100px)') : { matches: true };
-/* side by side only when chosen AND the screen is wide enough - small screens always get tabs */
-function isSplit(){ return VIEW === 'split' && wide.matches; }
+    pwOverlay = $('pwOverlay'), resetOverlay = $('resetOverlay');
+var loadReq = 0;           // only the newest list request may update the screen
+var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
 /* =======================================================
    helpers
@@ -753,13 +623,18 @@ function api(url, method, body){
 /* =======================================================
    load + render  (open to everyone)
    ======================================================= */
+/* visitors get the Active records only; with the admin token the Inactive ones come too */
 function load(){
-  fetch(API).then(function(r){ return r.json(); }).then(function(data){
-    all = data;
+  var my = ++loadReq;
+  api(API, 'GET', null).then(function(res){
+    if (my !== loadReq) return;
+    if (!res.ok || !Array.isArray(res.j)) throw new Error('bad');
+    all = res.j;
     setCount($('nExt'), all.length);
     fillDepartments();
-    if (TAB === 'ext' || isSplit()) render();
+    render();
   }).catch(function(){
+    if (my !== loadReq) return;
     clearList(rows);
     empty.style.display = 'block';
     empty.textContent = 'Could not reach the server. Is "node server.js" running?';
@@ -784,49 +659,73 @@ function fillDepartments(){
   $('desigList').innerHTML = desigs.map(function(d){ return '<option value="'+esc(d)+'">'; }).join('');
 }
 
-function extMatches(r, term, dep){
+function isActive(r){ return r.status !== 'Inactive'; }
+
+function extMatches(r, term, dep, st){
   if (dep && r.department !== dep) return false;
+  if (st && (isActive(r) ? 'Active' : 'Inactive') !== st) return false;
   if (!term) return true;
-  return (r.name + ' ' + r.ext + ' ' + r.designation + ' ' + r.department)
+  return (r.name + ' ' + r.ext + ' ' + (r.email || '') + ' ' + r.designation + ' ' + r.department)
            .toLowerCase().indexOf(term) !== -1;
 }
-/* every extension in screen order (best matches first); render() hides the ones that don't match */
+/* every contact in screen order (best matches first); render() hides the ones that don't match.
+   Contacts with an extension come first (by extension), email-only ones after them (by name). */
+function byExtThenName(a, b){
+  var ax = String(a.ext || ''), bx = String(b.ext || '');
+  if (!ax !== !bx) return ax ? -1 : 1;
+  return ax.localeCompare(bx) || String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());
+}
 function filtered(){
   var term = q.value.trim().toLowerCase();
   return all.slice().sort(function(a,b){
-    if (!term) return String(a.ext).localeCompare(String(b.ext));
-    var ax = String(a.ext).toLowerCase(), bx = String(b.ext).toLowerCase();
-    var s = function(x, r){
-      if (x === term) return 0;
-      if (x.indexOf(term) === 0) return 1;
-      if (r.name.toLowerCase().indexOf(term) === 0) return 2;
+    if (!term) return byExtThenName(a, b);
+    var s = function(r){
+      var x = String(r.ext || '').toLowerCase(), m = String(r.email || '').toLowerCase();
+      if (x && x === term) return 0;
+      if (x && x.indexOf(term) === 0) return 1;
+      if (r.name.toLowerCase().indexOf(term) === 0 || m.indexOf(term) === 0) return 2;
       return 3;
     };
-    return s(ax,a) - s(bx,b) || ax.localeCompare(bx);
+    return s(a) - s(b) || byExtThenName(a, b);
   });
+}
+
+function mailCell(email, term){
+  if (!email) return '';
+  return '<span class="mail" title="Click to copy" data-v="' + esc(email) + '" onclick="copyMail(this)">' +
+           hl(email, term) + '</span>' +
+         '<a class="mailto" href="mailto:' + esc(email) + '" title="Write an email" aria-label="Write an email">' + icon('mail') + '</a>';
 }
 
 function render(){
   var term = q.value.trim(), lc = term.toLowerCase(), dep = deptSel.value;
+  var st = isAdmin() ? $('statusSel').value : '';
   var shown = syncList(rows, filtered(),
-    function(r){ return extMatches(r, lc, dep); },
+    function(r){ return extMatches(r, lc, dep, st); },
     function(r){
+      var inactive = !isActive(r);
       return [
-        { c: 'ext', a: ' title="Click to copy" onclick="copyExt(\'' + esc(r.ext) + '\')"', h: hl(r.ext, term) },
+        { c: 'ext', a: r.ext ? ' title="Click to copy" onclick="copyExt(\'' + esc(r.ext) + '\')"' : '', h: hl(r.ext, term) },
         { h: hl(r.name, term) +
             '<div class="sm-only sub">' +
               hl(r.designation, term) + (r.department ? ' &middot; ' + hl(r.department, term) : '') +
+              (r.email ? '<br>' + mailCell(r.email, term) : '') +
             '</div>' },
+        { c: 'hide-sm', h: mailCell(r.email, term) },
         { c: 'hide-sm', h: hl(r.designation, term) },
         { c: 'hide-sm', h: r.department ? '<span class="dept">' + hl(r.department, term) + '</span>' : '' },
+        { c: 'adm hide-sm', h: '<span class="badge ' + (inactive ? 'inactive' : 'active') + '">' +
+                               (inactive ? 'Inactive' : 'Active') + '</span>' },
         { c: 'acts', h: iconBtn('edit', 'Edit', 'openEdit(' + r.id + ')') +
                         iconBtn('delete', 'Delete', 'remove(' + r.id + ')', 'del') }
       ];
-    });
+    },
+    function(tr, r){ tr.classList.toggle('inactive', !isActive(r)); });
   empty.style.display = shown ? 'none' : 'block';
-  empty.textContent = 'No matching extension found.';
-  $('countExt').textContent = shown + ' of ' + all.length;
-  if (TAB === 'ext') count.textContent = shown + ' of ' + all.length + ' extensions';
+  empty.textContent = dep ? 'No contact found for "' + dep + '".' : 'No matching contact found.';
+  var off = all.filter(function(r){ return !isActive(r); }).length;
+  count.textContent = shown + ' of ' + all.length + ' contacts' +
+    (isAdmin() && off ? ' (' + off + ' inactive, hidden from visitors)' : '');
 }
 
 /* =======================================================
@@ -1061,7 +960,7 @@ function enterAdmin(token){
   saveToken(token);
   document.body.classList.add('admin');
   $('adminLink').innerHTML = icon('logout') + 'Log out';
-  loadEmails();            // now including the Inactive ones
+  load();                  // now including the Inactive ones
 }
 
 function logout(quiet){
@@ -1070,9 +969,9 @@ function logout(quiet){
   saveToken(null);
   document.body.classList.remove('admin');
   $('adminLink').innerHTML = icon('person') + 'Admin';
-  hide(overlay); hide(pwOverlay); hide(emailOverlay);
+  hide(overlay); hide(pwOverlay);
   $('statusSel').value = '';
-  loadEmails();            // Inactive emails disappear again
+  load();                  // Inactive contacts disappear again
   if (!quiet) toast('Logged out.');
 }
 //$('lockBtn').onclick = function(){ logout(); };
@@ -1176,9 +1075,9 @@ $('resetForm').onsubmit = function(e){
    ======================================================= */
 function openAdd(){
   if (!isAdmin()) return;
-  $('modalTitle').textContent = 'Add extension';
-  $('f_id').value = ''; $('f_name').value = ''; $('f_ext').value = '';
-  $('f_desig').value = ''; $('f_dept').value = deptSel.value || '';
+  $('modalTitle').textContent = 'Add contact';
+  $('f_id').value = ''; $('f_name').value = ''; $('f_ext').value = ''; $('f_email').value = '';
+  $('f_desig').value = ''; $('f_dept').value = deptSel.value || ''; $('f_status').value = 'Active';
   $('err').textContent = '';
   show(overlay); $('f_name').focus();
 }
@@ -1187,9 +1086,10 @@ function openEdit(id){
   if (!isAdmin()) return;
   var r = all.filter(function(x){ return x.id === id; })[0];
   if (!r) return;
-  $('modalTitle').textContent = 'Edit extension';
-  $('f_id').value = r.id; $('f_name').value = r.name; $('f_ext').value = r.ext;
+  $('modalTitle').textContent = 'Edit contact';
+  $('f_id').value = r.id; $('f_name').value = r.name; $('f_ext').value = r.ext || ''; $('f_email').value = r.email || '';
   $('f_desig').value = r.designation || ''; $('f_dept').value = r.department || '';
+  $('f_status').value = isActive(r) ? 'Active' : 'Inactive';
   $('err').textContent = '';
   show(overlay); $('f_name').focus();
 }
@@ -1200,9 +1100,12 @@ $('form').onsubmit = function(e){
   e.preventDefault();
   var id = $('f_id').value;
   var body = {
-    name: $('f_name').value, ext: $('f_ext').value,
-    designation: $('f_desig').value, department: $('f_dept').value
+    name: $('f_name').value, ext: $('f_ext').value, email: $('f_email').value,
+    designation: $('f_desig').value, department: $('f_dept').value, status: $('f_status').value
   };
+  if (!body.ext.trim() && !body.email.trim()) {
+    $('err').textContent = 'Enter an extension number or an email address.'; return;
+  }
   $('saveBtn').disabled = true;
   api(id ? API + '/' + id : API, id ? 'PUT' : 'POST', body).then(function(res){
     $('saveBtn').disabled = false;
@@ -1224,102 +1127,12 @@ function remove(id){
   if (!isAdmin()) return;
   var r = all.filter(function(x){ return x.id === id; })[0];
   if (!r) return;
-  if (!confirm('Delete ' + r.name + ' (ext ' + r.ext + ')?')) return;
+  if (!confirm('Delete ' + r.name + ' (' + (r.ext ? 'ext ' + r.ext : r.email) + ')?\n\nTip: set it to Inactive instead to only hide it.')) return;
   api(API + '/' + id, 'DELETE', null).then(function(res){
     if (res.status === 401) { toast('Your session ended. Please log in again.'); logout(true); return; }
     if (!res.ok) { toast(res.j.error || 'Delete failed.'); return; }
     toast('Deleted.'); load();
   }).catch(function(){ toast('Could not reach the server.'); });
-}
-
-/* =======================================================
-   emails tab
-   ======================================================= */
-function loadEmails(){
-  var my = ++emailReq;
-  api(EMAIL_API, 'GET', null).then(function(res){
-    if (my !== emailReq) return;
-    if (!res.ok || !Array.isArray(res.j)) throw new Error('bad');
-    emails = res.j;
-    setCount($('nEmails'), emails.length);
-    if (TAB === 'emails' || isSplit()) renderEmails();
-  }).catch(function(){
-    if (my !== emailReq) return;
-    clearList($('emailRows'));
-    $('emailEmpty').style.display = 'block';
-    $('emailEmpty').textContent = 'Could not load the email list.';
-  });
-}
-
-function fullName(r){ return (r.firstName + ' ' + (r.lastName || '')).trim(); }
-
-/* Emails have no department, so a chosen department is matched by its words:
-   "GAZIPUR PLANT" finds admin.gazipur@..., "ACCOUNTS" finds accounts2@...,
-   "QAL-(Quality Aquabreeds Ltd.)" finds ...@qal.com.bd. Whole words only, so
-   "IT" finds it.software@ but not "smith". Generic words are ignored. */
-var DEPT_SKIP = ['ltd','and','the','of','ho','unit','quality','department','plant'];
-function words(s){ return String(s == null ? '' : s).toLowerCase().split(/[^a-z]+/).filter(function(w){ return w.length > 1; }); }
-function deptWords(dep){
-  var w = words(dep).filter(function(x){ return DEPT_SKIP.indexOf(x) === -1; });
-  var joined = String(dep).toLowerCase().replace(/[^a-z]/g, '');   // "Front Desk" -> "frontdesk"
-  if (joined.length > 2 && w.indexOf(joined) === -1) w.push(joined);
-  return w;
-}
-function emailInDept(r, dw){
-  var t = words(fullName(r) + ' ' + r.email);
-  return dw.some(function(x){ return t.indexOf(x) !== -1; });
-}
-
-function emailMatches(r, term, st, dw){
-  if (st && r.status !== st) return false;
-  if (dw && !emailInDept(r, dw)) return false;
-  if (!term) return true;
-  return (fullName(r) + ' ' + r.email).toLowerCase().indexOf(term) !== -1;
-}
-/* every email in screen order (best matches first); renderEmails() hides the ones that don't match */
-function emailFiltered(){
-  var term = q.value.trim().toLowerCase();
-  return emails.slice().sort(function(a,b){
-    var an = fullName(a).toLowerCase(), bn = fullName(b).toLowerCase();
-    if (!term) return an.localeCompare(bn);
-    var s = function(r, n){
-      if (r.email.toLowerCase().indexOf(term) === 0) return 0;
-      if (n.indexOf(term) === 0) return 1;
-      return 2;
-    };
-    return s(a, an) - s(b, bn) || an.localeCompare(bn);
-  });
-}
-
-function renderEmails(){
-  var term = q.value.trim(), lc = term.toLowerCase();
-  var st = isAdmin() ? $('statusSel').value : '';
-  var dw = deptSel.value ? deptWords(deptSel.value) : null;
-  var shown = syncList($('emailRows'), emailFiltered(),
-    function(r){ return emailMatches(r, lc, st, dw); },
-    function(r){
-      var inactive = r.status !== 'Active';
-      return [
-        { h: hl(fullName(r), term) },
-        { h: '<span class="mail" title="Click to copy" data-v="' + esc(r.email) + '" onclick="copyMail(this)">' +
-               hl(r.email, term) + '</span>' +
-             '<a class="mailto" href="mailto:' + esc(r.email) + '" title="Write an email" aria-label="Write an email">' + icon('mail') + '</a>' },
-        { c: 'adm', h: '<span class="badge ' + (inactive ? 'inactive' : 'active') + '">' +
-                       (inactive ? 'Inactive' : 'Active') + '</span>' },
-        { c: 'acts', h: iconBtn('edit', 'Edit', 'openEmailEdit(' + r.id + ')') +
-                        iconBtn('delete', 'Delete', 'removeEmail(' + r.id + ')', 'del') }
-      ];
-    },
-    function(tr, r){ tr.classList.toggle('inactive', r.status !== 'Active'); });
-  $('emailEmpty').style.display = shown ? 'none' : 'block';
-  $('emailEmpty').textContent = deptSel.value
-    ? 'No email found for "' + deptSel.value + '".'
-    : 'No matching email found.';
-  var off = emails.filter(function(r){ return r.status !== 'Active'; }).length;
-  var extra = (deptSel.value ? ' for ' + deptSel.value : '') +
-              (isAdmin() && off ? ' (' + off + ' inactive, hidden from visitors)' : '');
-  $('countEmails').textContent = shown + ' of ' + emails.length + extra;
-  if (TAB === 'emails') count.textContent = shown + ' of ' + emails.length + ' emails' + extra;
 }
 
 function copyMail(el){
@@ -1328,64 +1141,6 @@ function copyMail(el){
     navigator.clipboard.writeText(v).then(function(){ toast('Copied ' + v); },
                                           function(){ toast(v); });
   } else { toast(v); }
-}
-
-function openEmailAdd(){
-  if (!isAdmin()) return;
-  $('emailTitle').textContent = 'Add email';
-  $('e_id').value = ''; $('e_first').value = ''; $('e_last').value = '';
-  $('e_email').value = ''; $('e_status').value = 'Active';
-  $('emailErr').textContent = '';
-  show(emailOverlay); $('e_first').focus();
-}
-
-function openEmailEdit(id){
-  if (!isAdmin()) return;
-  var r = emails.filter(function(x){ return x.id === id; })[0];
-  if (!r) return;
-  $('emailTitle').textContent = 'Edit email';
-  $('e_id').value = r.id; $('e_first').value = r.firstName; $('e_last').value = r.lastName || '';
-  $('e_email').value = r.email; $('e_status').value = r.status === 'Active' ? 'Active' : 'Inactive';
-  $('emailErr').textContent = '';
-  show(emailOverlay); $('e_first').focus();
-}
-
-$('emailCancel').onclick = function(){ hide(emailOverlay); };
-
-$('emailForm').onsubmit = function(e){
-  e.preventDefault();
-  var id = $('e_id').value;
-  var body = {
-    firstName: $('e_first').value, lastName: $('e_last').value,
-    email: $('e_email').value, status: $('e_status').value
-  };
-  $('emailSave').disabled = true;
-  api(id ? EMAIL_API + '/' + id : EMAIL_API, id ? 'PUT' : 'POST', body).then(function(res){
-    $('emailSave').disabled = false;
-    if (res.status === 401) {
-      $('emailErr').textContent = 'Your session ended. Please log in again.';
-      logout(true); return;
-    }
-    if (!res.ok) { $('emailErr').textContent = res.j.error || 'Save failed.'; return; }
-    hide(emailOverlay);
-    toast(id ? 'Updated.' : 'Added.');
-    loadEmails();
-  }).catch(function(){
-    $('emailSave').disabled = false;
-    $('emailErr').textContent = 'Could not reach the server.';
-  });
-};
-
-function removeEmail(id){
-  if (!isAdmin()) return;
-  var r = emails.filter(function(x){ return x.id === id; })[0];
-  if (!r) return;
-  if (!confirm('Delete ' + fullName(r) + ' (' + r.email + ')?\n\nTip: set it to Inactive instead to only hide it.')) return;
-  api(EMAIL_API + '/' + id, 'DELETE', null).then(function(res){
-    if (res.status === 401) { toast('Your session ended. Please log in again.'); logout(true); return; }
-    if (!res.ok) { toast(res.j.error || 'Delete failed.'); return; }
-    toast('Deleted.'); loadEmails();
-  }).catch(function(){ toast('Could not reach the server.'); });
 }
 
 /* ---- Excel download / upload (admin only - the server checks the token too) ---- */
@@ -1413,31 +1168,14 @@ function excelDownload(btnId, apiBase, fallbackName){
   });
 }
 
-/* one Download + one Upload button; the dropdown says which list they act on */
-var XL = {
-  ext:    { api: API,       file: 'QFL_Extensions.xlsx', skip: 'missing name or valid extension',
-            reload: function(){ load(); },
-            dl: 'Download the whole phonebook (extensions) as an Excel file',
-            ul: 'Upload a phonebook Excel file: new extensions are added, existing ones updated, nothing is deleted' },
-  emails: { api: EMAIL_API, file: 'QFL_Emails.xlsx',     skip: 'no valid email',
-            reload: function(){ loadEmails(); },
-            dl: 'Download all emails (Active and Inactive) as an Excel file',
-            ul: 'Upload an emails Excel file: new emails are added, existing ones updated, nothing is deleted' }
-};
-function xlTarget(){ return XL[$('xlTarget').value] || XL.ext; }
-function xlTitles(){
-  var t = xlTarget();
-  $('dlBtn').title = t.dl;
-  $('ulBtn').title = t.ul;
-}
-$('xlTarget').addEventListener('change', xlTitles);
-xlTitles();
+var XL = { api: API, file: 'QFL_Extensions.xlsx', skip: 'missing name, or no valid extension / email',
+           reload: function(){ load(); } };
 
 function excelUpload(btnId, fileId){
   var btn = $(btnId), input = $(fileId);
   var old = btn.innerHTML;          // restored after an upload
   var target = null;                // fixed when the file picker opens
-  btn.onclick = function(){ if (isAdmin()) { target = xlTarget(); input.click(); } };
+  btn.onclick = function(){ if (isAdmin()) { target = XL; input.click(); } };
   input.onchange = function(){
     var f = this.files && this.files[0];
     this.value = '';                 // so the same file can be picked again later
@@ -1468,147 +1206,19 @@ function excelUpload(btnId, fileId){
   };
 }
 
-$('dlBtn').onclick = function(){ var t = xlTarget(); excelDownload('dlBtn', t.api, t.file); };
+$('dlBtn').onclick = function(){ excelDownload('dlBtn', XL.api, XL.file); };
 excelUpload('ulBtn', 'ulFile');
 
-/* ---- switching tabs / side-by-side view ---- */
-function renderCurrent(){
-  if (isSplit()) { render(); renderEmails(); }
-  else if (TAB === 'emails') renderEmails();
-  else render();
-}
-
-function setPlaceholder(){
-  q.placeholder = isSplit()
-    ? 'Type a name, extension, department or email address...'
-    : TAB === 'emails'
-      ? 'Type a name or email address...'
-      : 'Type a name, extension, designation or department...';
-}
-
-/* ---- animation helpers ---- */
-var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-var TAB_ORDER = { ext: 0, emails: 1 };
-var COL = { ext: 'extCol', emails: 'emailCol' };
-var ROWS = { ext: 'rows', emails: 'emailRows' };
-var SLIDE_CLASSES = ['leaving', 'inR', 'inL', 'outL', 'outR'];
-var slideTimer = null, fadeTimer = null;
-
-/* move the green underline under the active tab */
-function moveTabLine(animate){
-  var tabs = document.querySelector('.tabs'), line = $('tabLine');
-  var on = $(TAB === 'emails' ? 'tabEmails' : 'tabExt');
-  if (!on.offsetWidth) return;              // tab row hidden (side-by-side view)
-  if (!animate) line.style.transition = 'none';
-  line.style.left = on.offsetLeft + 'px';
-  line.style.width = on.offsetWidth + 'px';
-  if (!animate) { void line.offsetWidth; line.style.transition = ''; }
-  tabs.classList.add('ready');
-}
-window.addEventListener('resize', function(){ moveTabLine(false); });
-
-/* tab count: bump the badge when the number changes (not on the first load) */
+/* list count badge: bump it when the number changes (not on the first load) */
 function setCount(el, value){
   var text = String(value);
   if (el.textContent === text) return;
   var first = !el._loaded;
   el._loaded = true;
   el.textContent = text;
-  moveTabLine(!first);                     // the badge width changes the tab width
   if (first) return;
   el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
 }
-
-/* stop a running slide right away, so fast clicking never leaves a panel stuck */
-function finishSlide(){
-  clearTimeout(slideTimer); slideTimer = null;
-  document.querySelector('.cols').classList.remove('animating');
-  ['extCol', 'emailCol'].forEach(function(id){
-    var el = $(id);
-    SLIDE_CLASSES.forEach(function(c){ el.classList.remove(c); });
-  });
-}
-
-/* the first rows fade in one after another (35 ms apart); later rows come in with no delay */
-function staggerRows(tbody){
-  var trs = tbody.children, i, k = 0;
-  // rows are reused now, so take the class off first or the animation would not replay
-  for (i = 0; i < trs.length; i++) trs[i].classList.remove('rowin');
-  void tbody.offsetWidth;
-  for (i = 0; i < trs.length; i++) {
-    if (trs[i].classList.contains('off')) continue;     // hidden by the search
-    trs[i].style.animationDelay = Math.min(k++, 15) * 35 + 'ms';
-    trs[i].classList.add('rowin');
-  }
-}
-
-function slideTabs(from, to){
-  finishSlide();
-  var forward = TAB_ORDER[to] > TAB_ORDER[from];
-  var outEl = $(COL[from]), inEl = $(COL[to]);
-  document.querySelector('.cols').classList.add('animating');
-  outEl.classList.add('leaving', forward ? 'outL' : 'outR');
-  inEl.classList.add(forward ? 'inR' : 'inL');
-  staggerRows($(ROWS[to]));
-  slideTimer = setTimeout(finishSlide, 320);
-}
-
-function applyView(fade){
-  var split = isSplit();
-  finishSlide();
-  document.body.classList.toggle('split', split);
-  var segs = $('viewSeg').querySelectorAll('button');
-  for (var i = 0; i < segs.length; i++) {
-    var on = segs[i].getAttribute('data-view') === (VIEW === 'split' ? 'split' : 'tabs');
-    segs[i].classList.toggle('on', on);
-    segs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
-  setPlaceholder();
-  renderCurrent();
-  moveTabLine(false);
-  if (fade === true && !reduceMotion.matches) {
-    var cols = document.querySelector('.cols');
-    clearTimeout(fadeTimer);
-    cols.classList.remove('viewfade'); void cols.offsetWidth; cols.classList.add('viewfade');
-    fadeTimer = setTimeout(function(){ cols.classList.remove('viewfade'); }, 220);
-  }
-}
-
-function setTab(t, animate){
-  var prev = TAB;
-  TAB = t === 'emails' ? 'emails' : 'ext';
-  document.body.classList.toggle('tab-emails', TAB === 'emails');
-  $('xlTarget').value = TAB;        // Excel dropdown follows the open tab
-  if (typeof XL !== 'undefined') xlTitles();
-  $('tabExt').className = 'tab' + (TAB === 'ext' ? ' on' : '');
-  $('tabEmails').className = 'tab' + (TAB === 'emails' ? ' on' : '');
-  setPlaceholder();
-  var want = TAB === 'emails' ? '#emails' : '';
-  if (location.hash !== want && history.replaceState) {
-    history.replaceState(null, '', location.pathname + location.search + want);
-  }
-  renderCurrent();
-  moveTabLine(!!animate);
-  if (animate && prev !== TAB && !isSplit() && !reduceMotion.matches) slideTabs(prev, TAB);
-}
-$('tabExt').onclick = function(){ setTab('ext', true); q.focus(); };
-$('tabEmails').onclick = function(){ setTab('emails', true); q.focus(); };
-window.addEventListener('hashchange', function(){ setTab(location.hash === '#emails' ? 'emails' : 'ext', true); });
-
-$('viewSeg').onclick = function(e){
-  var b = e.target.closest('button[data-view]');
-  if (!b) return;
-  var v = b.getAttribute('data-view');
-  if (v === VIEW) { q.focus(); return; }
-  VIEW = v;
-  try { localStorage.setItem(VIEW_KEY, VIEW); } catch(e){}
-  applyView(true); q.focus();
-};
-/* resizing the window across 1100px switches between side by side and tabs */
-if (wide.addEventListener) wide.addEventListener('change', applyView);
-else if (wide.addListener) wide.addListener(applyView);
-$('addExtBtn').onclick = function(){ openAdd(); };
-$('addEmailBtn').onclick = function(){ openEmailAdd(); };
 
 /* =======================================================
    wiring
@@ -1617,20 +1227,20 @@ $('addEmailBtn').onclick = function(){ openEmailAdd(); };
 var searchFrame = 0;
 q.addEventListener('input', function(){
   if (searchFrame) return;
-  searchFrame = requestAnimationFrame(function(){ searchFrame = 0; renderCurrent(); });
+  searchFrame = requestAnimationFrame(function(){ searchFrame = 0; render(); });
 });
-deptSel.addEventListener('change', renderCurrent);   // filters extensions and emails
-$('statusSel').addEventListener('change', renderEmails);
-$('addBtn').onclick = function(){ if (TAB === 'emails') openEmailAdd(); else openAdd(); };
+deptSel.addEventListener('change', render);
+$('statusSel').addEventListener('change', render);
+$('addBtn').onclick = function(){ openAdd(); };
 $('clearBtn').onclick = function(){
   q.value = ''; deptSel.value = ''; $('statusSel').value = '';
-  renderCurrent(); q.focus();
+  render(); q.focus();
 };
 $('cancelBtn').onclick = closeModal;
 
 /* popups close only through their own Cancel/close buttons - no backdrop click or Escape */
 function anyModalOpen(){
-  return [overlay, loginOverlay, pwOverlay, resetOverlay, emailOverlay]
+  return [overlay, loginOverlay, pwOverlay, resetOverlay]
     .some(function(el){ return el.className.indexOf('on') !== -1; });
 }
 document.addEventListener('keydown', function(e){
@@ -1663,12 +1273,8 @@ document.addEventListener('pointerdown', function(e){
   setTimeout(function(){ if (w.parentNode) w.parentNode.removeChild(w); }, 600);
 });
 
-setTab(location.hash === '#emails' ? 'emails' : 'ext', false);
-applyView();
-/* the web font changes the tab widths once it arrives - re-place the underline */
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ moveTabLine(false); });
+
 load();
-loadEmails();
 </script>
 </body>
 </html>

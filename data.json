@@ -1,2172 +1,4781 @@
 [
   {
+    "id": 1,
     "ext": "1001",
     "name": "Chairman Sir",
+    "email": "kaiser@qfl.com.bd",
     "designation": "Head Office",
     "department": "DIRECTORS",
-    "id": 1
+    "status": "Active"
   },
   {
+    "id": 2,
     "ext": "2007",
     "name": "Sadequr Rahman",
+    "email": "audit@qfl.com.bd",
     "designation": "Sr. GM",
     "department": "AUDIT",
-    "id": 2
+    "status": "Active"
   },
   {
+    "id": 3,
     "ext": "2008",
     "name": "Omar Faruk",
+    "email": "taxfcr@qfl.com.bd",
     "designation": "Sr.GM- F&A",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 3
+    "status": "Active"
   },
   {
+    "id": 4,
     "ext": "2045",
     "name": "Shahadat Hossain",
+    "email": "pic.gazipur@qfl.com.bd",
     "designation": "PIC",
     "department": "GAZIPUR PLANT",
-    "id": 4
+    "status": "Active"
   },
   {
-    "ext": "1002",
+    "id": 5,
     "name": "VC Sir",
+    "ext": "1002",
+    "email": "shahryar@qfl.com.bd",
     "designation": "Head Office",
     "department": "DIRECTORS",
-    "id": 5
+    "status": "Active"
   },
   {
+    "id": 6,
     "ext": "2032",
     "name": "Humeyun Kabir",
+    "email": "audit1@qfl.com.bd",
     "designation": "Sr. AGM",
     "department": "AUDIT",
-    "id": 6
+    "status": "Active"
   },
   {
+    "id": 7,
     "ext": "4050",
     "name": "Golam Kibria Selim",
+    "email": "pic@qppl.com.bd",
     "designation": "PIC",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 7
+    "status": "Active"
   },
   {
+    "id": 8,
     "ext": "3061",
     "name": "Babul Hossain",
+    "email": "dpic.gazipur@qfl.com.bd",
     "designation": "DPIC",
     "department": "GAZIPUR PLANT",
-    "id": 8
+    "status": "Active"
   },
   {
+    "id": 9,
     "ext": "1003",
     "name": "MD Sir",
+    "email": "ihtesham@qfl.com.bd",
     "designation": "Head Office",
     "department": "DIRECTORS",
-    "id": 9
+    "status": "Active"
   },
   {
+    "id": 10,
     "ext": "2021",
     "name": "Moazzem H. Milon",
+    "email": "audit.scm@qfl.com.bd",
     "designation": "AGM",
     "department": "AUDIT",
-    "id": 10
+    "status": "Active"
   },
   {
+    "id": 11,
     "ext": "3047",
     "name": "Milton Ghosh",
+    "email": "sales@qppl.com.bd",
     "designation": "AGM- MKT",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 11
+    "status": "Active"
   },
   {
+    "id": 12,
     "ext": "3060",
     "name": "Mosaddak Hossain",
+    "email": "accounts.gazipur@qfl.com.bd",
     "designation": "Sr. AGM - Accounts",
     "department": "GAZIPUR PLANT",
-    "id": 12
+    "status": "Active"
   },
   {
+    "id": 13,
     "ext": "1004",
     "name": "S.M Feroz Sir",
+    "email": "",
     "designation": "Head Office",
     "department": "DIRECTORS",
-    "id": 13
+    "status": "Active"
   },
   {
+    "id": 14,
     "ext": "2033",
     "name": "Shofiqul Islam",
+    "email": "audit3@qfl.com.bd",
     "designation": "Sr. Manager",
     "department": "AUDIT",
-    "id": 14
+    "status": "Active"
   },
   {
+    "id": 15,
     "ext": "3049",
     "name": "Bimol",
+    "email": "",
     "designation": "Sr. Manager- A/C",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 15
+    "status": "Active"
   },
   {
+    "id": 16,
     "ext": "3062",
     "name": "Ataur Rahman Shisir",
+    "email": "accounts2@qfl.com.bd",
     "designation": "Sr. AGM - Sales",
     "department": "GAZIPUR PLANT",
-    "id": 16
+    "status": "Active"
   },
   {
+    "id": 17,
     "ext": "1005",
     "name": "M.Safir Rahman Sir",
+    "email": "safir@qfl.com.bd",
     "designation": "Group Director",
     "department": "DIRECTORS",
-    "id": 17
+    "status": "Active"
   },
   {
+    "id": 18,
     "ext": "2037",
     "name": "Faruque Hossain",
+    "email": "audit4@qfl.com.bd",
     "designation": "Sr. Manager",
     "department": "AUDIT",
-    "id": 18
+    "status": "Active"
   },
   {
+    "id": 19,
     "ext": "3046",
     "name": "Alom",
+    "email": "",
     "designation": "Sr. Ex. Officer- A/C",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 19
+    "status": "Active"
   },
   {
+    "id": 20,
     "ext": "3064",
     "name": "Danes Gomes",
+    "email": "mechanical.gazipur@qfl.com.bd",
     "designation": "Sr.AGM-Mechanical",
     "department": "GAZIPUR PLANT",
-    "id": 20
+    "status": "Active"
   },
   {
+    "id": 21,
     "ext": "1007",
     "name": "Nameesha Hussain",
+    "email": "nameesha@qhl.com.bd",
     "designation": "Finance Director-QHL",
     "department": "DIRECTORS",
-    "id": 21
+    "status": "Active"
   },
   {
+    "id": 22,
     "ext": "3027",
     "name": "Pavel",
+    "email": "",
     "designation": "Asst.Manager",
     "department": "AUDIT",
-    "id": 22
+    "status": "Active"
   },
   {
+    "id": 23,
     "ext": "4052",
     "name": "Md. Shariful Islam",
+    "email": "dpic@qppl.com.bd",
     "designation": "DPIC",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 23
+    "status": "Active"
   },
   {
+    "id": 24,
     "ext": "3065",
     "name": "Md. Rakeybul Hasan",
+    "email": "electrical.gazipur@qfl.com.bd",
     "designation": "Sr. Manager - Electrical",
     "department": "GAZIPUR PLANT",
-    "id": 24
+    "status": "Active"
   },
   {
+    "id": 25,
     "ext": "1006",
     "name": "Uzayr Hafiz Sir",
+    "email": "uzayr@qfl.com.bd",
     "designation": "Sales & MKT Director",
     "department": "DIRECTORS",
-    "id": 25
+    "status": "Active"
   },
   {
+    "id": 26,
     "ext": "3030",
     "name": "Aminul",
+    "email": "audit6@qfl.com.bd",
     "designation": "Asst.Manager",
     "department": "AUDIT",
-    "id": 26
+    "status": "Active"
   },
   {
+    "id": 27,
     "ext": "4047",
     "name": "Nahid",
+    "email": "vat@qppl.com.bd",
     "designation": "Asst. Manager-Vat Tax",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 27
+    "status": "Active"
   },
   {
+    "id": 28,
     "ext": "3111",
     "name": "Md. Nazmul (Jewel)",
+    "email": "",
     "designation": "EO - Admin",
     "department": "GAZIPUR PLANT",
-    "id": 28
+    "status": "Active"
   },
   {
+    "id": 29,
     "ext": "1012",
     "name": "M.Basir Rahman Sir",
+    "email": "basir@qfl.com.bd",
     "designation": "Finance Director",
     "department": "DIRECTORS",
-    "id": 29
+    "status": "Active"
   },
   {
+    "id": 30,
     "ext": "3043",
     "name": "Khasru",
+    "email": "",
     "designation": "Sr. EO",
     "department": "AUDIT",
-    "id": 30
+    "status": "Active"
   },
   {
+    "id": 31,
     "ext": "3048",
     "name": "Majur Alam",
+    "email": "",
     "designation": "Officer - IA",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 31
+    "status": "Active"
   },
   {
+    "id": 32,
     "ext": "3063",
     "name": "Jasim Uddin",
+    "email": "store.gazipur@qfl.com.bd",
     "designation": "Asst. Manager - Store",
     "department": "GAZIPUR PLANT",
-    "id": 32
+    "status": "Active"
   },
   {
+    "id": 33,
     "ext": "1008",
     "name": "MD Sir",
+    "email": "",
     "designation": "QHL",
     "department": "DIRECTORS",
-    "id": 33
+    "status": "Active"
   },
   {
+    "id": 34,
     "ext": "3057",
     "name": "Ashiq",
+    "email": "",
     "designation": "Sr. EO",
     "department": "AUDIT",
-    "id": 34
+    "status": "Active"
   },
   {
+    "id": 35,
     "ext": "4039",
     "name": "Mizan",
+    "email": "",
     "designation": "Officer-Procurment",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 35
+    "status": "Active"
   },
   {
+    "id": 36,
     "ext": "3066",
     "name": "Md. Mostak Ahmmed",
+    "email": "qc.gazipur@qfl.com.bd",
     "designation": "EO - QC",
     "department": "GAZIPUR PLANT",
-    "id": 36
+    "status": "Active"
   },
   {
+    "id": 37,
     "ext": "1017",
     "name": "S.M Feroz Sir",
+    "email": "feroz@qfl.com.bd",
     "designation": "DMD Sir Office",
     "department": "DIRECTORS",
-    "id": 37
+    "status": "Active"
   },
   {
+    "id": 38,
     "ext": "3031",
     "name": "Zakir Hossain",
+    "email": "",
     "designation": "EO",
     "department": "AUDIT",
-    "id": 38
+    "status": "Active"
   },
   {
+    "id": 39,
     "ext": "4051",
     "name": "Gopal Kumar",
+    "email": "",
     "designation": "Sr. Officer- Admin (FAC)",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 39
+    "status": "Active"
   },
   {
+    "id": 40,
     "ext": "3068",
     "name": "2nd Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "GAZIPUR PLANT",
-    "id": 40
+    "status": "Active"
   },
   {
+    "id": 41,
     "ext": "1011",
     "name": "Board Room",
+    "email": "",
     "designation": "Head Office",
     "department": "DIRECTORS",
-    "id": 41
+    "status": "Active"
   },
   {
+    "id": 42,
     "ext": "3028",
     "name": "Monir",
+    "email": "",
     "designation": "Officer",
     "department": "AUDIT",
-    "id": 42
+    "status": "Active"
   },
   {
+    "id": 43,
     "ext": "3118",
     "name": "Audit",
+    "email": "",
     "designation": "Internal Audit (FAC)",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 43
+    "status": "Active"
   },
   {
+    "id": 44,
     "ext": "3067",
     "name": "1st, 3rd & 4th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "GAZIPUR PLANT",
-    "id": 44
+    "status": "Active"
   },
   {
+    "id": 45,
     "ext": "1010",
     "name": "Conference Room",
+    "email": "",
     "designation": "Head Office",
     "department": "DIRECTORS",
-    "id": 45
+    "status": "Active"
   },
   {
+    "id": 46,
     "ext": "3029",
     "name": "Jonayed",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "AUDIT",
-    "id": 46
+    "status": "Active"
   },
   {
+    "id": 47,
     "ext": "3117",
     "name": "Shahidul",
+    "email": "accounts2@qppl.com.bd",
     "designation": "Sr. Ex. Officer- A/C (FAC)",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 47
+    "status": "Active"
   },
   {
+    "id": 48,
     "ext": "3072",
     "name": "10st Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "GAZIPUR PLANT",
-    "id": 48
+    "status": "Active"
   },
   {
+    "id": 49,
     "ext": "1009",
     "name": "TV Room",
+    "email": "",
     "designation": "Head Office",
     "department": "DIRECTORS",
-    "id": 49
+    "status": "Active"
   },
   {
+    "id": 50,
     "ext": "3058",
     "name": "Manik Miah",
+    "email": "audit9@qfl.com.bd",
     "designation": "EO",
     "department": "AUDIT",
-    "id": 50
+    "status": "Active"
   },
   {
+    "id": 51,
     "ext": "4053",
     "name": "Gest House",
+    "email": "",
     "designation": "QPL (FAC)",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 51
+    "status": "Active"
   },
   {
+    "id": 52,
     "ext": "3069",
     "name": "Audit Gazipur",
+    "email": "audit.gazipur@qfl.com.bd",
     "designation": "Audit",
     "department": "GAZIPUR PLANT",
-    "id": 52
+    "status": "Active"
   },
   {
-    "ext": "1018",
+    "id": 53,
     "name": "VC Sir",
+    "ext": "1018",
+    "email": "shahryar@qfl.com.bd",
     "designation": "Nandigram Plant",
     "department": "DIRECTORS",
-    "id": 53
+    "status": "Active"
   },
   {
+    "id": 54,
     "ext": "3040",
     "name": "Tanvir Ahmed",
+    "email": "",
     "designation": "Jr. Officer",
     "department": "AUDIT",
-    "id": 54
+    "status": "Active"
   },
   {
+    "id": 55,
     "ext": "4054",
     "name": "Gate-1",
+    "email": "",
     "designation": "Supervisor Security-(FAC)",
     "department": "QPL (Quality Printing & Packaging Ltd.)",
-    "id": 55
+    "status": "Active"
   },
   {
+    "id": 56,
     "ext": "3070",
     "name": "Engineering Store",
+    "email": "",
     "designation": "Gazipur Plant",
     "department": "GAZIPUR PLANT",
-    "id": 56
+    "status": "Active"
   },
   {
-    "ext": "1019",
+    "id": 57,
     "name": "VC Sir",
+    "ext": "1019",
+    "email": "shahryar@qfl.com.bd",
     "designation": "Shajahanpur Plant",
     "department": "DIRECTORS",
-    "id": 57
+    "status": "Active"
   },
   {
+    "id": 58,
     "ext": "3056",
     "name": "Shohag",
+    "email": "",
     "designation": "Officer",
     "department": "AUDIT",
-    "id": 58
+    "status": "Active"
   },
   {
+    "id": 59,
     "ext": "2043",
     "name": "Md. Arif Haider",
+    "email": "",
     "designation": "DD-Operations",
     "department": "QBL (Quality Breeders Ltd.)",
-    "id": 59
+    "status": "Active"
   },
   {
+    "id": 60,
     "ext": "2046",
     "name": "Omar Faruk",
+    "email": "pic.shahjahanpur@qfl.com.bd",
     "designation": "PIC",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 60
+    "status": "Active"
   },
   {
+    "id": 61,
     "ext": "2004",
     "name": "Romanur Rahman",
+    "email": "admin@qfl.com.bd",
     "designation": "Sr.GM",
     "department": "ADMIN",
-    "id": 61
+    "status": "Active"
   },
   {
+    "id": 62,
     "ext": "2001",
     "name": "Abdur Rashid",
+    "email": "purchase@qfl.com.bd",
     "designation": "Executive Director",
     "department": "PROCUREMENT",
-    "id": 62
+    "status": "Active"
   },
   {
+    "id": 63,
     "ext": "2020",
     "name": "Md. Motahar Hossain",
+    "email": "",
     "designation": "GM-Sales",
     "department": "QBL (Quality Breeders Ltd.)",
-    "id": 63
+    "status": "Active"
   },
   {
+    "id": 64,
     "ext": "3095",
     "name": "Anwar Pervez Sikder",
+    "email": "dpic.shahjahanpur@qfl.com.bd",
     "designation": "DPIC",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 64
+    "status": "Active"
   },
   {
+    "id": 65,
     "ext": "2014",
     "name": "Tariqul Islam",
+    "email": "",
     "designation": "DGM",
     "department": "ADMIN",
-    "id": 65
+    "status": "Active"
   },
   {
+    "id": 66,
     "ext": "3112",
     "name": "Probal",
+    "email": "",
     "designation": "AGM",
     "department": "PROCUREMENT",
-    "id": 66
+    "status": "Active"
   },
   {
+    "id": 67,
     "ext": "2019",
     "name": "Guru Pad Das (Sajal)",
+    "email": "accounts@qbl.com.bd",
     "designation": "GM - F&A",
     "department": "QBL (Quality Breeders Ltd.)",
-    "id": 67
+    "status": "Active"
   },
   {
+    "id": 68,
     "ext": "3091",
     "name": "Biplob Kumar Mahanta",
+    "email": "admin.shahjahanpur@qfl.com.bd",
     "designation": "EO - Admin",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 68
+    "status": "Active"
   },
   {
+    "id": 69,
     "ext": "3195",
     "name": "Robin",
+    "email": "",
     "designation": "Travel desk",
     "department": "ADMIN",
-    "id": 69
+    "status": "Active"
   },
   {
+    "id": 70,
     "ext": "2023",
     "name": "Anawar",
+    "email": "purchase1@qfl.com.bd",
     "designation": "AGM",
     "department": "PROCUREMENT",
-    "id": 70
+    "status": "Active"
   },
   {
+    "id": 71,
     "ext": "2034",
     "name": "Moidur Rahman (Shakil)",
+    "email": "admin@qbl.com.bd",
     "designation": "Sr. Manager-Admin",
     "department": "QBL (Quality Breeders Ltd.)",
-    "id": 71
+    "status": "Active"
   },
   {
+    "id": 72,
     "ext": "3090",
     "name": "Khokan Chandra Das",
+    "email": "accounts.shahjahanpur@qfl.com.bd",
     "designation": "AGM - Accounts",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 72
+    "status": "Active"
   },
   {
+    "id": 73,
     "ext": "5001",
     "name": "Level-9",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 73
+    "status": "Active"
   },
   {
+    "id": 74,
     "ext": "4066",
     "name": "Md. Toriqul Islam",
+    "email": "purchase4@qfl.com.bd",
     "designation": "Manager",
     "department": "PROCUREMENT",
-    "id": 74
+    "status": "Active"
   },
   {
+    "id": 75,
     "ext": "3044",
     "name": "Rajib Mitro",
+    "email": "",
     "designation": "Sr. Officer-Sales",
     "department": "QBL (Quality Breeders Ltd.)",
-    "id": 75
+    "status": "Active"
   },
   {
+    "id": 76,
     "ext": "3092",
     "name": "Harun or Rashid Miya",
+    "email": "",
     "designation": "AGM - Sales",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 76
+    "status": "Active"
   },
   {
+    "id": 77,
     "ext": "5002",
     "name": "Level-9",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 77
+    "status": "Active"
   },
   {
+    "id": 78,
     "ext": "3023",
     "name": "Jalal",
+    "email": "",
     "designation": "Asst. Manager",
     "department": "PROCUREMENT",
-    "id": 78
+    "status": "Active"
   },
   {
+    "id": 79,
     "ext": "3045",
     "name": "Khokhon Miah",
+    "email": "accounts@qbl.com.bd",
     "designation": "Sr. Ex. Officer-AC",
     "department": "QBL (Quality Breeders Ltd.)",
-    "id": 79
+    "status": "Active"
   },
   {
+    "id": 80,
     "ext": "3094",
     "name": "Shajahan",
+    "email": "",
     "designation": "Mechanical",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 80
+    "status": "Active"
   },
   {
+    "id": 81,
     "ext": "5003",
     "name": "Maruf",
+    "email": "frontdesk@qfl.com.bd",
     "designation": "Asst. Manager",
     "department": "ADMIN",
-    "id": 81
+    "status": "Active"
   },
   {
+    "id": 82,
     "ext": "2022",
     "name": "Khurshid Alam",
+    "email": "purchase2@qfl.com.bd",
     "designation": "EO",
     "department": "PROCUREMENT",
-    "id": 82
+    "status": "Active"
   },
   {
+    "id": 83,
     "ext": "3042",
     "name": "Khairul Islam",
+    "email": "",
     "designation": "Ex. Officer-Sales",
     "department": "QBL (Quality Breeders Ltd.)",
-    "id": 83
+    "status": "Active"
   },
   {
+    "id": 84,
     "ext": "4067",
     "name": "S.M Golam Rabbi",
+    "email": "",
     "designation": "Renewable Energy",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 84
+    "status": "Active"
   },
   {
+    "id": 85,
     "ext": "5004",
     "name": "Monir",
+    "email": "",
     "designation": "EO",
     "department": "ADMIN",
-    "id": 85
+    "status": "Active"
   },
   {
+    "id": 86,
     "ext": "3020",
     "name": "Mozibur",
+    "email": "",
     "designation": "EO",
     "department": "PROCUREMENT",
-    "id": 86
+    "status": "Active"
   },
   {
+    "id": 87,
     "ext": "4045",
     "name": "Md. Suman Ali",
+    "email": "",
     "designation": "Jr. Officer-AC",
     "department": "QBL (Quality Breeders Ltd.)",
-    "id": 87
+    "status": "Active"
   },
   {
+    "id": 88,
     "ext": "3093",
     "name": "Md. Mostafa Kamal",
+    "email": "",
     "designation": "Manager - Store",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 88
+    "status": "Active"
   },
   {
+    "id": 89,
     "ext": "3024",
     "name": "Nur Alom",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "PROCUREMENT",
-    "id": 89
+    "status": "Active"
   },
   {
+    "id": 90,
     "ext": "3096",
     "name": "Abdul Kader Siddiki",
+    "email": "qc.shahjahanpur@qfl.com.bd",
     "designation": "EO -QC",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 90
+    "status": "Active"
   },
   {
+    "id": 91,
     "ext": "2003",
     "name": "Aminul Islam",
+    "email": "accounts@qfl.com.bd",
     "designation": "DD",
     "department": "ACCOUNTS",
-    "id": 91
+    "status": "Active"
   },
   {
+    "id": 92,
     "ext": "3021",
     "name": "Bashar",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "PROCUREMENT",
-    "id": 92
+    "status": "Active"
   },
   {
+    "id": 93,
     "ext": "3150",
     "name": "K.M Shariful",
+    "email": "",
     "designation": "PIC - Habiganj",
     "department": "QIL-( H/O & PLANT)",
-    "id": 93
+    "status": "Active"
   },
   {
+    "id": 94,
     "ext": "3097",
     "name": "5th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 94
+    "status": "Active"
   },
   {
+    "id": 95,
     "ext": "2005",
     "name": "Bayazid Hossain",
+    "email": "accounts1@qfl.com.bd",
     "designation": "AD",
     "department": "ACCOUNTS",
-    "id": 95
+    "status": "Active"
   },
   {
+    "id": 96,
     "ext": "3190",
     "name": "Shah Alom",
+    "email": "",
     "designation": "Sr. Offcer",
     "department": "PROCUREMENT",
-    "id": 96
+    "status": "Active"
   },
   {
+    "id": 97,
     "ext": "2057",
     "name": "Rasel",
+    "email": "accounts@qil.com.bd",
     "designation": "Manager - Accounts",
     "department": "QIL-( H/O & PLANT)",
-    "id": 97
+    "status": "Active"
   },
   {
+    "id": 98,
     "ext": "3098",
     "name": "6th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 98
+    "status": "Active"
   },
   {
+    "id": 99,
     "ext": "2018",
     "name": "Mohammad Ataur",
+    "email": "accounts2@qfl.com.bd",
     "designation": "DGM",
     "department": "ACCOUNTS",
-    "id": 99
+    "status": "Active"
   },
   {
+    "id": 100,
     "ext": "3193",
     "name": "Shohidul",
+    "email": "",
     "designation": "Sr. Offcer",
     "department": "PROCUREMENT",
-    "id": 100
+    "status": "Active"
   },
   {
+    "id": 101,
     "ext": "2036",
     "name": "Arif (A/C)",
+    "email": "",
     "designation": "Sr. Manager",
     "department": "QIAL-( H/O & PLANT)",
-    "id": 101
+    "status": "Active"
   },
   {
+    "id": 102,
     "ext": "3099",
     "name": "7th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 102
+    "status": "Active"
   },
   {
+    "id": 103,
     "ext": "2016",
     "name": "Abdullah-Al-Mamun",
+    "email": "accounts3@qfl.com.bd",
     "designation": "DGM",
     "department": "ACCOUNTS",
-    "id": 103
+    "status": "Active"
   },
   {
+    "id": 104,
     "ext": "3019",
     "name": "Tomal",
+    "email": "",
     "designation": "Officer",
     "department": "PROCUREMENT",
-    "id": 104
+    "status": "Active"
   },
   {
+    "id": 105,
     "ext": "3155",
     "name": "Alim",
+    "email": "plant.accounts@qil.com.bd",
     "designation": "Officer",
     "department": "QIAL-( H/O & PLANT)",
-    "id": 105
+    "status": "Active"
   },
   {
+    "id": 106,
     "ext": "3100",
     "name": "9th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 106
+    "status": "Active"
   },
   {
+    "id": 107,
     "ext": "2017",
     "name": "Amzad Hossain",
+    "email": "accounts6@qfl.com.bd",
     "designation": "Sr. AGM",
     "department": "ACCOUNTS",
-    "id": 107
+    "status": "Active"
   },
   {
+    "id": 108,
     "ext": "3022",
     "name": "Musa",
+    "email": "",
     "designation": "Officer",
     "department": "PROCUREMENT & PURCHASE",
-    "id": 108
+    "status": "Active"
   },
   {
+    "id": 109,
     "ext": "3198",
     "name": "Alim (Bogura)",
+    "email": "plant.accounts@qil.com.bd",
     "designation": "Officer - Accounts",
     "department": "QIL-( H/O & PLANT)",
-    "id": 109
+    "status": "Active"
   },
   {
+    "id": 110,
     "ext": "3101",
     "name": "11th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 110
+    "status": "Active"
   },
   {
+    "id": 111,
     "ext": "2027",
     "name": "Kazol",
+    "email": "",
     "designation": "Sr. Manager",
     "department": "ACCOUNTS",
-    "id": 111
+    "status": "Active"
   },
   {
+    "id": 112,
     "ext": "3037",
     "name": "Anwar",
+    "email": "",
     "designation": "Offcer",
     "department": "PROCUREMENT",
-    "id": 112
+    "status": "Active"
   },
   {
+    "id": 113,
     "ext": "3073",
     "name": "Torik",
+    "email": "",
     "designation": "Sr. Officer - Admin",
     "department": "QIL-( H/O & PLANT)",
-    "id": 113
+    "status": "Active"
   },
   {
+    "id": 114,
     "ext": "4060",
     "name": "20th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 114
+    "status": "Active"
   },
   {
+    "id": 115,
     "ext": "2028",
     "name": "Imran",
+    "email": "",
     "designation": "Sr. Manager",
     "department": "ACCOUNTS",
-    "id": 115
+    "status": "Active"
   },
   {
+    "id": 116,
     "ext": "3192",
     "name": "Zubair",
+    "email": "",
     "designation": "Officer",
     "department": "PROCUREMENT",
-    "id": 116
+    "status": "Active"
   },
   {
+    "id": 117,
     "ext": "3034",
     "name": "Jirulla",
+    "email": "",
     "designation": "MTO - Admin",
     "department": "QIL-( H/O & PLANT)",
-    "id": 117
+    "status": "Active"
   },
   {
+    "id": 118,
     "ext": "3102",
     "name": "Audit Sherpur",
+    "email": "audit.shahjahanpur@qfl.com.bd",
     "designation": "Audit",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 118
+    "status": "Active"
   },
   {
+    "id": 119,
     "ext": "2029",
     "name": "Faruk",
+    "email": "",
     "designation": "Sr. Manager",
     "department": "ACCOUNTS",
-    "id": 119
+    "status": "Active"
   },
   {
+    "id": 120,
     "ext": "3191",
     "name": "Sabbir",
+    "email": "",
     "designation": "Offcer",
     "department": "PROCUREMENT",
-    "id": 120
+    "status": "Active"
   },
   {
+    "id": 121,
     "ext": "2039",
     "name": "Sales & Marketing",
+    "email": "",
     "designation": "Head Office",
     "department": "QIL-( H/O & PLANT)",
-    "id": 121
+    "status": "Active"
   },
   {
+    "id": 122,
     "ext": "3152",
     "name": "Md. Hafizur Rahman",
+    "email": "mechanical.officer@qfl.com.bd",
     "designation": "Sr. EO -Mechanical",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 122
+    "status": "Active"
   },
   {
+    "id": 123,
     "ext": "2061",
     "name": "Shamim Acc",
+    "email": "shameem@qhl.com.bd",
     "designation": "Sr. Manager",
     "department": "ACCOUNTS",
-    "id": 123
+    "status": "Active"
   },
   {
+    "id": 124,
     "ext": "4043",
     "name": "Emdad",
+    "email": "",
     "designation": "Jr. Officer",
     "department": "PROCUREMENT",
-    "id": 124
+    "status": "Active"
   },
   {
+    "id": 125,
     "ext": "2038",
     "name": "Saiful Haq",
+    "email": "",
     "designation": "Sr. EXO - Marketing",
     "department": "QIL-( H/O & PLANT)",
-    "id": 125
+    "status": "Active"
   },
   {
+    "id": 126,
     "ext": "3139",
     "name": "Nur Mohammad",
+    "email": "",
     "designation": "IT",
     "department": "SHAHJAHANPUR PLANT",
-    "id": 126
+    "status": "Active"
   },
   {
+    "id": 127,
     "ext": "3114",
     "name": "Nazir",
+    "email": "nazir.vat@qfl.com.bd",
     "designation": "Manager",
     "department": "ACCOUNTS",
-    "id": 127
+    "status": "Active"
   },
   {
+    "id": 128,
     "ext": "4044",
     "name": "Kakon",
+    "email": "",
     "designation": "Jr. Officer",
     "department": "PROCUREMENT",
-    "id": 128
+    "status": "Active"
   },
   {
+    "id": 129,
     "ext": "3035",
     "name": "Fuad Hasan",
+    "email": "",
     "designation": "Cradit Control QIL",
     "department": "QIAL-( H/O & PLANT)",
-    "id": 129
+    "status": "Active"
   },
   {
+    "id": 130,
     "ext": "3199",
     "name": "Abu Saleh",
+    "email": "",
     "designation": "Manager",
     "department": "ACCOUNTS",
-    "id": 130
+    "status": "Active"
   },
   {
+    "id": 131,
     "ext": "4065",
     "name": "Murad",
+    "email": "",
     "designation": "Jr. Officer",
     "department": "PROCUREMENT",
-    "id": 131
+    "status": "Active"
   },
   {
+    "id": 132,
     "ext": "3038",
     "name": "Home Delivary",
+    "email": "",
     "designation": "Sales (Hot Line)",
     "department": "QIL-( H/O & PLANT)",
-    "id": 132
+    "status": "Active"
   },
   {
+    "id": 133,
     "ext": "2044",
     "name": "Md. Ataul Haque Mohon",
+    "email": "",
     "designation": "PIC",
     "department": "NANDIGRAM PLANT",
-    "id": 133
+    "status": "Active"
   },
   {
+    "id": 134,
     "ext": "3005",
     "name": "Shah Poran",
+    "email": "",
     "designation": "EO",
     "department": "ACCOUNTS",
-    "id": 134
+    "status": "Active"
   },
   {
+    "id": 135,
     "ext": "3116",
     "name": "Touhidul Islam",
+    "email": "",
     "designation": "Sales",
     "department": "QIAL-( H/O & PLANT)",
-    "id": 135
+    "status": "Active"
   },
   {
+    "id": 136,
     "ext": "3125",
     "name": "Zahid Chowdhury",
+    "email": "",
     "designation": "DPIC",
     "department": "NANDIGRAM PLANT",
-    "id": 136
+    "status": "Active"
   },
   {
+    "id": 137,
     "ext": "3006",
     "name": "Zahid Islam",
+    "email": "",
     "designation": "EO",
     "department": "ACCOUNTS",
-    "id": 137
+    "status": "Active"
   },
   {
+    "id": 138,
     "ext": "2006",
     "name": "Abu Sayed Kallol",
+    "email": "commercial@qfl.com.bd",
     "designation": "DGM",
     "department": "COMMERCIAL",
-    "id": 138
+    "status": "Active"
   },
   {
+    "id": 139,
     "ext": "3033",
     "name": "Kamal Pasa",
+    "email": "",
     "designation": "EX. Officer - Sales Egg",
     "department": "Warehouse 300 Feet (QIL)",
-    "id": 139
+    "status": "Active"
   },
   {
+    "id": 140,
     "ext": "3124",
     "name": "Padmalochon Shorma",
+    "email": "",
     "designation": "GM-Mechanical",
     "department": "NANDIGRAM PLANT",
-    "id": 140
+    "status": "Active"
   },
   {
+    "id": 141,
     "ext": "4033",
     "name": "Mahamudul",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "ACCOUNTS",
-    "id": 141
+    "status": "Active"
   },
   {
+    "id": 142,
     "ext": "3016",
     "name": "Mintu",
+    "email": "",
     "designation": "EO",
     "department": "COMMERCIAL",
-    "id": 142
+    "status": "Active"
   },
   {
+    "id": 143,
     "ext": "3157",
     "name": "Habib (Hobiganj)",
+    "email": "",
     "designation": "Manager - Electrical",
     "department": "QIL-( H/O & PLANT)",
-    "id": 143
+    "status": "Active"
   },
   {
+    "id": 144,
     "ext": "3121",
     "name": "Md. Moin Shaikh",
+    "email": "",
     "designation": "Sr. Officer Admin",
     "department": "NANDIGRAM PLANT",
-    "id": 144
+    "status": "Active"
   },
   {
+    "id": 145,
     "ext": "3007",
     "name": "Munna",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "ACCOUNTS",
-    "id": 145
+    "status": "Active"
   },
   {
+    "id": 146,
     "ext": "3015",
     "name": "Jafran",
+    "email": "commercial1@qfl.com.bd",
     "designation": "Sr. EO",
     "department": "COMMERCIAL",
-    "id": 146
+    "status": "Active"
   },
   {
+    "id": 147,
     "ext": "4015",
     "name": "Store (QIL)",
+    "email": "",
     "designation": "Head Office",
     "department": "QIAL-( H/O & PLANT)",
-    "id": 147
+    "status": "Active"
   },
   {
+    "id": 148,
     "ext": "3120",
     "name": "Md. Nazmul Hossain",
+    "email": "",
     "designation": "Sr. EO - Accounts",
     "department": "NANDIGRAM PLANT",
-    "id": 148
+    "status": "Active"
   },
   {
+    "id": 149,
     "ext": "4099",
     "name": "Md Sohel",
+    "email": "",
     "designation": "Jr. Officer",
     "department": "ACCOUNTS",
-    "id": 149
+    "status": "Active"
   },
   {
+    "id": 150,
     "ext": "3017",
     "name": "Fahad",
+    "email": "commercial3@qfl.com.bd",
     "designation": "Sr. Officer",
     "department": "COMMERCIAL",
-    "id": 150
+    "status": "Active"
   },
   {
+    "id": 151,
     "ext": "3153",
     "name": "Rakib (Hobiganj)",
+    "email": "",
     "designation": "EX. Officer - Admin",
     "department": "QIL-( H/O & PLANT)",
-    "id": 151
+    "status": "Active"
   },
   {
+    "id": 152,
     "ext": "3122",
     "name": "Md. A Razzaque",
+    "email": "",
     "designation": "Sr. EO - Sales",
     "department": "NANDIGRAM PLANT",
-    "id": 152
+    "status": "Active"
   },
   {
+    "id": 153,
     "ext": "4059",
     "name": "Fazle Rabbi",
+    "email": "commercial4@qfl.com.bd",
     "designation": "Sr. Officer",
     "department": "COMMERCIAL",
-    "id": 153
+    "status": "Active"
   },
   {
+    "id": 154,
     "ext": "3151",
     "name": "Md. Shoriful Islam",
+    "email": "",
     "designation": "DPIC - Further",
     "department": "QIL-( H/O & PLANT)",
-    "id": 154
+    "status": "Active"
   },
   {
+    "id": 155,
     "ext": "3146",
     "name": "Raihan Sharif",
+    "email": "",
     "designation": "Sr. EO - Electrical",
     "department": "NANDIGRAM PLANT",
-    "id": 155
+    "status": "Active"
   },
   {
+    "id": 156,
     "ext": "2012",
     "name": "Sohel Rana",
+    "email": "",
     "designation": "GM",
     "department": "SALES",
-    "id": 156
+    "status": "Active"
   },
   {
+    "id": 157,
     "ext": "3156",
     "name": "Anupom (Hobiganj)",
+    "email": "",
     "designation": "Sales/Store",
     "department": "QIL-( H/O & PLANT)",
-    "id": 157
+    "status": "Active"
   },
   {
+    "id": 158,
     "ext": "3123",
     "name": "Md. Aminul Islam",
+    "email": "store.nandigram@qfl.com.bd",
     "designation": "EO - Store",
     "department": "NANDIGRAM PLANT",
-    "id": 158
+    "status": "Active"
   },
   {
+    "id": 159,
     "ext": "2060",
     "name": "Faiz Ahamad",
+    "email": "",
     "designation": "DGM",
     "department": "SALES",
-    "id": 159
+    "status": "Active"
   },
   {
+    "id": 160,
     "ext": "3154",
     "name": "Kornop (Hobiganj)",
+    "email": "",
     "designation": "DPIC - Process",
     "department": "QIL-( H/O & PLANT)",
-    "id": 160
+    "status": "Active"
   },
   {
+    "id": 161,
     "ext": "3126",
     "name": "Md. Manwar Hossain",
+    "email": "",
     "designation": "Senior Officer - QC",
     "department": "NANDIGRAM PLANT",
-    "id": 161
+    "status": "Active"
   },
   {
+    "id": 162,
     "ext": "3004",
     "name": "Shultan",
+    "email": "",
     "designation": "EO",
     "department": "SALES",
-    "id": 162
+    "status": "Active"
   },
   {
+    "id": 163,
     "ext": "2059",
     "name": "Abdur Rahim",
+    "email": "",
     "designation": "GM - Head of Mkt.",
     "department": "MARKETING AFFAIRS",
-    "id": 163
+    "status": "Active"
   },
   {
+    "id": 164,
     "ext": "3127",
     "name": "12th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "NANDIGRAM PLANT",
-    "id": 164
+    "status": "Active"
   },
   {
+    "id": 165,
     "ext": "2025",
     "name": "Jony",
+    "email": "",
     "designation": "EO",
     "department": "SALES",
-    "id": 165
+    "status": "Active"
   },
   {
+    "id": 166,
     "ext": "2024",
     "name": "Dr. Saifur DVM",
+    "email": "",
     "designation": "Sr.AGM",
     "department": "MARKETING AFFAIRS",
-    "id": 166
+    "status": "Active"
   },
   {
+    "id": 167,
     "ext": "3170",
     "name": "Md. Rofiqul Islam",
+    "email": "",
     "designation": "FIC Unit-1",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 167
+    "status": "Active"
   },
   {
+    "id": 168,
     "ext": "3128",
     "name": "13th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "NANDIGRAM PLANT",
-    "id": 168
+    "status": "Active"
   },
   {
+    "id": 169,
     "ext": "3002",
     "name": "Habib",
+    "email": "",
     "designation": "Asst. Manager",
     "department": "SALES",
-    "id": 169
+    "status": "Active"
   },
   {
+    "id": 170,
     "ext": "3026",
     "name": "Ashraf",
+    "email": "",
     "designation": "Manager",
     "department": "MARKETING AFFAIRS",
-    "id": 170
+    "status": "Active"
   },
   {
+    "id": 171,
     "ext": "2055",
     "name": "Md. Rofiqul Islam",
+    "email": "",
     "designation": "FIC Unit-2",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 171
+    "status": "Active"
   },
   {
+    "id": 172,
     "ext": "3129",
     "name": "14th & 15 Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "NANDIGRAM PLANT",
-    "id": 172
+    "status": "Active"
   },
   {
+    "id": 173,
     "ext": "3003",
     "name": "Mujibul",
+    "email": "",
     "designation": "Officer",
     "department": "SALES",
-    "id": 173
+    "status": "Active"
   },
   {
+    "id": 174,
     "ext": "3059",
     "name": "(not listed)",
+    "email": "",
     "designation": "",
     "department": "MARKETING AFFAIRS",
-    "id": 174
+    "status": "Active"
   },
   {
+    "id": 175,
     "ext": "2010",
     "name": "Amjad Hossain",
+    "email": "",
     "designation": "GM - F&A - HO",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 175
+    "status": "Active"
   },
   {
+    "id": 176,
     "ext": "3134",
     "name": "Engineering Store",
+    "email": "",
     "designation": "Store",
     "department": "NANDIGRAM PLANT",
-    "id": 176
+    "status": "Active"
   },
   {
+    "id": 177,
     "ext": "4034",
     "name": "Rahat",
+    "email": "",
     "designation": "Officer",
     "department": "SALES",
-    "id": 177
+    "status": "Active"
   },
   {
+    "id": 178,
     "ext": "3196",
     "name": "Dr. Didar",
+    "email": "",
     "designation": "Manager",
     "department": "MARKETING AFFAIRS",
-    "id": 178
+    "status": "Active"
   },
   {
+    "id": 179,
     "ext": "2041",
     "name": "Rubal Rana",
+    "email": "",
     "designation": "Sr. Manager - Sales - HO",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 179
+    "status": "Active"
   },
   {
+    "id": 180,
     "ext": "3130",
     "name": "16th & 17th Plant",
+    "email": "",
     "designation": "Control Room",
     "department": "NANDIGRAM PLANT",
-    "id": 180
+    "status": "Active"
   },
   {
+    "id": 181,
     "ext": "4042",
     "name": "Maruful",
+    "email": "",
     "designation": "Manager",
     "department": "MARKETING AFFAIRS",
-    "id": 181
+    "status": "Active"
   },
   {
+    "id": 182,
     "ext": "2052",
     "name": "Banazir Ahamed",
+    "email": "",
     "designation": "Oparetion",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & PLANT ]",
-    "id": 182
+    "status": "Active"
   },
   {
+    "id": 183,
     "ext": "3131",
     "name": "Audit Nandigram",
+    "email": "",
     "designation": "Audit",
     "department": "NANDIGRAM PLANT",
-    "id": 183
+    "status": "Active"
   },
   {
+    "id": 184,
     "ext": "2030",
     "name": "Subrata Kumar",
+    "email": "",
     "designation": "Sr.Manager",
     "department": "CREDIT CONTROL",
-    "id": 184
+    "status": "Active"
   },
   {
+    "id": 185,
     "ext": "3053",
     "name": "Jubair",
+    "email": "",
     "designation": "Sr. EO",
     "department": "MARKETING AFFAIRS",
-    "id": 185
+    "status": "Active"
   },
   {
+    "id": 186,
     "ext": "3149",
     "name": "Tashiqul (H/O)",
+    "email": "",
     "designation": "Sr. EO - Accounts - HO",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 186
+    "status": "Active"
   },
   {
+    "id": 187,
     "ext": "3133",
     "name": "Manik Hossain",
+    "email": "",
     "designation": "Officer-IT",
     "department": "NANDIGRAM PLANT",
-    "id": 187
+    "status": "Active"
   },
   {
+    "id": 188,
     "ext": "3050",
     "name": "Robin",
+    "email": "",
     "designation": "MT",
     "department": "CREDIT CONTROL",
-    "id": 188
+    "status": "Active"
   },
   {
+    "id": 189,
     "ext": "3012",
     "name": "Jony",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "MARKETING AFFAIRS",
-    "id": 189
+    "status": "Active"
   },
   {
+    "id": 190,
     "ext": "3039",
     "name": "Saydur",
+    "email": "",
     "designation": "Officer - Admin - HO",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 190
+    "status": "Active"
   },
   {
+    "id": 191,
     "ext": "3132",
     "name": "Workshop",
+    "email": "",
     "designation": "Nandigram",
     "department": "NANDIGRAM PLANT",
-    "id": 191
+    "status": "Active"
   },
   {
+    "id": 192,
     "ext": "3051",
     "name": "Sobuj",
+    "email": "",
     "designation": "Sr. EO",
     "department": "CREDIT CONTROL",
-    "id": 192
+    "status": "Active"
   },
   {
+    "id": 193,
     "ext": "4030",
     "name": "Mithul",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "MARKETING AFFAIRS",
-    "id": 193
+    "status": "Active"
   },
   {
+    "id": 194,
     "ext": "3172",
     "name": "Md. Tariqul Islam",
+    "email": "",
     "designation": "EO-Accounts",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 194
+    "status": "Active"
   },
   {
+    "id": 195,
     "ext": "3197",
     "name": "Habib",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "CREDIT CONTROL",
-    "id": 195
+    "status": "Active"
   },
   {
+    "id": 196,
     "ext": "4049",
     "name": "Shuvo",
+    "email": "",
     "designation": "Officer",
     "department": "MARKETING AFFAIRS",
-    "id": 196
+    "status": "Active"
   },
   {
+    "id": 197,
     "ext": "3171",
     "name": "Tanvir Ahmed",
+    "email": "",
     "designation": "Officer-Admin",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 197
+    "status": "Active"
   },
   {
+    "id": 198,
     "ext": "2055",
     "name": "Rofiqul Islam",
+    "email": "",
     "designation": "FIC",
     "department": "QAL Unit- 2",
-    "id": 198
+    "status": "Active"
   },
   {
+    "id": 199,
     "ext": "3036",
     "name": "Biplob",
+    "email": "",
     "designation": "Officer",
     "department": "MARKETING AFFAIRS",
-    "id": 199
+    "status": "Active"
   },
   {
+    "id": 200,
     "ext": "3173",
     "name": "Md. Abu Sayeed Siddique",
+    "email": "",
     "designation": "Officer-Sales",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 200
+    "status": "Active"
   },
   {
+    "id": 201,
     "ext": "2052",
     "name": "Banazir Ahamed",
+    "email": "",
     "designation": "Operations",
     "department": "QAL Unit- 2",
-    "id": 201
+    "status": "Active"
   },
   {
+    "id": 202,
     "ext": "3025",
     "name": "Mahabubul Islam",
+    "email": "mahbub.it@qfl.com.bd",
     "designation": "Head of IT",
     "department": "IT",
-    "id": 202
+    "status": "Active"
   },
   {
+    "id": 203,
     "ext": "2047",
     "name": "Hasan",
+    "email": "",
     "designation": "Officer",
     "department": "MARKETING AFFAIRS",
-    "id": 203
+    "status": "Active"
   },
   {
+    "id": 204,
     "ext": "3175",
     "name": "M. A. Hakim",
+    "email": "",
     "designation": "Supervisor - Store",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 204
+    "status": "Active"
   },
   {
+    "id": 205,
     "ext": "3180",
     "name": "Rakibul Islam",
+    "email": "",
     "designation": "DPIC",
     "department": "QAL Unit- 2",
-    "id": 205
+    "status": "Active"
   },
   {
+    "id": 206,
     "ext": "2031",
     "name": "Johirul Islam",
+    "email": "",
     "designation": "AGM - IT Design",
     "department": "IT",
-    "id": 206
+    "status": "Active"
   },
   {
+    "id": 207,
     "ext": "3174",
     "name": "Saidul Islam",
+    "email": "",
     "designation": "Officer - IA",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 207
+    "status": "Active"
   },
   {
+    "id": 208,
     "ext": "3194",
     "name": "Md. Sarowar Hossain Sabuj",
+    "email": "",
     "designation": "Jr. Officer-Civil Engineer",
     "department": "QAL Unit- 2",
-    "id": 208
+    "status": "Active"
   },
   {
+    "id": 209,
     "ext": "2011",
     "name": "Mazarul Islam Sogir",
+    "email": "",
     "designation": "Ass. Manager",
     "department": "IT",
-    "id": 209
+    "status": "Active"
   },
   {
+    "id": 210,
     "ext": "2015",
     "name": "Tamal Hasan",
+    "email": "",
     "designation": "Sr. GM",
     "department": "HR",
-    "id": 210
+    "status": "Active"
   },
   {
+    "id": 211,
     "ext": "3176",
     "name": "Security",
+    "email": "",
     "designation": "Unit 1",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 211
+    "status": "Active"
   },
   {
+    "id": 212,
     "ext": "3181",
     "name": "Md. Razvi Sarkar",
+    "email": "",
     "designation": "Officer-Admin",
     "department": "QAL Unit- 2",
-    "id": 212
+    "status": "Active"
   },
   {
+    "id": 213,
     "ext": "3013",
     "name": "IT Support",
+    "email": "",
     "designation": "Help Desk",
     "department": "IT",
-    "id": 213
+    "status": "Active"
   },
   {
+    "id": 214,
     "ext": "3009",
     "name": "Abir",
+    "email": "",
     "designation": "Manager",
     "department": "Legal, Licensing & Estate",
-    "id": 214
+    "status": "Active"
   },
   {
+    "id": 215,
     "ext": "3113",
     "name": "Md. Abdullah Al Amin",
+    "email": "",
     "designation": "Supervisor - IT",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 215
+    "status": "Active"
   },
   {
+    "id": 216,
     "ext": "3182",
     "name": "Harun Or Rashid",
+    "email": "",
     "designation": "Asst. Manager - Acc",
     "department": "QAL Unit- 2",
-    "id": 216
+    "status": "Active"
   },
   {
+    "id": 217,
     "ext": "2049",
     "name": "Soriful",
+    "email": "shariful.it@qfl.com.bd",
     "designation": "EO - IT Software",
     "department": "IT",
-    "id": 217
+    "status": "Active"
   },
   {
+    "id": 218,
     "ext": "3208",
     "name": "Zawed",
+    "email": "",
     "designation": "Jr. Officer",
     "department": "Legal, Licensing & Estate",
-    "id": 218
+    "status": "Active"
   },
   {
+    "id": 219,
     "ext": "3290",
     "name": "Gouranga Kumar",
+    "email": "",
     "designation": "Sr. EO - Electrical",
     "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
-    "id": 219
+    "status": "Active"
   },
   {
+    "id": 220,
     "ext": "3183",
     "name": "Ansar Ali",
+    "email": "",
     "designation": "Sales",
     "department": "QAL Unit- 2",
-    "id": 220
+    "status": "Active"
   },
   {
+    "id": 221,
     "ext": "3014",
     "name": "Zahid",
+    "email": "",
     "designation": "EO - IT Design",
     "department": "IT",
-    "id": 221
+    "status": "Active"
   },
   {
+    "id": 222,
     "ext": "4032",
     "name": "Shoaib",
+    "email": "",
     "designation": "Officer",
     "department": "Legal, Licensing & Estate",
-    "id": 222
+    "status": "Active"
   },
   {
+    "id": 223,
     "ext": "3184",
     "name": "Md. Sharfaraz Ahmed",
+    "email": "",
     "designation": "Officer-Audit",
     "department": "QAL Unit- 2",
-    "id": 223
+    "status": "Active"
   },
   {
+    "id": 224,
     "ext": "3041",
     "name": "Maruf",
+    "email": "maruf.it@qfl.com.bd",
     "designation": "EO - IT Software",
     "department": "IT",
-    "id": 224
+    "status": "Active"
   },
   {
+    "id": 225,
     "ext": "2051",
     "name": "Banazir Ahamed",
+    "email": "",
     "designation": "FIC",
     "department": "QLL (HO & Farm)",
-    "id": 225
+    "status": "Active"
   },
   {
+    "id": 226,
     "ext": "3185",
     "name": "Abu Rayhan",
+    "email": "",
     "designation": "Supervisor - Store",
     "department": "QAL Unit- 2",
-    "id": 226
+    "status": "Active"
   },
   {
+    "id": 227,
     "ext": "2050",
     "name": "Lutfor Rahman",
+    "email": "lutfor.it@qfl.com.bd",
     "designation": "Sr. Officer - IT Soft",
     "department": "IT",
-    "id": 227
+    "status": "Active"
   },
   {
+    "id": 228,
     "ext": "2026",
     "name": "Zahirul Islam",
+    "email": "",
     "designation": "Sr.AGM",
     "department": "Secretarial, Shares and Compliance",
-    "id": 228
+    "status": "Active"
   },
   {
+    "id": 229,
     "ext": "2035",
     "name": "Abu Helal",
+    "email": "accounts@qll.com.bd",
     "designation": "Sr. Manager - Acc - HO",
     "department": "QLL (HO & Farm)",
-    "id": 229
+    "status": "Active"
   },
   {
+    "id": 230,
     "ext": "3186",
     "name": "Gate",
+    "email": "",
     "designation": "Gate",
     "department": "QAL Unit- 2",
-    "id": 230
+    "status": "Active"
   },
   {
+    "id": 231,
     "ext": "4095",
     "name": "Razwanul",
+    "email": "razwanul.it@qfl.com.bd",
     "designation": "Officer - IT Soft",
     "department": "IT",
-    "id": 231
+    "status": "Active"
   },
   {
+    "id": 232,
     "ext": "4022",
     "name": "Faisal Nazir",
+    "email": "",
     "designation": "Asst. Manager",
     "department": "Secretarial, Shares and Compliance",
-    "id": 232
+    "status": "Active"
   },
   {
+    "id": 233,
     "ext": "4055",
     "name": "Redwan",
+    "email": "",
     "designation": "Supervisor - Acc - HO",
     "department": "QLL (HO & Farm)",
-    "id": 233
+    "status": "Active"
   },
   {
+    "id": 234,
     "ext": "3187",
     "name": "Rezaul Karim",
+    "email": "",
     "designation": "EO - Production",
     "department": "QAL Unit- 2",
-    "id": 234
+    "status": "Active"
   },
   {
+    "id": 235,
     "ext": "4068",
     "name": "Mubarak",
+    "email": "mobarak.it@qfl.com.bd",
     "designation": "Sr. Officer - IT Soft",
     "department": "IT",
-    "id": 235
+    "status": "Active"
   },
   {
+    "id": 236,
     "ext": "4031",
     "name": "Asif",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "Secretarial, Shares and Compliance",
-    "id": 236
+    "status": "Active"
   },
   {
+    "id": 237,
     "ext": "4080",
     "name": "Rabbi",
+    "email": "",
     "designation": "Officer - Admin-Farm",
     "department": "QLL (HO & Farm)",
-    "id": 237
+    "status": "Active"
   },
   {
+    "id": 238,
     "ext": "3188",
     "name": "Feroj Mahmud",
+    "email": "",
     "designation": "Officer - Accounts",
     "department": "QAL Unit- 2",
-    "id": 238
+    "status": "Active"
   },
   {
+    "id": 239,
     "ext": "4069",
     "name": "Sanjib Dhar",
+    "email": "sanjib.it@qfl.com.bd",
     "designation": "Sr. EO - IT Soft",
     "department": "IT",
-    "id": 239
+    "status": "Active"
   },
   {
+    "id": 240,
     "ext": "4084",
     "name": "Audit",
+    "email": "",
     "designation": "Farm",
     "department": "QLL (HO & Farm)",
-    "id": 240
+    "status": "Active"
   },
   {
+    "id": 241,
     "ext": "3189",
     "name": "Process Plant",
+    "email": "",
     "designation": "Process Plant",
     "department": "QAL Unit- 2",
-    "id": 241
+    "status": "Active"
   },
   {
+    "id": 242,
     "ext": "4077",
     "name": "Adib",
+    "email": "adib.it@qfl.com.bd",
     "designation": "Officer - IT Soft",
     "department": "IT",
-    "id": 242
+    "status": "Active"
   },
   {
+    "id": 243,
     "ext": "4064",
     "name": "Md. Minhaz",
+    "email": "",
     "designation": "Jr. Officer - Acc - HO",
     "department": "QLL (HO & Farm)",
-    "id": 243
+    "status": "Active"
   },
   {
+    "id": 244,
     "ext": "4041",
     "name": "S.M.Romajule Islam",
+    "email": "",
     "designation": "Sr. Officer-Procurement",
     "department": "QAL Unit- 2",
-    "id": 244
+    "status": "Active"
   },
   {
+    "id": 245,
     "ext": "3008",
     "name": "Monir Hossain",
+    "email": "",
     "designation": "Asst. Manager",
     "department": "HR",
-    "id": 245
+    "status": "Active"
   },
   {
+    "id": 246,
     "ext": "4020",
     "name": "Office",
+    "email": "",
     "designation": "P.P Office",
     "department": "QAL Unit- 2",
-    "id": 246
+    "status": "Active"
   },
   {
+    "id": 247,
     "ext": "2009",
     "name": "Abdur Rakib Bhuiyan",
+    "email": "",
     "designation": "GM",
     "department": "Transport",
-    "id": 247
+    "status": "Active"
   },
   {
+    "id": 248,
     "ext": "3001",
     "name": "Shovon",
+    "email": "hr2@qfl.com.bd",
     "designation": "Sr. EO",
     "department": "HR",
-    "id": 248
+    "status": "Active"
   },
   {
+    "id": 249,
     "ext": "4005/4002",
     "name": "Liton (Store)",
+    "email": "",
     "designation": "Store Sup.",
     "department": "KITCHEN & STORE",
-    "id": 249
+    "status": "Active"
   },
   {
+    "id": 250,
     "ext": "4021",
     "name": "Boring Room",
+    "email": "",
     "designation": "P.P Office",
     "department": "QAL Unit- 2",
-    "id": 250
+    "status": "Active"
   },
   {
+    "id": 251,
     "ext": "2058",
     "name": "Mahabub",
+    "email": "",
     "designation": "Asst. Manager",
     "department": "Transport",
-    "id": 251
+    "status": "Active"
   },
   {
+    "id": 252,
     "ext": "4061",
     "name": "Arafat",
+    "email": "hr3@qfl.com.bd",
     "designation": "Jr. Officer",
     "department": "HR",
-    "id": 252
+    "status": "Active"
   },
   {
+    "id": 253,
     "ext": "4003",
     "name": "Office-01 (H-14)",
+    "email": "",
     "designation": "Kajol /Kitchen",
     "department": "KITCHEN & STORE",
-    "id": 253
+    "status": "Active"
   },
   {
+    "id": 254,
     "ext": "4075",
     "name": "Mehedi Hasan Babu",
+    "email": "",
     "designation": "PIC - Bogura",
     "department": "QIL-( H/O & PLANT)",
-    "id": 254
+    "status": "Active"
   },
   {
+    "id": 255,
     "ext": "3032",
     "name": "Liton",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "Transport",
-    "id": 255
+    "status": "Active"
   },
   {
+    "id": 256,
     "ext": "3201",
     "name": "Hamza",
+    "email": "",
     "designation": "MT",
     "department": "HR",
-    "id": 256
+    "status": "Active"
   },
   {
+    "id": 257,
     "ext": "4004",
     "name": "Q-Kitchen",
+    "email": "",
     "designation": "Staff + Cook",
     "department": "KITCHEN & STORE",
-    "id": 257
+    "status": "Active"
   },
   {
+    "id": 258,
     "ext": "3113",
     "name": "Al-Amin",
+    "email": "",
     "designation": "IT",
     "department": "QAL Unit- 2",
-    "id": 258
+    "status": "Active"
   },
   {
+    "id": 259,
     "ext": "3202",
     "name": "Saidul",
+    "email": "",
     "designation": "Officer",
     "department": "HR",
-    "id": 259
+    "status": "Active"
   },
   {
+    "id": 260,
     "ext": "4006",
     "name": "Office-04 James(H-12)",
+    "email": "",
     "designation": "Dir. Kitchen",
     "department": "KITCHEN & STORE",
-    "id": 260
+    "status": "Active"
   },
   {
+    "id": 261,
     "ext": "2070",
     "name": "Jasim Uddin Biplob",
+    "email": "biplob@qhl.com.bd",
     "designation": "DD",
     "department": "ADMIN",
-    "id": 261
+    "status": "Active"
   },
   {
+    "id": 262,
     "ext": "3203",
     "name": "Sabbir",
+    "email": "",
     "designation": "Sr. Officer",
     "department": "HR",
-    "id": 262
+    "status": "Active"
   },
   {
+    "id": 263,
     "ext": "4007",
     "name": "Level-16",
+    "email": "",
     "designation": "A/C Kitchen",
     "department": "KITCHEN & STORE",
-    "id": 263
+    "status": "Active"
   },
   {
+    "id": 264,
     "ext": "3140",
     "name": "Dr. Md. Saddam",
+    "email": "",
     "designation": "FIC",
     "department": "QBL Farm",
-    "id": 264
+    "status": "Active"
   },
   {
+    "id": 265,
     "ext": "4024",
     "name": "Engineer Alauddin",
+    "email": "",
     "designation": "Manager",
     "department": "Q-Center",
-    "id": 265
+    "status": "Active"
   },
   {
+    "id": 266,
     "ext": "3204",
     "name": "Puspita",
+    "email": "",
     "designation": "MT",
     "department": "HR",
-    "id": 266
+    "status": "Active"
   },
   {
+    "id": 267,
     "ext": "4016",
     "name": "Audit Building (H-57)",
+    "email": "",
     "designation": "Audit Kitchen",
     "department": "KITCHEN & STORE",
-    "id": 267
+    "status": "Active"
   },
   {
+    "id": 268,
     "ext": "3141",
     "name": "Md. Nazmul Hoque",
+    "email": "",
     "designation": "Officer- Admin",
     "department": "QBL Farm",
-    "id": 268
+    "status": "Active"
   },
   {
+    "id": 269,
     "ext": "4023",
     "name": "Khayrul Hasan",
+    "email": "",
     "designation": "EO - Admin",
     "department": "Q-Center",
-    "id": 269
+    "status": "Active"
   },
   {
+    "id": 270,
     "ext": "4074",
     "name": "Usuf",
+    "email": "",
     "designation": "Jr. Officer",
     "department": "HR",
-    "id": 270
+    "status": "Active"
   },
   {
+    "id": 271,
     "ext": "4000",
     "name": "Director Kitchen",
+    "email": "",
     "designation": "Level-3",
     "department": "KITCHEN & STORE",
-    "id": 271
+    "status": "Active"
   },
   {
+    "id": 272,
     "ext": "3142",
     "name": "Md. Rabiul Islam",
+    "email": "",
     "designation": "Officer- Store",
     "department": "QBL Farm",
-    "id": 272
+    "status": "Active"
   },
   {
+    "id": 273,
     "ext": "4029",
     "name": "Coordinator",
+    "email": "",
     "designation": "Asst. Manager",
     "department": "Q-Center",
-    "id": 273
+    "status": "Active"
   },
   {
+    "id": 274,
     "ext": "4013",
     "name": "QLL Building(H-12)",
+    "email": "",
     "designation": "HR & Software & QLL",
     "department": "KITCHEN & STORE",
-    "id": 274
+    "status": "Active"
   },
   {
+    "id": 275,
     "ext": "3143",
     "name": "Gate- 01",
+    "email": "",
     "designation": "Security",
     "department": "QBL Farm",
-    "id": 275
+    "status": "Active"
   },
   {
+    "id": 276,
     "ext": "4035",
     "name": "Abul Kalam",
+    "email": "kalam@qfl.com.bd",
     "designation": "Sr. Manager",
     "department": "Q-Center",
-    "id": 276
+    "status": "Active"
   },
   {
+    "id": 277,
     "ext": "3144",
     "name": "Gate- 02",
+    "email": "",
     "designation": "Security",
     "department": "QBL Farm",
-    "id": 277
+    "status": "Active"
   },
   {
+    "id": 278,
     "ext": "4058",
     "name": "Imran",
+    "email": "",
     "designation": "Sr. Officer - Store",
     "department": "Q-Center",
-    "id": 278
+    "status": "Active"
   },
   {
+    "id": 279,
     "ext": "4008",
     "name": "Level-1",
+    "email": "",
     "designation": "Security",
     "department": "SECURITY GUARD",
-    "id": 279
+    "status": "Active"
   },
   {
+    "id": 280,
     "ext": "3147",
     "name": "Saidur Rahman",
+    "email": "",
     "designation": "Officer",
     "department": "QBL Farm-Unit-2",
-    "id": 280
+    "status": "Active"
   },
   {
+    "id": 281,
     "ext": "3145",
     "name": "Sub Station",
+    "email": "",
     "designation": "Electrician",
     "department": "QBL Farm",
-    "id": 281
+    "status": "Active"
   },
   {
+    "id": 282,
     "ext": "4009",
     "name": "Office-02 (H- 18)",
+    "email": "",
     "designation": "Sec. / Driver",
     "department": "SECURITY GUARD",
-    "id": 282
+    "status": "Active"
   },
   {
+    "id": 283,
     "ext": "4026",
     "name": "Md, Jahidul Islam",
+    "email": "",
     "designation": "Officer",
     "department": "Q - KITCHEN",
-    "id": 283
+    "status": "Active"
   },
   {
+    "id": 284,
     "ext": "4010",
     "name": "Office- (H- 57)",
+    "email": "",
     "designation": "Security",
     "department": "SECURITY GUARD",
-    "id": 284
+    "status": "Active"
   },
   {
+    "id": 285,
     "ext": "4025",
-    "name": "Sourob",
+    "name": "Sourov",
+    "email": "sourav@qil.com.bd",
     "designation": "Manager -Sales & MKT",
     "department": "QIL-( H/O & PLANT)",
-    "id": 285
+    "status": "Active"
   },
   {
+    "id": 286,
     "ext": "4011",
     "name": "Office-04 (H- 49)",
+    "email": "",
     "designation": "Security",
     "department": "SECURITY GUARD",
-    "id": 286
+    "status": "Active"
   },
   {
+    "id": 287,
     "ext": "4040",
     "name": "The Big Q",
+    "email": "",
     "designation": "Kitchen",
     "department": "Q - KITCHEN",
-    "id": 287
+    "status": "Active"
   },
   {
+    "id": 288,
     "ext": "4012",
     "name": "Office-05 (H- 45)",
+    "email": "",
     "designation": "Security",
     "department": "SECURITY GUARD",
-    "id": 288
+    "status": "Active"
   },
   {
+    "id": 289,
     "ext": "1013",
     "name": "Ms. Durre Amal Rahman",
+    "email": "durre@qfl.com.bd",
     "designation": "Executive Director",
     "department": "DIRECTORS",
-    "id": 289
+    "status": "Active"
   },
   {
-    "ext": "1031",
+    "id": 290,
     "name": "VC Sir",
+    "ext": "1031",
+    "email": "shahryar@qfl.com.bd",
     "designation": "Shajahanpur Plant",
     "department": "DIRECTORS",
-    "id": 290
+    "status": "Active"
   },
   {
-    "ext": "1032",
+    "id": 291,
     "name": "VC Sir",
+    "ext": "1032",
+    "email": "shahryar@qfl.com.bd",
     "designation": "QAL-Unit-2",
     "department": "DIRECTORS",
-    "id": 291
+    "status": "Active"
   },
   {
+    "id": 292,
     "ext": "2013",
     "name": "Sohel Rana",
+    "email": "sales@qfl.com.bd",
     "designation": "GM",
     "department": "SALES",
-    "id": 292
+    "status": "Active"
   },
   {
+    "id": 293,
     "ext": "4062",
     "name": "Ibrahim",
+    "email": "",
     "designation": "Officer",
     "department": "ADMIN",
-    "id": 293
+    "status": "Active"
   },
   {
-    "ext": "2002",
+    "id": 294,
     "name": "Abdur Rashid",
+    "ext": "2002",
+    "email": "purchase@qfl.com.bd",
     "designation": "Executive Director",
     "department": "PROCUREMENT",
-    "id": 294
+    "status": "Active"
   },
   {
+    "id": 295,
     "ext": "5010",
     "name": "Level-10",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 295
+    "status": "Active"
   },
   {
+    "id": 296,
     "ext": "5011",
     "name": "Level-11",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 296
+    "status": "Active"
   },
   {
+    "id": 297,
     "ext": "5012",
     "name": "Level-12",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 297
+    "status": "Active"
   },
   {
+    "id": 298,
     "ext": "5013",
     "name": "Level-13",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 298
+    "status": "Active"
   },
   {
+    "id": 299,
     "ext": "5014",
     "name": "Level-14",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 299
+    "status": "Active"
   },
   {
+    "id": 300,
     "ext": "5015",
     "name": "Level-15",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 300
+    "status": "Active"
   },
   {
+    "id": 301,
     "ext": "5016",
     "name": "Level-16",
+    "email": "",
     "designation": "Officer",
     "department": "Front Desk",
-    "id": 301
+    "status": "Active"
   },
   {
+    "id": 302,
     "ext": "3225",
     "name": "Jewel",
+    "email": "jewel.it@qfl.com.bd",
     "designation": "Sr. EO - IT Soft",
     "department": "IT",
-    "id": 302
+    "status": "Active"
   },
   {
+    "id": 303,
     "ext": "2071",
     "name": "Migara Tennekoon",
+    "email": "migara@qhl.com.bd",
     "designation": "GM-QHL",
     "department": "Q-Center",
-    "id": 303
+    "status": "Active"
   },
   {
+    "id": 304,
     "ext": "3220",
     "name": "Tohidul Islam",
+    "email": "sales@qil.com.bd",
     "designation": "Executive Officer",
     "department": "Warehouse 300 Feet (QIL)",
-    "id": 304
+    "status": "Active"
   },
   {
+    "id": 305,
     "ext": "3221",
     "name": "Yeakub",
+    "email": "",
     "designation": "Officer - Store",
     "department": "Warehouse 300 Feet (QIL)",
-    "id": 305
+    "status": "Active"
   },
   {
+    "id": 306,
     "ext": "4046",
     "name": "Aminul",
+    "email": "accounts1@qil.com.bd",
     "designation": "Officer - Accounts",
     "department": "QIL-( H/O & PLANT)",
-    "id": 306
+    "status": "Active"
   },
   {
+    "id": 307,
     "ext": "3215",
     "name": "Akinoor",
+    "email": "accounts2@qil.com.bd",
     "designation": "Jr. Officer - Accounts",
     "department": "QIL-( H/O & PLANT)",
-    "id": 307
+    "status": "Active"
   },
   {
+    "id": 308,
     "ext": "4065",
     "name": "Mozahid",
+    "email": "",
     "designation": "Officer - Sales",
     "department": "QIL-( H/O & PLANT)",
-    "id": 308
+    "status": "Active"
   },
   {
+    "id": 309,
     "ext": "4036",
     "name": "Fuad Hasan",
+    "email": "accounts.credit@qil.com.bd",
     "designation": "Jr. Officer-Cradit Control",
     "department": "QIL-( H/O & PLANT)",
-    "id": 309
+    "status": "Active"
   },
   {
+    "id": 310,
     "ext": "4075",
     "name": "Babu",
+    "email": "",
     "designation": "PIC ( Beef Process)",
     "department": "QAL Unit- 2",
-    "id": 310
+    "status": "Active"
+  },
+  {
+    "id": 311,
+    "ext": "",
+    "name": "A. K. M. Muktadir Ahmed",
+    "email": "it.software@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 312,
+    "ext": "",
+    "name": "Abdul Awal",
+    "email": "ric.bagerhat@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 313,
+    "ext": "",
+    "name": "Abdur Rashid",
+    "email": "rashid@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 314,
+    "ext": "",
+    "name": "Accounts QAL",
+    "email": "accounts@qal.com.bd",
+    "designation": "",
+    "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
+    "status": "Active"
+  },
+  {
+    "id": 315,
+    "ext": "",
+    "name": "Accounts QLL",
+    "email": "accounts.farm@qll.com.bd",
+    "designation": "",
+    "department": "QLL (HO & Farm)",
+    "status": "Active"
+  },
+  {
+    "id": 316,
+    "ext": "",
+    "name": "Accounts QBL",
+    "email": "accounts3@qbl.com.bd",
+    "designation": "",
+    "department": "QBL (Quality Breeders Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 317,
+    "ext": "",
+    "name": "accounts11",
+    "email": "accounts11@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 318,
+    "ext": "",
+    "name": "Accounts2 QBL",
+    "email": "accounts2@qbl.com.bd",
+    "designation": "",
+    "department": "QBL (Quality Breeders Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 319,
+    "ext": "",
+    "name": "Admin Department",
+    "email": "admin3@qfl.com.bd",
+    "designation": "",
+    "department": "ADMIN",
+    "status": "Active"
+  },
+  {
+    "id": 320,
+    "ext": "",
+    "name": "Admin Department",
+    "email": "frontdesk1@qfl.com.bd",
+    "designation": "",
+    "department": "ADMIN",
+    "status": "Active"
+  },
+  {
+    "id": 321,
+    "ext": "",
+    "name": "admin Quality Food",
+    "email": "admin@qualityfoods.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 322,
+    "ext": "",
+    "name": "admin Department",
+    "email": "admin1@qfl.com.bd",
+    "designation": "",
+    "department": "ADMIN",
+    "status": "Active"
+  },
+  {
+    "id": 323,
+    "ext": "",
+    "name": "Admin Q-Center",
+    "email": "admin.qcenter@qfl.com.bd",
+    "designation": "",
+    "department": "Q-Center",
+    "status": "Active"
+  },
+  {
+    "id": 324,
+    "ext": "",
+    "name": "Admin QLL",
+    "email": "admin.farm@qll.com.bd",
+    "designation": "",
+    "department": "QLL (HO & Farm)",
+    "status": "Active"
+  },
+  {
+    "id": 325,
+    "ext": "",
+    "name": "Admin QAL",
+    "email": "admin@qal.com.bd",
+    "designation": "",
+    "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
+    "status": "Active"
+  },
+  {
+    "id": 326,
+    "ext": "",
+    "name": "Admin (QIAL)",
+    "email": "plant.admin1@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 327,
+    "ext": "",
+    "name": "admin.farm QBL",
+    "email": "admin.farm@qbl.com.bd",
+    "designation": "",
+    "department": "QBL (Quality Breeders Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 328,
+    "ext": "",
+    "name": "admin.hatchery QBL",
+    "email": "admin.hatchery@qbl.com.bd",
+    "designation": "",
+    "department": "QBL (Quality Breeders Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 329,
+    "ext": "",
+    "name": "Ahmadul Hasan",
+    "email": "ric.dhaka@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 330,
+    "ext": "",
+    "name": "Ahtesum Sad Mazhafuz Probal",
+    "email": "commercial6@qfl.com.bd",
+    "designation": "",
+    "department": "COMMERCIAL",
+    "status": "Active"
+  },
+  {
+    "id": 331,
+    "ext": "",
+    "name": "Amirul Haque Mollick",
+    "email": "corporateaffairs1@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 332,
+    "ext": "",
+    "name": "Amjad Hossen",
+    "email": "sic.coastal@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 333,
+    "ext": "",
+    "name": "Anupam Ghosh",
+    "email": "plant.sales@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 334,
+    "ext": "",
+    "name": "Arif Haider",
+    "email": "arif@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 335,
+    "ext": "",
+    "name": "Ariful IslamRoni",
+    "email": "ric.rajshahi@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 336,
+    "ext": "",
+    "name": "Ashrafuzzaman SIC",
+    "email": "sic.northern@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 337,
+    "ext": "",
+    "name": "Asif Mohammed",
+    "email": "asif.scd@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 338,
+    "ext": "",
+    "name": "Azharul Islam",
+    "email": "azharul.housekeeping@qhl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 339,
+    "ext": "",
+    "name": "B Baria Depot",
+    "email": "depot.bbaria@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 340,
+    "ext": "",
+    "name": "Babul Hossain",
+    "email": "admin.gazipur@qfl.com.bd",
+    "designation": "",
+    "department": "GAZIPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 341,
+    "ext": "",
+    "name": "Banazir Ahamed",
+    "email": "banazir@qal.com.bd",
+    "designation": "",
+    "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
+    "status": "Active"
+  },
+  {
+    "id": 342,
+    "ext": "",
+    "name": "Banazir Ahamed",
+    "email": "banazir@qll.com.bd",
+    "designation": "",
+    "department": "QLL (HO & Farm)",
+    "status": "Active"
+  },
+  {
+    "id": 343,
+    "ext": "",
+    "name": "Barisal Depot",
+    "email": "depot.barisal@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 344,
+    "ext": "",
+    "name": "Bipul Sarker",
+    "email": "ric.faridpur@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 345,
+    "ext": "",
+    "name": "careers",
+    "email": "career@qfl.com.bd",
+    "designation": "",
+    "department": "HR",
+    "status": "Active"
+  },
+  {
+    "id": 346,
+    "ext": "",
+    "name": "Chaktai Depot",
+    "email": "depot.chaktai@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 347,
+    "ext": "",
+    "name": "Chandina Depot",
+    "email": "depot.chandina@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 348,
+    "ext": "",
+    "name": "Chef Borhan Khan",
+    "email": "chefborhan@qhl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 349,
+    "ext": "",
+    "name": "Chittagong Depot",
+    "email": "depot.chittagong@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 350,
+    "ext": "",
+    "name": "Dhamrai Depot",
+    "email": "depot.dhamrai@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 351,
+    "ext": "",
+    "name": "Dinajpur Depot",
+    "email": "depot.dinajpur@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 352,
+    "ext": "",
+    "name": "Dr. Md.Abdur",
+    "email": "zic.rupsha@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 353,
+    "ext": "",
+    "name": "Dr. AbdullahAl",
+    "email": "ric.trishal@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 354,
+    "ext": "",
+    "name": "Dr. GulzarHossain",
+    "email": "ric.jhinaidah@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 355,
+    "ext": "",
+    "name": "Dr. Didarul Islam",
+    "email": "mkt.affairs6@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 356,
+    "ext": "",
+    "name": "Dr. Abdullah Al",
+    "email": "sic.southern@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 357,
+    "ext": "",
+    "name": "Dr. Saifur",
+    "email": "technical@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 358,
+    "ext": "",
+    "name": "Dr. Mahfujun Nabi",
+    "email": "ric.rangpur@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 359,
+    "ext": "",
+    "name": "Dr. Ashadul Habib",
+    "email": "ric.pabna@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 360,
+    "ext": "",
+    "name": "Dr. kishore kumar Roy",
+    "email": "ric.gaibandha@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 361,
+    "ext": "",
+    "name": "Dr. Md. AzizulHaque",
+    "email": "ric.chittagong@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 362,
+    "ext": "",
+    "name": "Dr. Md. Mostafizur Rahman",
+    "email": "ric.pirojpur@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 363,
+    "ext": "",
+    "name": "Dr.Md. Abdullah Al Sayed",
+    "email": "zic.padma@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 364,
+    "ext": "",
+    "name": "Dr.Mohammad Abdur Rahim",
+    "email": "marketing@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 365,
+    "ext": "",
+    "name": "Eng Q-Center",
+    "email": "eng.qcenter@qfl.com.bd",
+    "designation": "",
+    "department": "Q-Center",
+    "status": "Active"
+  },
+  {
+    "id": 366,
+    "ext": "",
+    "name": "Faisal Nazir",
+    "email": "faisal.scd@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 367,
+    "ext": "",
+    "name": "Faiz Ahamad",
+    "email": "sales1@qfl.com.bd",
+    "designation": "",
+    "department": "SALES",
+    "status": "Active"
+  },
+  {
+    "id": 368,
+    "ext": "",
+    "name": "Faridpur Depot",
+    "email": "depot.faridpur@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 369,
+    "ext": "",
+    "name": "FARUK AHMED",
+    "email": "zic.brahmaputra@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 370,
+    "ext": "",
+    "name": "further process QIL",
+    "email": "further.process@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 371,
+    "ext": "",
+    "name": "gazipur Plant",
+    "email": "admin1.gazipur@qfl.com.bd",
+    "designation": "",
+    "department": "GAZIPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 372,
+    "ext": "",
+    "name": "Gazipur Sales",
+    "email": "sales.gazipur@qfl.com.bd",
+    "designation": "",
+    "department": "GAZIPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 373,
+    "ext": "",
+    "name": "Golam Jakaria",
+    "email": "golam.vat@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 374,
+    "ext": "",
+    "name": "Group Media",
+    "email": "groupmedia.assets@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 375,
+    "ext": "",
+    "name": "Habibur Rahman (Habib)",
+    "email": "sales2@qfl.com.bd",
+    "designation": "",
+    "department": "SALES",
+    "status": "Active"
+  },
+  {
+    "id": 376,
+    "ext": "",
+    "name": "Habiganj Depot",
+    "email": "depot.habiganj@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 377,
+    "ext": "",
+    "name": "HO Admin QIAL",
+    "email": "ho.admin@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 378,
+    "ext": "",
+    "name": "Home Delivery",
+    "email": "homedelivery@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 379,
+    "ext": "",
+    "name": "HR Department",
+    "email": "hr6@qfl.com.bd",
+    "designation": "",
+    "department": "HR",
+    "status": "Active"
+  },
+  {
+    "id": 380,
+    "ext": "",
+    "name": "HR Department",
+    "email": "hr@qhl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 381,
+    "ext": "",
+    "name": "HR Department",
+    "email": "hr1@qfl.com.bd",
+    "designation": "",
+    "department": "HR",
+    "status": "Active"
+  },
+  {
+    "id": 382,
+    "ext": "",
+    "name": "HR Department",
+    "email": "hr5@qfl.com.bd",
+    "designation": "",
+    "department": "HR",
+    "status": "Active"
+  },
+  {
+    "id": 383,
+    "ext": "",
+    "name": "Human Resource Department",
+    "email": "career@qhl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 384,
+    "ext": "",
+    "name": "Info QAL",
+    "email": "info@qal.com.bd",
+    "designation": "",
+    "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
+    "status": "Active"
+  },
+  {
+    "id": 385,
+    "ext": "",
+    "name": "info Quality Food",
+    "email": "info@qualityfoods.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 386,
+    "ext": "",
+    "name": "info qial",
+    "email": "info@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 387,
+    "ext": "",
+    "name": "Internal Audit NP",
+    "email": "audit.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 388,
+    "ext": "",
+    "name": "Internal Audit QAL",
+    "email": "audit@qal.com.bd",
+    "designation": "",
+    "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
+    "status": "Active"
+  },
+  {
+    "id": 389,
+    "ext": "",
+    "name": "Internal Audit QIAL",
+    "email": "plant.audit@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 390,
+    "ext": "",
+    "name": "IT Department",
+    "email": "mis@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 391,
+    "ext": "",
+    "name": "Jahidul Islam",
+    "email": "accounts8@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 392,
+    "ext": "",
+    "name": "Jamalpur Depot",
+    "email": "depot.jamalpur@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 393,
+    "ext": "",
+    "name": "Jessore Depot",
+    "email": "depot.jessore@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 394,
+    "ext": "",
+    "name": "Jhenaidah Depot",
+    "email": "depot.jhenaidah@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 395,
+    "ext": "",
+    "name": "K M Shariful Islam",
+    "email": "plant.admin@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 396,
+    "ext": "",
+    "name": "Kalihati Depot",
+    "email": "depot.kalihati@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 397,
+    "ext": "",
+    "name": "Khairul Alam Munna",
+    "email": "accounts9@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 398,
+    "ext": "",
+    "name": "Khan Md. omor Farooq",
+    "email": "accounts@qppl.com.bd",
+    "designation": "",
+    "department": "QPL (Quality Printing & Packaging Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 399,
+    "ext": "",
+    "name": "Khulna Depot",
+    "email": "depot.khulna@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 400,
+    "ext": "",
+    "name": "KM Rezaul Firoj (Rintu)",
+    "email": "legalaffairs@qfl.com.bd",
+    "designation": "",
+    "department": "Legal, Licensing & Estate",
+    "status": "Active"
+  },
+  {
+    "id": 401,
+    "ext": "",
+    "name": "Lalmai Depot",
+    "email": "depot.lalmai@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 402,
+    "ext": "",
+    "name": "Lutfor Rahman",
+    "email": "it.software1@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 403,
+    "ext": "",
+    "name": "Mahbubur Rahman",
+    "email": "mahbub@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 404,
+    "ext": "",
+    "name": "Mahmudul Hasan",
+    "email": "ric.khulna@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 405,
+    "ext": "",
+    "name": "Mahmudul Hasan",
+    "email": "accounts12@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 406,
+    "ext": "",
+    "name": "Majharul Islam",
+    "email": "ric.sylhet@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 407,
+    "ext": "",
+    "name": "Marketing Affairs",
+    "email": "mkt.affairs1@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 408,
+    "ext": "",
+    "name": "Marketing Affairs",
+    "email": "mkt.affairs2@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 409,
+    "ext": "",
+    "name": "Md Aktaruzzaman",
+    "email": "accounts14@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 410,
+    "ext": "",
+    "name": "Md Aminul Islam",
+    "email": "aminul.it@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 411,
+    "ext": "",
+    "name": "Md Emran Hossen",
+    "email": "qc@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 412,
+    "ext": "",
+    "name": "Md Manwar Hussain",
+    "email": "qc.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 413,
+    "ext": "",
+    "name": "Md Najmul Hasan Rana",
+    "email": "creditcontrol5@qfl.com.bd",
+    "designation": "",
+    "department": "CREDIT CONTROL",
+    "status": "Active"
+  },
+  {
+    "id": 414,
+    "ext": "",
+    "name": "Md Noor-A-Alam Shuvo",
+    "email": "mkt.affairs3@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 415,
+    "ext": "",
+    "name": "Md. Maruful",
+    "email": "group.brands@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 416,
+    "ext": "",
+    "name": "Md. ShultanurReza",
+    "email": "sales3@qfl.com.bd",
+    "designation": "",
+    "department": "SALES",
+    "status": "Active"
+  },
+  {
+    "id": 417,
+    "ext": "",
+    "name": "Md. Robiul Islam",
+    "email": "accounts.hobigonj@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 418,
+    "ext": "",
+    "name": "Md. GiyashUddin",
+    "email": "creditcontrol2@qfl.com.bd",
+    "designation": "",
+    "department": "CREDIT CONTROL",
+    "status": "Active"
+  },
+  {
+    "id": 419,
+    "ext": "",
+    "name": "Md. NurAlom",
+    "email": "store.shahjahanpur@qfl.com.bd",
+    "designation": "",
+    "department": "SHAHJAHANPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 420,
+    "ext": "",
+    "name": "Md. BadrulAlam",
+    "email": "mechanical.shahjahanpur@qfl.com.bd",
+    "designation": "",
+    "department": "SHAHJAHANPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 421,
+    "ext": "",
+    "name": "Md. AtaulHuqe",
+    "email": "pic.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 422,
+    "ext": "",
+    "name": "Md. HassanIbne",
+    "email": "ric.jamalpur@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 423,
+    "ext": "",
+    "name": "Md. Ashrafuzzaman",
+    "email": "zic.meghna@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 424,
+    "ext": "",
+    "name": "Md. Joynul Abedin",
+    "email": "ric.habiganj@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 425,
+    "ext": "",
+    "name": "Md. Tamal Hasan",
+    "email": "corporateaffairs@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 426,
+    "ext": "",
+    "name": "Md. JohirulIslam",
+    "email": "mis1@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 427,
+    "ext": "",
+    "name": "Md. Abdul Waseeh",
+    "email": "ric.lalmai@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 428,
+    "ext": "",
+    "name": "Md. Abdullah Al Sayed",
+    "email": "sic.central@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 429,
+    "ext": "",
+    "name": "Md. Abdullah Al Mamun Robin",
+    "email": "creditcontrol3@qfl.com.bd",
+    "designation": "",
+    "department": "CREDIT CONTROL",
+    "status": "Active"
+  },
+  {
+    "id": 430,
+    "ext": "",
+    "name": "Md. Anwar Pervez Sikder",
+    "email": "automation.gazipur@qfl.com.bd",
+    "designation": "",
+    "department": "GAZIPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 431,
+    "ext": "",
+    "name": "Md. Ariful Islam Roni",
+    "email": "zic.jamuna@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 432,
+    "ext": "",
+    "name": "Md. Ashikur Rahman",
+    "email": "audit8@qfl.com.bd",
+    "designation": "",
+    "department": "AUDIT",
+    "status": "Active"
+  },
+  {
+    "id": 433,
+    "ext": "",
+    "name": "Md. Ashraf Uddin Mullah",
+    "email": "mkt.affairs@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 434,
+    "ext": "",
+    "name": "Md. Habib Ullah",
+    "email": "creditcontrol4@qfl.com.bd",
+    "designation": "",
+    "department": "CREDIT CONTROL",
+    "status": "Active"
+  },
+  {
+    "id": 435,
+    "ext": "",
+    "name": "Md. Habibur Rahman Habib",
+    "email": "accounts15@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 436,
+    "ext": "",
+    "name": "Md. Jahid Hasan",
+    "email": "it.design1@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 437,
+    "ext": "",
+    "name": "Md. jakir Hossain",
+    "email": "audit10@qfl.com.bd",
+    "designation": "",
+    "department": "AUDIT",
+    "status": "Active"
+  },
+  {
+    "id": 438,
+    "ext": "",
+    "name": "Md. Johirul Islam",
+    "email": "it.design@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 439,
+    "ext": "",
+    "name": "Md. khairul Hasan",
+    "email": "sales1@qbl.com.bd",
+    "designation": "",
+    "department": "QBL (Quality Breeders Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 440,
+    "ext": "",
+    "name": "Md. Mafizur Rahman",
+    "email": "plant.accounts1@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 441,
+    "ext": "",
+    "name": "Md. Manik Hossain",
+    "email": "it.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 442,
+    "ext": "",
+    "name": "Md. Maruf Ahmed",
+    "email": "commercial7@qfl.com.bd",
+    "designation": "",
+    "department": "COMMERCIAL",
+    "status": "Active"
+  },
+  {
+    "id": 443,
+    "ext": "",
+    "name": "MD. MASUK AL HOSSAIN AKASH",
+    "email": "commercial5@qfl.com.bd",
+    "designation": "",
+    "department": "COMMERCIAL",
+    "status": "Active"
+  },
+  {
+    "id": 444,
+    "ext": "",
+    "name": "Md. Moin Shaikh",
+    "email": "admin.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 445,
+    "ext": "",
+    "name": "Md. Murshed Alam Khan",
+    "email": "accounts3@qppl.com.bd",
+    "designation": "",
+    "department": "QPL (Quality Printing & Packaging Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 446,
+    "ext": "",
+    "name": "Md. Rahat Islam",
+    "email": "sales6@qfl.com.bd",
+    "designation": "",
+    "department": "SALES",
+    "status": "Active"
+  },
+  {
+    "id": 447,
+    "ext": "",
+    "name": "MD. REZAUL KARIM",
+    "email": "zic.tista@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 448,
+    "ext": "",
+    "name": "Md. Sabbir Hossain",
+    "email": "system@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 449,
+    "ext": "",
+    "name": "Md. Zahirul Islam",
+    "email": "zahir.scd@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 450,
+    "ext": "",
+    "name": "MD. ZAKIUL ISLAM",
+    "email": "zic.surma@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 451,
+    "ext": "",
+    "name": "Mesbahul Hossain",
+    "email": "it.hardware1@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 452,
+    "ext": "",
+    "name": "Miah Mohammad Shahporan",
+    "email": "accounts10@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 453,
+    "ext": "",
+    "name": "Minhaz Uddin",
+    "email": "accounts2@qll.com.bd",
+    "designation": "",
+    "department": "QLL (HO & Farm)",
+    "status": "Active"
+  },
+  {
+    "id": 454,
+    "ext": "",
+    "name": "mkt.affairs4",
+    "email": "mkt.affairs4@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 455,
+    "ext": "",
+    "name": "Moazzem Hossain",
+    "email": "audit2@qfl.com.bd",
+    "designation": "",
+    "department": "AUDIT",
+    "status": "Active"
+  },
+  {
+    "id": 456,
+    "ext": "",
+    "name": "Modhupur Depot",
+    "email": "depot.modhupur@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 457,
+    "ext": "",
+    "name": "Mohammad Abdullah",
+    "email": "accounts16@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 458,
+    "ext": "",
+    "name": "Mohammad Sajedul Karim",
+    "email": "audit5@qfl.com.bd",
+    "designation": "",
+    "department": "AUDIT",
+    "status": "Active"
+  },
+  {
+    "id": 459,
+    "ext": "",
+    "name": "Mohibbur RahmanKhan",
+    "email": "accounts7@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 460,
+    "ext": "",
+    "name": "Mojahidul Islam",
+    "email": "sales5@qfl.com.bd",
+    "designation": "",
+    "department": "SALES",
+    "status": "Active"
+  },
+  {
+    "id": 461,
+    "ext": "",
+    "name": "Mortuza Shakil Ahmad Choudhury",
+    "email": "mortuza.it@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 462,
+    "ext": "",
+    "name": "Mostak Mohammad Kamal",
+    "email": "commercial2@qfl.com.bd",
+    "designation": "",
+    "department": "COMMERCIAL",
+    "status": "Active"
+  },
+  {
+    "id": 463,
+    "ext": "",
+    "name": "Mr. Biplob",
+    "email": "mkt.affairs5@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 464,
+    "ext": "",
+    "name": "Mr. OmarFaroque",
+    "email": "accounts5@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 465,
+    "ext": "",
+    "name": "Mr. Padmalochan Sharma",
+    "email": "mechanical.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 466,
+    "ext": "",
+    "name": "Mustafizur Rahman",
+    "email": "ric.brahmanbaria@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 467,
+    "ext": "",
+    "name": "Muzahidul Rahman",
+    "email": "sales2.shahjahanpur@qfl.com.bd",
+    "designation": "",
+    "department": "SHAHJAHANPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 468,
+    "ext": "",
+    "name": "Nandigram Sales",
+    "email": "sales.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 469,
+    "ext": "",
+    "name": "Naogaon Depot",
+    "email": "depot.naogaon@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 470,
+    "ext": "",
+    "name": "Noakhali Depot",
+    "email": "depot.noakhali@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 471,
+    "ext": "",
+    "name": "Norshingdi Depot",
+    "email": "depot.norshingdi@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 472,
+    "ext": "",
+    "name": "Nuhayr Hafiz",
+    "email": "nuhayr@qhl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 473,
+    "ext": "",
+    "name": "Omor Faruk",
+    "email": "electrical.shahjahanpur@qfl.com.bd",
+    "designation": "",
+    "department": "SHAHJAHANPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 474,
+    "ext": "",
+    "name": "Pabna Depot",
+    "email": "depot.pabna@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 475,
+    "ext": "",
+    "name": "Palashbari Depot",
+    "email": "depot.palashbari@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 476,
+    "ext": "",
+    "name": "Plant account QIAL",
+    "email": "plant.account@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 477,
+    "ext": "",
+    "name": "Plant.electrical QIAL",
+    "email": "plant.electrical@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 478,
+    "ext": "",
+    "name": "process qibl",
+    "email": "process@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 479,
+    "ext": "",
+    "name": "productdevelop qibl",
+    "email": "productdevelop@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 480,
+    "ext": "",
+    "name": "Proshanto Poddar",
+    "email": "ric.shambhuganj@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 481,
+    "ext": "",
+    "name": "Q Hotel Info",
+    "email": "info@qhl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 482,
+    "ext": "",
+    "name": "QFL hr",
+    "email": "hr@qfl.com.bd",
+    "designation": "",
+    "department": "HR",
+    "status": "Active"
+  },
+  {
+    "id": 483,
+    "ext": "",
+    "name": "Qfl ho",
+    "email": "doc@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 484,
+    "ext": "",
+    "name": "QIL",
+    "email": "qualityfoods@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 485,
+    "ext": "",
+    "name": "QPL Admin",
+    "email": "admin@qppl.com.bd",
+    "designation": "",
+    "department": "QPL (Quality Printing & Packaging Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 486,
+    "ext": "",
+    "name": "Quality",
+    "email": "production.gazipur@qfl.com.bd",
+    "designation": "",
+    "department": "GAZIPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 487,
+    "ext": "",
+    "name": "Quality Foods",
+    "email": "notice@qualityfoods.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 488,
+    "ext": "",
+    "name": "Quality info",
+    "email": "info@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 489,
+    "ext": "",
+    "name": "Quality",
+    "email": "production.shahjahanpur@qfl.com.bd",
+    "designation": "",
+    "department": "SHAHJAHANPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 490,
+    "ext": "",
+    "name": "Quality",
+    "email": "production.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 491,
+    "ext": "",
+    "name": "Quality Feeds LTD.",
+    "email": "notice@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 492,
+    "ext": "",
+    "name": "Quality Feeds IT",
+    "email": "it@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 493,
+    "ext": "",
+    "name": "Quality Livestock Ltd.",
+    "email": "info@qll.com.bd",
+    "designation": "",
+    "department": "QLL (HO & Farm)",
+    "status": "Active"
+  },
+  {
+    "id": 494,
+    "ext": "",
+    "name": "Rafiqul Islam",
+    "email": "fic@qal.com.bd",
+    "designation": "",
+    "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
+    "status": "Active"
+  },
+  {
+    "id": 495,
+    "ext": "",
+    "name": "Raihan Sharif",
+    "email": "electrical.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 496,
+    "ext": "",
+    "name": "Rajshahi Depot",
+    "email": "depot.rajshahi@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 497,
+    "ext": "",
+    "name": "Rakibu Bhuyain",
+    "email": "transport@qfl.com.bd",
+    "designation": "",
+    "department": "Transport",
+    "status": "Active"
+  },
+  {
+    "id": 498,
+    "ext": "",
+    "name": "Rangpur Depot",
+    "email": "depot.rangpur@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 499,
+    "ext": "",
+    "name": "S. M.Nazmul",
+    "email": "accounts.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 500,
+    "ext": "",
+    "name": "Saeed Ahamed",
+    "email": "saeed@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 501,
+    "ext": "",
+    "name": "Saeed Ahmed",
+    "email": "saeed@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 502,
+    "ext": "",
+    "name": "Saeed Ahmed",
+    "email": "saeed@qhl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 503,
+    "ext": "",
+    "name": "Sagar Saha",
+    "email": "central.store@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 504,
+    "ext": "",
+    "name": "Saiful Alam",
+    "email": "saiful@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 505,
+    "ext": "",
+    "name": "Sales QAL",
+    "email": "sales@qal.com.bd",
+    "designation": "",
+    "department": "QAL-(Quality Aquabreeds Ltd.) [ H/O & Unit 1 ]",
+    "status": "Active"
+  },
+  {
+    "id": 506,
+    "ext": "",
+    "name": "Sales QBL",
+    "email": "sales@qbl.com.bd",
+    "designation": "",
+    "department": "QBL (Quality Breeders Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 507,
+    "ext": "",
+    "name": "Sales2 QBL",
+    "email": "sales2@qbl.com.bd",
+    "designation": "",
+    "department": "QBL (Quality Breeders Ltd.)",
+    "status": "Active"
+  },
+  {
+    "id": 508,
+    "ext": "",
+    "name": "SAYED KHIRUL HASAN",
+    "email": "audit7@qfl.com.bd",
+    "designation": "",
+    "department": "AUDIT",
+    "status": "Active"
+  },
+  {
+    "id": 509,
+    "ext": "",
+    "name": "Shah Al-ImranHossain",
+    "email": "accounts4@qfl.com.bd",
+    "designation": "",
+    "department": "ACCOUNTS",
+    "status": "Active"
+  },
+  {
+    "id": 510,
+    "ext": "",
+    "name": "Shahjahanpur Sales",
+    "email": "sales.shahjahanpur@qfl.com.bd",
+    "designation": "",
+    "department": "SHAHJAHANPUR PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 512,
+    "ext": "",
+    "name": "Shambuganj Depot",
+    "email": "depot.shambuganj@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 513,
+    "ext": "",
+    "name": "Shoaib Talukder",
+    "email": "corporateaffairs5@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 514,
+    "ext": "",
+    "name": "Sijan Howladar",
+    "email": "itsupport@qfl.com.bd",
+    "designation": "",
+    "department": "IT",
+    "status": "Active"
+  },
+  {
+    "id": 515,
+    "ext": "",
+    "name": "Sirajganj Depot",
+    "email": "depot.sirajganj@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 516,
+    "ext": "",
+    "name": "Sohel Ahmed",
+    "email": "mep1@qhl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 517,
+    "ext": "",
+    "name": "Store Q-Center",
+    "email": "store.qcenter@qfl.com.bd",
+    "designation": "",
+    "department": "Q-Center",
+    "status": "Active"
+  },
+  {
+    "id": 518,
+    "ext": "",
+    "name": "Store QLL",
+    "email": "store.farm@qll.com.bd",
+    "designation": "",
+    "department": "QLL (HO & Farm)",
+    "status": "Active"
+  },
+  {
+    "id": 519,
+    "ext": "",
+    "name": "Subrata Khaskel",
+    "email": "creditcontrol@qfl.com.bd",
+    "designation": "",
+    "department": "CREDIT CONTROL",
+    "status": "Active"
+  },
+  {
+    "id": 520,
+    "ext": "",
+    "name": "Sumi Akter",
+    "email": "accounts4@qil.com.bd",
+    "designation": "",
+    "department": "QIL-( H/O & PLANT)",
+    "status": "Active"
+  },
+  {
+    "id": 521,
+    "ext": "",
+    "name": "Syed Mujibul Hasan (Rahat)",
+    "email": "sales4@qfl.com.bd",
+    "designation": "",
+    "department": "SALES",
+    "status": "Active"
+  },
+  {
+    "id": 522,
+    "ext": "",
+    "name": "Syeda Farjana Yasmin Nipa",
+    "email": "farjana@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 523,
+    "ext": "",
+    "name": "Sylhet Depot",
+    "email": "depot.sylhet@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 524,
+    "ext": "",
+    "name": "Takerhat Depot",
+    "email": "depot.takerhat@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 525,
+    "ext": "",
+    "name": "Talbia Binta Borhan",
+    "email": "hr4@qfl.com.bd",
+    "designation": "",
+    "department": "HR",
+    "status": "Active"
+  },
+  {
+    "id": 526,
+    "ext": "",
+    "name": "Torikul Haque Chowdhury",
+    "email": "admin2@qfl.com.bd",
+    "designation": "",
+    "department": "ADMIN",
+    "status": "Active"
+  },
+  {
+    "id": 527,
+    "ext": "",
+    "name": "Towfiq Zumma",
+    "email": "mkt.affairs7@qfl.com.bd",
+    "designation": "",
+    "department": "MARKETING AFFAIRS",
+    "status": "Active"
+  },
+  {
+    "id": 528,
+    "ext": "",
+    "name": "Travel Desk",
+    "email": "traveldesk@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
+  },
+  {
+    "id": 529,
+    "ext": "",
+    "name": "Trishal Depot",
+    "email": "depot.trishal@qfl.com.bd",
+    "designation": "",
+    "department": "DEPOT",
+    "status": "Active"
+  },
+  {
+    "id": 530,
+    "ext": "",
+    "name": "Yasir Ahammad Arafat",
+    "email": "zic.karnaphuli@qfl.com.bd",
+    "designation": "",
+    "department": "FIELD (RIC / ZIC / SIC)",
+    "status": "Active"
+  },
+  {
+    "id": 531,
+    "ext": "",
+    "name": "Zahid Chowdhury",
+    "email": "dpic.nandigram@qfl.com.bd",
+    "designation": "",
+    "department": "NANDIGRAM PLANT",
+    "status": "Active"
+  },
+  {
+    "id": 532,
+    "ext": "",
+    "name": "Zawed Bin Salim",
+    "email": "corporateaffairs6@qfl.com.bd",
+    "designation": "",
+    "department": "OTHERS",
+    "status": "Active"
   }
 ]
