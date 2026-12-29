@@ -69,7 +69,7 @@ A hash cannot be turned back into the password. Anyone who opens `config.json`
 
 Other protections:
 
-- `config.json` and `otp.log` cannot be downloaded through the browser (403).
+- `config.json`, `otp.log` and everything in `logs/` cannot be downloaded through the browser (403).
 - Logging in gives a temporary token that expires after 8 hours. The password
   is never stored in the browser. The token is kept for that tab only, so a
   page refresh keeps you logged in, but closing the tab logs you out.
@@ -163,6 +163,7 @@ goes back to `1234`.
 | `data.json` | Your data — every contact, with an extension, an email address, or both. Contains Inactive contacts too, so it **cannot be downloaded through the browser** (403). |
 | `data.backup.json` | Untouched copy of the first import, in case you need to restore. |
 | `data.upload-backup.json` | Copy of `data.json` taken just before each Excel upload. |
+| `logs/data-changes.log` | History of edits and deletes, with the old record (see below). |
 | `departments.js` | Guesses a department from an email address (see below). |
 | `xlsx.js` | Small Excel (.xlsx) reader/writer for the download/upload. Zero packages. |
 | `otp.log` | Only created in `console` mail mode. Safe to delete. |
@@ -177,6 +178,21 @@ goes back to `1234`.
 A contact needs a **name** plus an **extension**, an **email**, or both.
 People who only have an email address have `"ext": ""`. `status` is
 `Active` or `Inactive`.
+
+### Change log
+
+Every time a contact is edited, deleted, or updated by an Excel upload, one
+line is added to `logs/data-changes.log`: the time, the action, the computer's
+IP address, what changed (old and new value), and the complete old record.
+
+```json
+{"time":"2026-12-29 15:04:05","action":"UPDATE","ip":"192.168.1.20","id":2,"name":"Sadequr Rahman",
+ "changed":{"ext":{"old":"2007","new":"2010"}},"oldRecord":{"id":2,"ext":"2007","...":"..."}}
+```
+
+(Each entry is a single line in the file.) To undo a change, copy the values
+from `oldRecord` back into the contact. New contacts are not logged, since they
+have no old record. The file is never trimmed, and it is not committed to git.
 
 ### The list
 

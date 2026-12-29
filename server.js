@@ -3,6 +3,7 @@
  *
  * Storage : data.json    (the phone + email list - private, served only through /api)
  * Settings: config.json  (admin password - stored encrypted - and email settings)
+ * History : logs/data-changes.log  (the old record, each time one is edited or deleted)
  *
  * Run:  node server.js      then open http://localhost:4000
  */
@@ -20,6 +21,8 @@ const DIR = __dirname;
 const DATA_FILE = path.join(DIR, 'data.json');
 const CONFIG_FILE = path.join(DIR, 'config.json');
 const DATA_UPLOAD_BACKUP = path.join(DIR, 'data.upload-backup.json');
+const LOG_DIR = path.join(DIR, 'logs');
+const CHANGE_LOG = path.join(LOG_DIR, 'data-changes.log');
 
 /* =========================================================
    1. FILE STORAGE
@@ -42,6 +45,35 @@ function readData() {
   return Array.isArray(arr) ? arr : [];
 }
 function writeData(list) { writeJsonSafely(DATA_FILE, list); }
+
+/* Change log: one JSON line for every record that was edited or deleted, with
+   the time, the fields that changed and the complete old record.
+   changes: [{ action, old, now }]   ("now" is null for a delete) */
+function logChanges(changes, ip) {
+  const d = new Date(), p2 = n => String(n).padStart(2, '0');
+  const time = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' +
+    p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+  const lines = changes.map(c => {
+    const line = { time: time, action: c.action, ip: ip, id: c.old.id, name: c.old.name };
+    if (c.now) {
+      line.changed = {};
+      Object.keys(c.now).forEach(k => {
+        if (clean(c.old[k]) !== clean(c.now[k])) line.changed[k] = { old: clean(c.old[k]), new: clean(c.now[k]) };
+      });
+      if (!Object.keys(line.changed).length) return '';      // saved without changing anything
+    }
+    line.oldRecord = c.old;
+    return JSON.stringify(line) + '\n';
+  }).join('');
+  if (!lines) return;
+  try {
+    fs.mkdirSync(LOG_DIR, { recursive: true });
+    fs.appendFileSync(CHANGE_LOG, lines, 'utf8');
+  } catch (e) {
+    // the data itself is already saved - do not report the save as failed
+    console.error('  [log] Could not write ' + CHANGE_LOG + ': ' + e.message);
+  }
+}
 
 function readConfig() { return readJson(CONFIG_FILE, {}); }
 function writeConfig(cfg) { writeJsonSafely(CONFIG_FILE, cfg); }
@@ -252,7 +284,8 @@ function serveStatic(res, urlPath) {
   const key = urlPath.length > 1 ? urlPath.replace(/[/]+$/, '') : urlPath;
   const rel = PAGES[key.toLowerCase()] || urlPath.replace(/^\/+/, '');
   const file = path.join(DIR, path.normalize(rel).replace(/^(\.\.[\/\\])+/, ''));
-  if (PRIVATE_FILES.indexOf(path.basename(file).toLowerCase()) !== -1) {
+  const inLogs = /^logs([^a-z0-9]|$)/i.test(path.relative(DIR, file));   // old records, one-time codes
+  if (inLogs || PRIVATE_FILES.indexOf(path.basename(file).toLowerCase()) !== -1) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     return res.end('Forbidden');
   }
@@ -340,7 +373,7 @@ function contactKey(name, ext) {
   return (clean(name).replace(/\s+/g, ' ') + '|' + clean(ext).replace(/\s+/g, ' ')).toLowerCase();
 }
 
-function importContacts(buf) {
+function importContacts(buf, ip) {
   const rows = xlsx.read(buf);
   let h = -1, col = null;
   for (let i = 0; i < Math.min(rows.length, 10) && h === -1; i++) {
@@ -363,6 +396,7 @@ function importContacts(buf) {
   const byId = {};
   list.forEach(r => { byId[r.id] = r; });
   const used = {};               // each existing record is matched at most once
+  const changes = [];            // for the change log
   const out = { added: 0, updated: 0, unchanged: 0, skipped: 0 };
 
   rows.slice(h + 1).forEach(row => {
@@ -418,6 +452,7 @@ function importContacts(buf) {
       out.unchanged++;
       return;
     }
+    changes.push({ action: 'UPDATE (Excel upload)', old: Object.assign({}, old), now: rec });
     Object.assign(old, rec);
     out.updated++;
   });
@@ -425,6 +460,7 @@ function importContacts(buf) {
   if (out.added || out.updated) {
     if (fs.existsSync(DATA_FILE)) fs.copyFileSync(DATA_FILE, DATA_UPLOAD_BACKUP);
     writeData(list);
+    logChanges(changes, ip);
   }
   return out;
 }
@@ -561,7 +597,7 @@ const server = http.createServer(async (req, res) => {
       const buf = await readRaw(req, 5 * 1024 * 1024);
       if (!buf.length) return sendJson(res, 400, { error: 'No file was received.' });
       try {
-        return sendJson(res, 200, Object.assign({ ok: true }, importContacts(buf)));
+        return sendJson(res, 200, Object.assign({ ok: true }, importContacts(buf, ip)));
       } catch (e) {
         return sendJson(res, 400, { error: e.message || 'Could not read the Excel file.' });
       }
@@ -602,10 +638,13 @@ const server = http.createServer(async (req, res) => {
         const body = await readBody(req);
         const i = list.findIndex(r => r.id === id);
         if (i === -1) return sendJson(res, 404, { error: 'Not found' });
-        const v = validate(body, list, id);
+        const old = list[i];
+        // a field that was not sent keeps its old value (an outdated page sends no email)
+        const v = validate(Object.assign({}, old, body), list, id);
         if (v.error) return sendJson(res, 400, { error: v.error });
         list[i] = Object.assign({ id: id }, v.rec);
         writeData(list);
+        logChanges([{ action: 'UPDATE', old: old, now: list[i] }], ip);
         return sendJson(res, 200, { record: list[i], warn: v.warn || null });
       }
 
@@ -614,6 +653,7 @@ const server = http.createServer(async (req, res) => {
         if (i === -1) return sendJson(res, 404, { error: 'Not found' });
         const removed = list.splice(i, 1)[0];
         writeData(list);
+        logChanges([{ action: 'DELETE', old: removed, now: null }], ip);
         return sendJson(res, 200, { record: removed });
       }
 
