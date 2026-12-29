@@ -75,6 +75,34 @@ function logChanges(changes, ip) {
   }
 }
 
+/* The newest entries first, for the admin page. The filters look through the
+   whole file, not only the entries that fit on the page.
+   from / to: "YYYY-MM-DD", both days included. text: any part of the action,
+   computer, old or new value, or the contact's name, extension or email. */
+const LOG_VIEW_MAX = 500;
+function changeMatches(e, from, to, text) {
+  const day = clean(e.time).slice(0, 10);
+  if ((from && day < from) || (to && day > to)) return false;
+  if (!text) return true;
+  const old = e.oldRecord || {};
+  let parts = [e.action, e.ip, e.name, old.ext, old.email];
+  if (e.changed) Object.keys(e.changed).forEach(k => parts.push(e.changed[k].old, e.changed[k].new));
+  else parts = parts.concat(old.designation, old.department, old.status);
+  return parts.some(v => clean(v).toLowerCase().indexOf(text) !== -1);
+}
+function readChanges(from, to, text) {
+  let raw = '';
+  try { raw = fs.readFileSync(CHANGE_LOG, 'utf8'); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; }      // no file yet = nothing changed yet
+  const all = [];
+  raw.split('\n').forEach(l => {
+    if (!l.trim()) return;
+    try { all.push(JSON.parse(l)); } catch (e) { /* a damaged line is left out */ }
+  });
+  const found = all.filter(e => changeMatches(e, from, to, text));
+  return { total: all.length, found: found.length, entries: found.slice(-LOG_VIEW_MAX).reverse() };
+}
+
 function readConfig() { return readJson(CONFIG_FILE, {}); }
 function writeConfig(cfg) { writeJsonSafely(CONFIG_FILE, cfg); }
 
@@ -582,6 +610,13 @@ const server = http.createServer(async (req, res) => {
       dropAllSessions();
       delete attempts[ip];
       return sendJson(res, 200, { ok: true });
+    }
+
+    /* ---- change log (view only) ---- */
+    if (p === '/api/changes' && req.method === 'GET') {
+      if (!sessionOk(token)) return sendJson(res, 401, { error: 'Please log in as admin first.' });
+      return sendJson(res, 200, readChanges(clean(url.searchParams.get('from')),
+        clean(url.searchParams.get('to')), clean(url.searchParams.get('q')).toLowerCase()));
     }
 
     /* ---- the phone list ---- */

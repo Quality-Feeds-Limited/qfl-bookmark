@@ -190,6 +190,11 @@ IP address, what changed (old and new value), and the complete old record.
  "changed":{"ext":{"old":"2007","new":"2010"}},"oldRecord":{"id":2,"ext":"2007","...":"..."}}
 ```
 
+**Admin → View log** opens a panel from the right side (view only).
+Filter by **From date**, **To date** (both days included) and **text**: name,
+extension, email, action, IP address, or any old / new value. The filters search
+the whole file; the panel shows the newest 500 matches.
+
 (Each entry is a single line in the file.) To undo a change, copy the values
 from `oldRecord` back into the contact. New contacts are not logged, since they
 have no old record. The file is never trimmed, and it is not committed to git.
@@ -265,6 +270,7 @@ The admin bar has **Download** and **Upload**.
 | DELETE | `/api/contacts/:id` | delete | yes |
 | GET | `/api/contacts/export` | download all contacts as .xlsx | yes |
 | POST | `/api/contacts/import` | upload an .xlsx (raw file as the body) | yes |
+| GET | `/api/changes` | the change log, newest 500 matches (`?from=YYYY-MM-DD&to=YYYY-MM-DD&q=text`) | yes |
 | POST | `/api/login` | password in, token out | — |
 | POST | `/api/logout` | end the session | — |
 | GET | `/api/session` | is the token still valid? | — |
